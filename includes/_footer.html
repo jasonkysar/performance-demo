@@ -1,0 +1,208 @@
+<style>
+footer {
+  font-size: 14px;
+  background-color: #f9f7f4;
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.site-footer {
+  background-color: #f9f7f4;
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  place-items: start start;
+}
+
+.site-footer h4 {
+  font-size: 16px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 0px;
+}
+
+.footer-link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-link-list > a:first-child {
+  margin-top: 8px;
+}
+
+.footer-link-list > a:last-child {
+  margin-bottom: 8px;
+}
+
+.footer-social-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 2.3rem;
+}
+
+.footer-app-download {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-app-download img {
+  width: 100%;
+  max-width: 185px;
+  margin: 0 auto;
+}
+
+.footer-copyright {
+  margin-top: 12px;
+  grid-column: 1 / -1;
+  text-align: center; 
+  font-size: 12px;
+  width: 100%;
+}
+
+.footer-cc-img {
+  --aspect-ratio: 1; 
+  max-width: 95px;
+  height: auto;
+}
+
+.footer-column {
+  width: 100%;
+}
+
+
+@media (min-width: 767.98px) {
+  .site-footer {
+    grid-template-columns: repeat(5, 1fr);
+    max-width: 1488px;
+    margin: 0 auto;
+  }
+
+  .footer-column {
+    width: auto;
+  }
+
+  .site-footer .Expander {
+    border-bottom: none;
+  }
+  
+  .footer-social-links { 
+    font-size: 1.5rem;
+  }
+
+  .connect-header {
+    width: 100%; 
+    text-align: center;
+  }
+}
+</style>
+
+<footer role="contentinfo" id="site-footer">
+  <div class="site-footer">
+    <div class="footer-column">
+      <details class="Expander d-discreet">
+        <summary>
+          <h4>CONNECT WITH US!!</h4>
+        </summary>
+        <div class="footer-link-list">
+          <div class="footer-social-links">
+            <a href="https://www.facebook.com/athomestores" target="_blank" aria-label="Follow us on Facebook" rel="external">
+            <svg class="icon fill"><use xlink:href="images/social-icons.svg#facebook-icon"></use></svg>
+            </a>
+            <a href="https://www.tiktok.com/@athomestores" target="_blank" aria-label="Follow us on Tik Tok" rel="external">
+              <svg class="icon fill"><use xlink:href="images/social-icons.svg#tiktok-icon"></use></svg>
+            </a>
+            <a href="https://www.instagram.com/athomestores" target="_blank" aria-label="Follow us on Instagram" rel="external">
+              <svg class="icon fill"><use xlink:href="images/social-icons.svg#instagram-icon"></use></svg>
+            </a>
+            <a href="https://www.pinterest.com/athomestores" target="_blank" aria-label="Follow us on Pinterest" rel="external">
+              <svg class="icon fill"><use xlink:href="images/social-icons.svg#pinterest-icon"></use></svg>
+            </a>
+            <a href="https://www.youtube.com/athomestores" target="_blank" aria-label="Subscribe to our YouTube channel" rel="external">
+              <svg class="icon fill"><use xlink:href="images/social-icons.svg#youtube-icon"></use></svg>
+            </a>
+          </div>
+          <div class="footer-app-download">
+            <a href="https://apps.apple.com/us/app/at-home-mobile-app/id1612326609" target="_blank" rel="external" 
+                title="Download the At Home iPhone app">
+              <img crossorigin="anonymous" alt loading="lazy" 
+                src="https://static.athome.com/image/upload/f_auto,q_auto/v1717093595/webcontent/App/AppLaunchAssets/downloadIOS.png">
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.athome.mobileapp" target="_blank" rel="external" 
+              title="Download the At Home Android app">
+              <img crossorigin="anonymous" alt loading="lazy" src="https://static.athome.com/image/upload/f_auto,q_auto/v1717095072/webcontent/App/AppLaunchAssets/downloadGooglePlay.png">
+            </a>
+          </div>
+        </div>
+      </details>
+    </div>
+    <div class="footer-column">
+      <details class="Expander d-discreet">
+        <summary>
+          <h4>About</h4>
+        </summary>
+        <div class="footer-link-list">
+          <a href="$url('Page-Show', 'cid', 'corporate-sustainability')$" rel="external">Corporate Sustainability</a>
+          <a href="/corporate-leadership/" rel="external">Corporate Leadership</a>
+          <a href="$url('Page-Show', 'cid', 'news-events')$" rel="external">News &amp; Events</a>
+          <a href="/careers.html" target="_blank" rel="external">Careers</a>
+          <a href="/store-find/" rel="external">Find a Store</a>
+        </div>
+      </details>
+    </div>
+    <div class="footer-column">
+      <details class="Expander d-discreet">
+        <summary>
+          <h4>Quick Links</h4>
+        </summary>
+        <div class="footer-link-list">
+          <a href="/order-lookup/" rel="external">Order Lookup</a>
+          <a href="/shipping-delivery-and-pickup.html" rel="external">Pickup, Same Day Delivery & Shipping</a>
+          <a href="https://help.athome.com/hc/en-us/articles/203774695-What-s-your-return-policy-" rel="external">Return Policy</a>
+          <a href="$url('Search-Show','cgid','ideas-and-inspiration')$" rel="external">Get Ideas</a>
+          <a href="$url('Page-Show','cid','gift-card')$" rel="external">Gift Cards</a>
+          <a href="$url('GiftRegistry-Landing')$" rel="external">Gift Registry</a>
+        </div>
+      </details>
+    </div>
+    <div class="footer-column">
+      <details class="Expander d-discreet">
+        <summary>
+          <h4>Support</h4>
+        </summary>
+        <div class="footer-link-list">
+          <a href="$url('Page-Show','cid','help-center')$" target="_blank" rel="external">Help Center</a>
+          <a href="https://help.athome.com/hc/en-us/requests/new/?ticket_form_id=36000008937" target="_blank" rel="external">Contact Us</a>
+          <a href="$url('Page-Show','cid','partners')$" target="_blank" rel="external">Product Partner Login</a>
+          <a href="$url('Page-Show','cid','accessibility')$" target="_blank" rel="external">Accessibility</a>
+          <a href="https://athomehelp.zendesk.com/hc/en-us" target="_blank" rel="external">FAQs</a>
+          <a href="$url('Page-Show','cid','product-recalls')$" target="_blank" rel="external">Product Recalls</a>
+          <a href="$url('Page-Show', 'cid', 'terms')$" rel="external">Terms of Use</a>
+          <a href="$url('Privacy-ShowInquiry')$" rel="external">CA Privacy Inquiry</a>
+          <a href="/privacy-policy.html/?nav=footer" rel="external">Privacy Policy</a>
+        </div>
+      </details>
+    </div>
+    <div class="footer-column">
+      <details class="Expander d-discreet">
+        <summary>
+          <h4>Financing</h4>
+        </summary>
+        <div class="footer-link-list">
+          <a href="https://apply.syf.com/eapply/eapply.action?clientCode=ATHOME&sitecode=ahhplmlan" aria-label="Synchrony page where you can Apply for the At Home Credit Card" rel="external">
+            <img loading="lazy" crossorigin="anonymous" class="footer-cc-img aspect-ratio" alt src="https://static.athome.com/image/upload/w_95,dpr_1.5,f_auto,q_auto/v1770823447/webcontent/App/design-rewards/credit-cards.png" />
+          </a>
+          <a href="https://apply.syf.com/eapply/eapply.action?clientCode=ATHOME&amp;sitecode=ahhplmlan" rel="external">Apply</a>
+          <a href="$url('Page-Show','cid','creditcard')$">Learn More About Financing</a>
+          <a href="/klarna/?nav=footer" rel="external">Pay Later with Klarna</a>
+        </div>
+      </details>
+    </div>
+    <div class="footer-copyright">&copy; 2026 by At Home Stores LLC</div>
+  </div>
+</footer>

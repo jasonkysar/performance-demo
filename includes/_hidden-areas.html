@@ -1,0 +1,74 @@
+<style>
+  .explainer-box { 
+    background: #003333; 
+    width: 100%; 
+    padding: 12px 48px; 
+    color: white; 
+    border: 3px solid #eeccee;
+    display: none;
+  }
+  .explainer-box.placed {
+    display: block;
+  }
+
+  .explainer-box :is(ul, li) {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+  }
+</style>
+
+
+<div class="explainer-box" data-place="afterbegin|body">
+  <details class="Expander tight">
+    <summary><strong>Head</strong></summary>
+    <ul>
+      <li>Meta Tags/Favicons</li>
+      <li>Critical JS Data</li>
+      <li>Critical CSS</li>
+      <li>Preconnect to any commonly-accessed domains</li>
+      <li>
+        <details class="Expander tight">
+          <summary>Preload</summary>
+          <ul>
+            <li>Fonts</li>
+            <li>Critical JS</li>
+          </ul>
+        </detail>
+      </li>
+    </ul>
+  </details>
+</div>
+
+<div class="explainer-box" data-place="afterend|.site-header">
+  <div class="title">Below Header</div>
+  <ul>
+    <li>Page content css</li>
+  </ul>
+</div>
+
+<div class="explainer-box" data-place="beforebegin|#site-footer">
+  Above Footer CSS
+</div>
+
+<div class="explainer-box" data-place="afterend|#site-footer">
+  <details class="Expander tight">
+    <summary><strong>Below Footer</strong></summary>
+    <ul>
+      <li>Low Priority Scripts</li>
+      <li>Marketing Trackers</li>
+      <li>Non-Critical Page Data</li>
+    </ul>
+  </details>
+</div>
+
+
+<script>
+  let explainers = document.querySelectorAll('.explainer-box');
+  explainers.forEach( eb => {
+    let [how, where] = eb.dataset.place.split('|');
+    let loc = document.querySelector(where);
+    loc.insertAdjacentElement(how, eb);
+    eb.classList.add('placed');
+  });
+</script>

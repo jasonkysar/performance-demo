@@ -1,0 +1,155 @@
+<data="../includes/products.json" />
+<!DOCTYPE html>
+<html lang="en" class="page-pdp">
+<head>
+  <title>At Home | A Great Chair</title>
+  <link rel="canonical" href="https://www.athome.com/pdp">
+  <meta property="og:url" content="https://www.athome.com/pdp">
+  <meta property="og:title" content="At Home | A Great Chair">
+  <include="../includes/_head.html" />
+  <include="../includes/_critical.css" />
+  <link rel="stylesheet" href="/css/main.css?v={version}"> 
+  <link rel="stylesheet" href="/css/pdp.css?v={version}">
+  <include="../includes/_product-transitions.js" />
+  <title>At Home Product Page</title>
+</head>
+<body>
+  <include="../includes/_header.html" />
+  
+  <main class="page" role="main" id="main">
+    <nav aria-label="Breadcrumb" class="Breadcrumbs">
+      <ol>
+        <li><a href="/plp?nav=breadcrumb">Furniture</a></li>
+        <li><a href="/plp?nav=breadcrumb">Accent Furniture</a></li>
+        <li><a href="/plp?nav=breadcrumb">Accent Chairs</a></li>
+      </ol>
+    </nav>
+    <article class="Product-Page">
+      <section class="Product-Hero-Area">
+        <div class="Product-Gallery" style="aspect-ratio: 1 / 1">
+          <picture>
+            <source srcset="{{image}}" media="(min-width: 768px)">
+            <img class="pHero" style="--vt:p-{{index}};" src="{{image}}" alt="{{name}}" fetchpriority="high" loading="eager"
+                onload="monitor.push({ text: 'Eager Loading product image', size: '240kb', group: 'images'})">
+          </picture>
+          <div class="pgThumbs">
+            <div class="pgThumb" style="aspect-ratio: 1;">
+              <img loading="lazy" data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:1" alt="a thing number 1"/>
+            </div>
+            <div class="pgThumb" style="aspect-ratio: 1;">
+              <img loading="lazy" data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:2" alt="a thing number 2"/>
+            </div>
+            <div class="pgThumb" style="aspect-ratio: 1;">
+              <img loading="lazy" data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:3" alt="a thing number 3"/>
+            </div>
+            <div class="pgThumb" style="aspect-ratio: 1;">
+              <img loading="lazy"  data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:4" alt="a thing number 4"/>
+            </div>
+            <div class="pgThumb" style="aspect-ratio: 1;">
+              <img loading="lazy"  data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:5" alt="a thing number 5"/>
+            </div>
+            <div class="pgThumb" style="aspect-ratio: 1;">
+              <img loading="lazy"  data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:6" alt="a thing number 6"/>
+            </div>
+          </div>
+        </div>
+        <div class="Product-Details">
+          <div class="pHeading">
+            <div class="Badge-List"><div class="badge new">New</div></div>
+            <h1>{{name}}</h1>
+            <a class="Rating" aria-label="See 33 reviews" href="#reviews" style="--star-rating: 4.6;">
+              <span role="presentation" class="stars"><span class="active"></span></span>
+              <span role="presentation">4.6 (33)</span>
+            </a>
+          </div>
+          
+          <div class="Pricing">
+            <div class="fancy price">
+              <span>$167</span><sub>.</sub><sup>99</sup>
+            </div>
+          </div>
+          <div class="selection-area">
+            <div class="buy-box">
+              <div class="bb-item"></div>
+              <div class="bb-item"></div>
+              <div class="bb-item"></div>
+            </div>
+            <div class="add-to-cart-area">
+              <select class="quantity">
+                <option value="1">1</option>
+                <option value="2">2</option>
+              </select>
+              <button class="btn atc-button">Add to Cart</button>
+            </div>
+            <div class="payment-callouts-area">
+
+            </div>
+            <div class="product-action-area">
+              <button class="btn sm ghost">
+                <svg class="icon"><use xlink:href="#heart-icon"></use></svg>
+                Add to Wishlist
+              </button>
+              <button class="btn sm ghost">
+                <svg class="icon"><use xlink:href="#gift-box-icon"></use></svg>
+                Add to Registry</button>
+              <button class="btn sm ghost">
+                <svg class="icon"><use xlink:href="#map-pin-icon"></use></svg>
+                Locate in Store
+              </button>
+            </div>
+          </div>  
+        </div>
+      </section>
+      
+      <section class="product-overview">
+        <div class="section-text">
+          <h2 class="display">Product Overview</h2>
+          <p>The 2x7ft. Ivory Bordered Scalloped Braided Jute Runner is a natural flatweave that 
+            brings gentle curves and easy texture to your space. Braided jute in warm tan tones 
+            is outlined with an ivory scalloped edge for a crisp, inviting finish. The 
+            low-profile sits smoothly under doors and stands up to daily foot traffic. This 
+            runner is the right length for hallways and entries, creating a clean, defined path. 
+            Its neutral palette complements coastal, farmhouse, and modern rustic decor. A 
+            simple way to add organic texture and charm from the moment you step in.</p>
+          </div>
+          <div class="section-image">
+            <picture>
+              <source srcset="/placeholder/800/800/c:dedede/t:Environ" media="(min-width: 768px)">
+              <img src="/placeholder/600/600/c:dedede/t:Environ" alt="product 1" loading="lazy"
+                  onload="monitor.push({ text: 'Lazy loading product image', size: '240kb', group: 'images'})">
+            </picture>
+          </div>
+      </section>
+      <section class="product-specifications">
+        <div class="section-text">
+          <div>
+            <h2 class="display">Specifications</h2>
+            <table>
+              <tr><th>Dimensions</th><td>84.0" L x 24.0" W x 0.3" H</td></tr>
+              <tr><th>Weight</th><td>7.3 lbs.</td></tr>
+              <tr><th>Color</th><td>Natural</td></tr>
+              <tr><th>Material</th><td>Jute</td></tr>
+              <tr><th>Department</th><td>Rugs</td></tr>
+              <tr><th>UPC</th><td>197154979020</td></tr>
+              <tr><th>Location ID</th><td>48-G05</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="section-image">
+          <picture>
+              <source srcset="/placeholder/800/800/c:dedede/t:Specs-Image" media="(min-width: 768px)">
+              <img src="/placeholder/600/600/c:dedede/t:Specs-Image" alt="product 1" loading="lazy"
+                  onload="monitor.push({ text: 'Lazy loading product image', size: '240kb', group: 'images'})">
+            </picture>
+        </div>
+      </section>
+      <section class="product-recommendations">
+        <include="../includes/_pdp-recs.html" />
+      </section>
+      <section class="product-reviews"></section>
+    </article>
+  </main>
+  <include="../includes/_footer.html" />
+  <include="../includes/_monitor.html" /> 
+</body>
+</html>

@@ -1,0 +1,79 @@
+<div id="your-store-content" class="dContent">
+  <style>
+    #your-store-content .store-card {
+      --link-decorate: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 8px 4px; 
+      width: 100%;
+      max-width: 414px;
+    }
+
+    #your-store-content .store-details strong {
+      font-size: 1rem;
+    }
+
+    #your-store-content  .store-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    #your-store-content .store-hours {
+      grid-column: span 2;
+      padding: 0;
+      summary {
+        padding-block: 0;
+        gap: .75ch;
+      }
+      & > time {
+        display: block;
+        padding: 2px 0;
+      }
+    }
+
+  </style>
+  <h5 class="dHeader">Your Store</h5>
+  <div class="dBody" style="min-width: 350px; max-width: 100%">
+    <img loading="eager" style="width: 100%" src="/placeholder/390/260/c:334499/t:Your Store"
+         alt="Your Store" />
+    <div class="store-card">
+      <div class="store-details">
+        <strong>Store Name</strong>
+        <address>
+          123 Street Dr.
+          <br>
+          City, State 18202
+        </address>
+      </div>
+      <div class="store-actions" style="--link-decorate: none;" >
+        <a class="link" aria-label="17 miles away. Get directions" target="_blank"
+           href="https://maps.google.com/maps?q=athome">
+          <svg aria-hidden="true" class="icon"><use xlink:href="#map-pin-icon"></use></svg>
+          17 mi. away
+        </a>
+        <a class="link" href="tel:1232422300">
+          <svg aria-hidden="true" class="icon"><use xlink:href="#mobile-phone-icon"></use></svg>
+          (123) 242-2300
+        </a>
+      </div>
+      <details class="store-hours Expander tight">
+        <summary>
+          Hours: Open until
+          <time datetime="22:00">10 PM</time>
+        </summary>
+        <div class="v-list">
+        <time datetime="Mo-We 09:00-21:00">Mon – Wed: 9 AM – 9 PM</time>
+        <time datetime="Th 07:00-22:00">Thu: 7 AM – 10 PM</time>
+        <time datetime="Fr-Su 09:00-21:00">Fri – Sun: 9 AM – 9 PM</time>
+        </div>
+      </details>
+      <a aria-label="Store Name Page" class="store-link" href="#">
+        Store Page
+        <svg aria-hidden="true" class="icon right"><use xlink:href="#arrow-icon"></use></svg>
+      </a>
+    </div>
+  </div>
+  <div class="dFooter">
+    <button class="btn cta">Find Another Store</button>
+  </div>
+</div>

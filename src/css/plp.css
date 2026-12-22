@@ -1,0 +1,89 @@
+@import "product-tile.css";
+
+.plp-enter-pending .ProductGrid {
+  visibility: hidden;
+}
+
+.plp-grid-enter .ProductGrid {
+  view-transition-name: plp-tiles;
+}
+
+.plp-grid-enter::view-transition-old(root),
+.plp-grid-enter::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@keyframes plp-tiles-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-new(plp-tiles) {
+  animation: plp-tiles-enter 320ms ease-out both;
+}
+
+.Category {
+  display: grid;
+  min-height: 60vh;
+  grid-template: "header header" "sidebar sidebar" "content content" "bottom bottom"
+}
+
+.cHeading {
+  grid-area: header;
+  height: min-content;
+  padding: 12px 0;
+  color: #242424;
+  border-bottom: 1px solid #d6d6d6
+}
+
+.cHeading h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: .03em;
+  text-wrap-style: pretty;
+  line-height: 1.2;
+  margin-bottom: 8px
+}
+
+.cHeading h2 {
+  display: -webkit-box;
+  font-size: .875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-bottom: 0;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  max-width: 100%;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis
+}
+
+.cSidebar {
+  grid-area: sidebar;
+  max-width: 330px;
+  padding-right: 24px;
+  border-right: 1px solid #d6d6d6
+}
+
+.cContent {
+  grid-area: content
+}
+
+@media screen and (min-width:767.98px) {
+  .Category {
+    grid-template: "header header" "sidebar content" "bottom bottom"
+  }
+
+  .cSidebar {
+    min-width: 220px
+  }
+}
+

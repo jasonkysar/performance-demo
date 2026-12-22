@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="gallery-icon" style="fill: var(--fill, none)" stroke="currentColor" viewBox="0 0 24 24">
+    <path d="M2.9 2.9h7.4v7.4H2.9zm0 10.7h7.4V21H2.9zm10.7 0H21V21h-7.4zm0-10.7H21v7.4h-7.4z" />
+  </symbol>
+  <symbol id="thumb-icon" stroke="currentColor" stroke-linejoin="round" fill="none" viewBox="0 0 24 24">
+    <path transform-origin="center" style="transform: var(--dir);" d="M21 10.5v2.6L18.7 19c-.3.7-.7 1-1.4 1h-6.8c-.4 0-.7-.2-1-.5-.4-.3-.5-.7-.5-1.2V10c0-.5.1-.9.4-1.2l5-5.5.8.9c.2.2.3.5.3.8v.3l-.7 3.8h4.8c.4 0 .7.2 1 .5.3.4.4.5.4 1ZM3 19.4V9.8h3v9.6H3Z" />
+  </symbol>
+  <symbol id="flag-icon" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+    <path d="M5 3.6h10.6v7.7H5 M5 2v20 M15.6 7.5h3.7v7.7H8.7v-3.9"/>
+  </symbol>
+  <symbol id="in-store-map-icon" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+    <path d="M9 3.4 2.8 6.3v14.3l6-2.8 6.1 2.8 6-2.9V3.4l-6 2.9-6-2.9Zm0 .1v14.3m6-11.4v14.3"/>
+  </symbol>
+  <symbol id="spin-icon" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+    <path d="m15.6 9.5-3-3.6 3.3-3.2M8.4 14.6l3 3.7-3.3 3 M15.3 18a6 6 0 0 0 5.8-6c0-4.4-3.8-6.5-7.4-6m-5 0a6 6 0 0 0-5.8 6c0 4.8 4.3 6.7 7.9 6"/>
+  </symbol>
+  <symbol id="swap-icon" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+    <path d="M20 8.6h-9.6M4 15.4h9.5m2.7-11.3 4.5 4.5-4.5 4.5m-8.4 6.8-4.5-4.5L7.8 11" />
+  </symbol>
+  <symbol id="quote-icon" fill="currentColor" stroke="none" viewBox="0 0 24 24">
+    <defs><path id="_sqt" d="M8 11.8c0 2.2-1.3 4-3.6 4C1 15.9 0 11.9 0 9c0-3.4 1-5.8 3-7.4C4.3.5 5.5 0 6.5 0c.2 0 .3 0 .3.3 0 .2-.1.3-.3.4-3.2 1-4.8 3.2-4.8 6.4 0 2 .6 3.5 1.6 4.3 0-2 .7-3.1 2.1-3.1 1.8 0 2.6 2 2.6 3.5Z"/></defs>
+    <use x="3" y="4" href="#_sqt"/>
+    <use x="13" y="4" href="#_sqt"/>
+  </symbol>
+  <symbol id="upload-icon" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+    <path d="M17.7 18c2.3-.5 4-2.4 4-4.8S19.4 8.7 17 8.4c-.6 0-.7.1-.8-.3a7 7 0 1 0-9 9.2m9.6-2.7-4.2-4.1-4.2 4.1m4.2-3.4V20"/> 
+  </symbol>
+  <symbol id="play-icon" stroke="currentColor" style="fill: var(--fill, none)" viewBox="0 0 24 24">
+    <path d="M4.8 4.6 18 12 4.8 19.4V4.6Z" />
+  </symbol>
+  <symbol id="pause-icon" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+    <path d="M8.9 5.2v13.6m6.8-13.6v13.6"/>
+  </symbol>
+  <symbol id="mute-icon" stroke="currentColor" fill="none" viewBox="0 0 24 24" >
+    <path d="m15.5 9.3 6 6m0-6-6 6M3 9.5h5l4.5-5V20L8 15H3z"/>
+  </symbol>
+  <symbol id="specs-icon" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+    <path d="M20 8H3.8m11.8-5.2L20.8 8l-5.2 5.2m-7.1 0L3.3 8l5.2-5.2 M3 12.4V21h18v-8.7M7.5 21v-5.2m9 5.2v-5.2M12 21v-4"/>
+  </symbol>
+  <symbol id="receipt-icon" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+    <path d="M4.3 3v17.5L7 18.9l2.8 1.6 2.1-1.6 2.8 1.6 2.1-1.6 2.8 1.6V2.9H4.3Z M12.4 10.8h4m-4-3.6h4M7.8 14h8.5" />
+    <text stroke="none" fill="currentColor" x="7" y="11" style="font-size:7px; font-weight:600;">$</text>
+  </symbol>
+  <symbol id="regenerate-icon" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M19 13.4h-.2l-.1-.2-.5-2a2 2 0 0 0-1-1l-.8-.2-1.3-.3-.1-.2v-.2l.3-.1 1.3-.2q.6 0 1-.3L18 8l.3-1 .3-1.3v-.2h.4l.1.2.3 1.4q0 .6.3.9l.6.6.9.3 1.3.2h.2v.5h-.2l-1.3.3-1 .3-.5.6-.3.9-.3 1.4v.2z"/>
+    <path stroke="currentColor" stroke-width="1.8" fill="none" d="M10.6 6.2a6.5 6.5 0 1 0 5 6.4"/>
+    <path d="m9.3 10 .3-7L13 6.3z"/>
+  </symbol>
+</svg>

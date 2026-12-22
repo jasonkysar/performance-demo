@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" hidden="">
+  <symbol id="account-icon" stroke="currentColor" fill="none"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <circle cx="12" cy="6.7" r="4.1"></circle>
+    <path d="M3 20c0-3.5 3-6.4 6.5-6.4h5.3c3.5 0 6.4 3 6.4 6.4 0 .6-.5 1.1-1 1.1H4a1 1 0 0 1-1.1-1Z"></path>
+  </symbol>
+  <symbol id="cart-icon" fill="currentColor"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <circle cx="9.4" cy="20.6" r="1.4"></circle>
+    <circle cx="18" cy="20.6" r="1.4"></circle>
+    <path fill="none" stroke="currentColor" d="M2 3h2.7c.5 0 1 .3 1 .8l1.6 12.6c0 .5.5.9 1 .9h10.3 M20 7.3H6.3l.8 6.6H19a1 1 0 0 0 1-.7l1-4.7a1 1 0 0 0-1-1.2Z"></path>
+  </symbol>
+  <symbol id="heart-icon" stroke="currentColor" style="fill: var(--fill, none)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M19.5 12.6 12 20.7l-7.5-8.1a6 6 0 0 1-1.6-4.1c0-1.5.5-3 1.5-4.1 1-1 1.8-1.6 3.8-1.6 1.2 0 2.8.9 3.8 2.1 1-1.2 2.6-2.1 3.8-2.1 2 0 2.8.5 3.8 1.6a6 6 0 0 1 1.5 4.1 6 6 0 0 1-1.6 4.1Z" />
+  </symbol>
+  <symbol id="home-icon" stroke="currentColor"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="m20.6 8.2-8-6a1 1 0 0 0-1.2 0l-8 6A1 1 0 0 0 3 9v11c0 .6.4 1 1 1h16c.6 0 1-.4 1-1V9a1 1 0 0 0-.4-.8Z"></path>
+  </symbol>
+  <symbol id="magnifier-icon" fill="none" stroke="currentColor"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <circle cx="9.9" cy="9.2" r="7"></circle>
+    <path d="m21.7 22-6.8-7.5"></path>
+  </symbol>
+  <symbol id="delivery-icon" stroke="currentColor" fill="none"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M14.6 13.4v-9H4.3v12.4h2.1m8.3-9.2h2.8l3.5 4.7V16h-2.2 M10 7.7H2m5.6 4.6H2m13 4.5h-4"></path>
+    <circle cx="8.7" cy="17.8" r="2.3"></circle>
+    <circle cx="17.2" cy="17.8" r="2.3"></circle>
+  </symbol>
+  <symbol id="store-icon" stroke="currentColor" fill="none"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M15.5 21.1H2.9V7.9c0-.2 0-.4.2-.5l5.7-4.7c.2-.3.7-.3 1 0l5.6 4.7v3.7 M14.8 21.1H21V8.4c0-.2 0-.3-.2-.5l-4.7-4a.6.6 0 0 0-.8 0l-1.7 1.7m-1.4 10.3V21 M16.5 21.7V15H7.8v6.7"></path>
+  </symbol>
+</svg>
+<header class="site-header" role="banner">
+  <a href="#site-navigation" class="skip" aria-label="Skip to Site Navigation">Skip to Site Navigation</a>
+  <a href="#site-search" class="skip" aria-label="Skip to Search">Skip to Search</a>
+  <a href="#main" class="skip" aria-label="Skip to Homepage Content">Skip to Homepage Content</a>
+  <a href="#site-footer" class="skip" aria-label="Skip to footer content">Skip to footer content</a>
+  <div class="hTop">
+    <div class="hTop-inner">
+      <div class="hFocusLinks">
+        <a href="#" style="font-family:var(--font-display); text-transform: uppercase;"/>Design Rewards</a>
+        <a href="#">Halloween</a>
+        <a href="#">Free 2-Hr Pickup</a>
+      </div>
+      <div class="hTopPromo">
+        <!-- A promotion -->
+      </div>
+      <div class="hLocationActions">
+        <button id="your-store-modal-trigger" class="rot dialog-trigger" data-target="#your-store-dialog" data-content="/partials/your-store-modal.html?delay=1500">
+          <svg class="icon"><use xlink:href="#store-icon"></use></svg>
+          <span>Shopping</span>
+          <b data-ui="user.storeId">Texas-Lewisville</b>
+        </button>
+        <button id="zip-modal-trigger" class="rot dialog-trigger" data-target="#zip-dialog" data-content="/partials/zip-modal.html">
+          <svg class="icon"><use xlink:href="#delivery-icon"></use></svg>
+          <span>Deliver to</span>
+          <b data-ui="user.zipCode">76104</b>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="hBottom">
+    <div class="hSearch">
+      <div class="site-search-group" id="site-search">
+        <input class="site-search" type="search" placeholder="Search At Home" aria-label="Search At Home">
+        <button aria-label="search"><svg class="icon"><use xlink:href="#magnifier-icon"></use></svg></button>
+      </div>
+    </div>
+    <a href="/" class="hLogo">
+      <img src="/images/at-home-logo.svg" aria-label="At Home homepage" alt="the at home logo">
+    </a>
+    <div class="hAccountActions">
+      <div class="Dropdown">
+        <a href="#" class="dTrigger">
+          <svg class="icon"><use xlink:href="#account-icon"></use></svg>
+          <span>Hi, <span data-ui="user.firstName">Bob</span></span>
+        </a>
+        <div class="dOverlay"></div>
+      </div>
+      <a href="#">
+        <svg class="icon outline"><use xlink:href="#heart-icon"></use></svg>
+        <span>Wishlist <i data-ui="user.wishlistItems" data-ui-hide-empty="true"></i></span>
+      </a>
+      <a href="#">
+        <svg class="icon"><use xlink:href="#cart-icon"></use></svg>
+        <span>Cart</span>
+        <span class="cart-indicator" data-ui="user.cartItems" data-ui-hide-empty="true">3</span>
+      </a>
+    </div>
+    <nav class="hNav" role="navigation" id="site-navigation">
+      <div class="nav-items">
+        <div class="nav-item-l1">
+          <a href="/plp" aria-controls="#outdoor-dropdown" aria-expanded="false" aria-haspopup="dialog">Outdoor</a>
+          <div id="outdoor-furniture-decor-dropdown" class="nav-dropdown" hidden></div>
+        </div>
+        <div class="nav-item-l1">
+          <a href="/plp" aria-controls="#furniture-dropdown" aria-expanded="false" aria-haspopup="dialog">Furniture</a>
+          <div id="furniture-dropdown" class="nav-dropdown" hidden></div>
+        </div>
+        <div class="nav-item-l1">
+          <a href="/plp" aria-controls="#rugs-dropdown" aria-expanded="false" aria-haspopup="dialog">Rugs</a>
+          <div id="rugs-dropdown" class="nav-dropdown" hidden></div>
+        </div>
+        <div class="nav-item-l1">
+          <a href="/plp" aria-controls="#wall-decor-dropdown" aria-expanded="false" aria-haspopup="dialog">Wall Art & Mirrors</a>
+          <div id="wall-decor-dropdown" class="nav-dropdown" hidden></div>
+        </div>
+        <div class="nav-item-l1">
+          <a href="/plp" aria-controls="#home-decor-dropdown" aria-expanded="false" aria-haspopup="dialog">Décor</a>
+          <div id="home-decor-dropdown" class="nav-dropdown" hidden></div>
+        </div>
+        <div class="nav-item-l1">
+          <a href="/plp" aria-controls="#pillows-dropdown" aria-expanded="false" aria-haspopup="dialog">Pillows</a>
+          <div id="pillows-dropdown" class="nav-dropdown" hidden></div>
+        </div>
+        <div class="nav-item-l1">
+          <a href="/plp" aria-controls="#kitchen-dining-dropdown" aria-expanded="false" aria-haspopup="dialog">Kitchen & Dining</a>
+          <div id="kitchen-dining-dropdown" class="nav-dropdown" hidden></div>
+        </div>
+        <div class="nav-item-l1">
+          <a href="/plp" aria-controls="#bed-bath-dropdown" aria-expanded="false" aria-haspopup="dialog">Bed & Bath</a>
+          <div id="bed-bath-dropdown" class="nav-dropdown" hidden></div>
+        </div>
+        <div class="nav-item-l1">
+          <a href="/plp" aria-controls="#window-dropdown" aria-expanded="false" aria-haspopup="dialog">Window</a>
+          <div id="window-dropdown" class="nav-dropdown" hidden></div>
+        </div>
+        <div class="nav-item-l1">
+          <a href="/plp" aria-controls="#lighting-dropdown" aria-expanded="false" aria-haspopup="dialog">Lighting</a>
+          <div id="lighting-dropdown" class="nav-dropdown" hidden></div>
+        </div>
+        <div class="nav-item-l1">
+          <a href="/plp" aria-controls="#storage-organization-dropdown" aria-expanded="false" aria-haspopup="dialog">Storage</a>
+          <div id="storage-organization-dropdown" class="nav-dropdown" hidden></div>
+        </div>
+        <div class="nav-item-l1">
+          <a href="/plp" aria-controls="#holidays-dropdown" aria-expanded="false" aria-haspopup="dialog">Holidays</a>
+          <div id="holiday-dropdown" class="nav-dropdown" hidden></div>
+        </div>
+        <div class="nav-item-l1">
+          <a href="/plp" aria-controls="#clearance-dropdown" aria-expanded="false" aria-haspopup="dialog">Sale & Clearance</a>
+          <div id="clearance-dropdown" class="nav-dropdown" hidden></div>
+        </div>
+      </div>
+      <div class="nav-subcats"></div>
+    </nav>
+    <div class="hContent">
+      <img loading="eager" style="width: 100%; aspect-ratio: 45 / 2;" onload="monitor.push('eager loading image')" src="/placeholder/1800/80/c:eeeeee/t:Header Banner" alt="a thing number 1"/>
+    </div>
+  </div>
+</header>
+<dialog class="Dialog sm" id="zip-dialog" aria-label="A zipcode dialog" aria-modal="false" hidden>
+  <button aria-label="close dialog" class="btn-close"></button>
+  <div class="dContent"></div>
+</dialog>
+<dialog class="Dialog sm" id="your-store-dialog" aria-label="Your Store dialog" aria-modal="false" hidden>
+  <button aria-label="close dialog" class="btn-close"></button> <div class="dContent"></div>
+</dialog>

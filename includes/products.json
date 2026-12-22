@@ -1,0 +1,34 @@
+{
+  "products": [
+    {
+      "index": 0,
+      "name": "A Product",
+      "image": "/placeholder/600/600/c:D8BFD8/t:Product",
+      "url": "/pdp"
+    },
+    {
+      "index": 1,
+      "name": "Product One",
+      "image": "/placeholder/600/600/c:FFF09C/t:Product-1",
+      "url": "/pdp-1"
+    },
+    {
+      "index": 2,
+      "name": "Product Two",
+      "image": "/placeholder/600/600/c:FFDAB9/t:Product-2",
+      "url": "/pdp-2"
+    },
+    {
+      "index": 3,
+      "name": "Product Three",
+      "image": "/placeholder/600/600/c:ACEFAC/t:Product-3",
+      "url": "/pdp-3"
+    },
+    {
+      "index": 4,
+      "name": "Product Four",
+      "image": "/placeholder/600/600/c:E6E6FA/t:Product-4",
+      "url": "/pdp-4"
+    }
+  ]
+}
