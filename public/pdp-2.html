@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="page-pdp">
 <head>
-  <title>At Home | A Great Chair</title>
+  <title>Product Two | At Home</title>
   <link rel="canonical" href="https://www.athome.com/pdp">
   <meta property="og:url" content="https://www.athome.com/pdp">
   <meta property="og:title" content="At Home | A Great Chair">
@@ -13,22 +13,19 @@
 <meta property="og:type" content="website">
 <meta property="og:description" content="Explore home décor, furniture, holiday décor, outdoor lighting, patio furniture, and more from At Home your destination for stylish living on any budget.">
 <meta property="og:image" content="https://static.athome.com/image/upload/f_auto,q_auto,w_1200,h_630,c_fill/v1663006514/AH%20Brand%20Assets/AH%20Store%20Fronts/2022-288_AlbuquerqueNW_NM_0038_b.jpg">
-<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96x96.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preload" as="script" href="/js/critical.js">
 <link rel="preload" as="font" href="/fonts/roboto-variable.woff2" type="font/woff2" crossorigin="anonymous">
 <link rel="preload" as="font" href="/fonts/ivymode-regular.woff2" type="font/woff2" crossorigin="anonymous">
 <script>
   window.startTime = performance.now();
   window.monitor = [{text: 'initializing...', timestamp: performance.now() }];</script>
-<link rel="stylesheet" href="css/keystone.css?v=1794319805785" onload="window.monitor.push({text: 'keystone.css loading', group: 'stylesheets' });">
-<link rel="stylesheet" href="/css/media/keystone-min-width-768.css?v=1794319805785" media="(min-width: 768px)">
-<link rel="stylesheet" href="/css/media/keystone-pointer-coarse.css?v=1794319805785" media="(pointer: coarse)">
-<link rel="stylesheet" href="/css/media/keystone-max-width-767-98.css?v=1794319805785" media="(max-width: 767.98px)">
-<link rel="stylesheet" href="/css/media/keystone-max-width-600.css?v=1794319805785" media="(max-width: 600px)">
-<link rel="stylesheet" href="/css/media/keystone-min-width-1200.css?v=1794319805785" media="(min-width: 1200px)">
+<link rel="stylesheet" href="/css/keystone/shell.css?v=1798154479649">
 <script src="js/critical.js"></script>
-<script async defer src="/js/main.js"></script>
+<script defer src="/js/main.js?v=1798154479649"></script>
 <script>
   async function preparePage(){
     await getAtHomeUtilities();
@@ -42,6 +39,7 @@
   };
   preparePage();
 </script>
+  <link id="product-styles" rel="stylesheet" href="/css/keystone/product.css?v=1798154479649">
 <style>body {
   font-size: 14px;
 }
@@ -64,49 +62,6 @@
   justify-content: space-between;
   gap: 4px;
   flex: 1;
-}
-
-.Dropdown {
-  position: relative;
-  
-  > .dOverlay {
-    position: absolute;
-    background: white;
-    min-height: 200px;
-    min-width: 250px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-    opacity: 0;
-    display: none;
-    transform-origin: top;
-    z-index: 2000;
-    transform: scale(0.95);
-  }
-
-  .dOverlay:not(.ready):after{
-    content: "loading";
-  }
-}
-
-.Dropdown:focus-within .dOverlay,
-.dOverlay:hover {
-  transition: 
-      display 0.4s allow-discrete, 
-      opacity 0.4s, 
-      transform 0.4s;
-  /* transition-delay: .1s, .45s, .45s; */
-  transform: scale(1);
-  opacity: 1;
-  display: block;
-}
-
-
-@starting-style {
-  .Dropdown:focus-within .dOverlay,
-  .dOverlay:hover {
-    transform: scale(0.95);
-    opacity: 0;
-  }
 }
 
 .intersection-helper {
@@ -298,8 +253,8 @@
   animation: 0.3s ease-out both slide-fade-scale-new;
 } */
 </style>
-  <link rel="stylesheet" href="/css/main.css?v=1794319805785"> 
-  <link rel="stylesheet" href="/css/pdp.css?v=1794319805785">
+  <link rel="stylesheet" href="/css/main.css?v=1798154479649">
+  <link rel="stylesheet" href="/css/pdp.css?v=1798154479649">
 <script>(() => {
   const root = document.documentElement;
   const isPLP = root.classList.contains("page-plp");
@@ -394,7 +349,7 @@
   });
 })();
 </script>
-  <title>At Home Product Page</title>
+  <script type="module" src="/js/pdp.js?v=1798154479649"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" hidden="">
@@ -434,26 +389,23 @@
 </svg>
 <header class="site-header" role="banner">
   <a href="#site-navigation" class="skip" aria-label="Skip to Site Navigation">Skip to Site Navigation</a>
-  <a href="#site-search" class="skip" aria-label="Skip to Search">Skip to Search</a>
+  <a href="#site-search-input" class="skip" aria-label="Skip to Search">Skip to Search</a>
   <a href="#main" class="skip" aria-label="Skip to Homepage Content">Skip to Homepage Content</a>
   <a href="#site-footer" class="skip" aria-label="Skip to footer content">Skip to footer content</a>
   <div class="hTop">
     <div class="hTop-inner">
       <div class="hFocusLinks">
-        <a href="#" style="font-family:var(--font-display); text-transform: uppercase;"/>Design Rewards</a>
-        <a href="#">Halloween</a>
+        <a href="#">Design Rewards</a>
+        <a href="#">Christmas</a>
         <a href="#">Free 2-Hr Pickup</a>
       </div>
-      <div class="hTopPromo">
-        <!-- A promotion -->
-      </div>
       <div class="hLocationActions">
-        <button id="your-store-modal-trigger" class="rot dialog-trigger" data-target="#your-store-dialog" data-content="/partials/your-store-modal.html?delay=1500">
+        <button id="your-store-modal-trigger" class="rot dialog-trigger" data-target="#your-store-dialog" data-content="/partials/your-store-modal.html?delay=1500&amp;v=1798154479649">
           <svg class="icon"><use xlink:href="#store-icon"></use></svg>
           <span>Shopping</span>
           <b data-ui="user.storeId">Texas-Lewisville</b>
         </button>
-        <button id="zip-modal-trigger" class="rot dialog-trigger" data-target="#zip-dialog" data-content="/partials/zip-modal.html">
+        <button id="zip-modal-trigger" class="rot dialog-trigger" data-target="#zip-dialog" data-content="/partials/zip-modal.html?v=1798154479649">
           <svg class="icon"><use xlink:href="#delivery-icon"></use></svg>
           <span>Deliver to</span>
           <b data-ui="user.zipCode">76104</b>
@@ -462,245 +414,305 @@
     </div>
   </div>
   <div class="hBottom">
-    <div class="hSearch">
-      <div class="site-search-group" id="site-search">
-        <input class="site-search" type="search" placeholder="Search At Home" aria-label="Search At Home">
-        <button aria-label="search"><svg class="icon"><use xlink:href="#magnifier-icon"></use></svg></button>
-      </div>
+    <button type="button" class="mobile-menu menu-button" aria-label="Categories" aria-expanded="false" aria-controls="site-navigation">
+      <svg class="icon menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path class="mi-t" d="M3 19H21"></path>
+        <path class="mi-tm" d="M3 12H21"></path>
+        <path class="mi-bm" d="M3 12H21"></path>
+        <path class="mi-b" d="M3 5H21"></path>
+      </svg>
+    </button>
+    <button type="button" class="mobile-search" aria-label="Search" aria-controls="header-search" aria-expanded="false">
+      <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#magnifier-icon"></use></svg>
+    </button>
+    <div class="hSearch" id="header-search">
+      <form class="site-search-group" id="site-search" role="search" action="/plp">
+        <div class="Field-Group inside">
+          <input id="site-search-input" class="site-search" type="search" name="q" required autocomplete="off" aria-label="Search At Home" placeholder="Search">
+          <button class="btn sm" type="submit" aria-label="Search"><svg class="icon"><use xlink:href="#magnifier-icon"></use></svg></button>
+        </div>
+        <div class="search-suggestions" hidden>
+          <div id="site-search-options" role="listbox" aria-label="Search suggestions"></div>
+          <span role="status"></span>
+        </div>
+      </form>
     </div>
     <a href="/" class="hLogo">
-      <img src="/images/at-home-logo.svg" aria-label="At Home homepage" alt="the at home logo">
+      <img src="/images/at-home-logo.svg" aria-label="At Home homepage" alt="At Home">
+      <span class="brand-signature">Redefined</span>
     </a>
     <div class="hAccountActions">
-      <div class="Dropdown">
-        <a href="#" class="dTrigger">
-          <svg class="icon"><use xlink:href="#account-icon"></use></svg>
-          <span>Hi, <span data-ui="user.firstName">Bob</span></span>
-        </a>
-        <div class="dOverlay"></div>
-      </div>
+      <button type="button" popovertarget="account-dropdown" aria-label="Account">
+        <svg class="icon"><use xlink:href="#account-icon"></use></svg>
+        <span>Account</span>
+      </button>
+      <div class="Dropdown" id="account-dropdown" popover="auto" data-position="bottom-end" data-content="/partials/account-dropdown.html"></div>
       <a href="#">
         <svg class="icon outline"><use xlink:href="#heart-icon"></use></svg>
         <span>Wishlist <i data-ui="user.wishlistItems" data-ui-hide-empty="true"></i></span>
       </a>
-      <a href="#">
+      <button type="button" aria-label="Cart" popovertarget="cart-dropdown">
         <svg class="icon"><use xlink:href="#cart-icon"></use></svg>
         <span>Cart</span>
-        <span class="cart-indicator" data-ui="user.cartItems" data-ui-hide-empty="true">3</span>
-      </a>
+        <span class="cart-indicator" data-ui="user.cartItems" data-ui-hide-empty="true" hidden></span>
+      </button>
+      <div class="Dropdown" id="cart-dropdown" popover="auto" data-position="bottom-end" data-content="/partials/cart-dropdown.html?v=1798154479649"></div>
     </div>
     <nav class="hNav" role="navigation" id="site-navigation">
       <div class="nav-items">
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#outdoor-dropdown" aria-expanded="false" aria-haspopup="dialog">Outdoor</a>
-          <div id="outdoor-furniture-decor-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Holidays &amp; Gifts</a>
+          <button type="button" popovertarget="holiday-dropdown" aria-label="Browse Holidays &amp; Gifts">▾</button>
+          <div id="holiday-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/holiday?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#furniture-dropdown" aria-expanded="false" aria-haspopup="dialog">Furniture</a>
-          <div id="furniture-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Furniture</a>
+          <button type="button" popovertarget="furniture-dropdown" aria-label="Browse Furniture">▾</button>
+          <div id="furniture-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/furniture?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#rugs-dropdown" aria-expanded="false" aria-haspopup="dialog">Rugs</a>
-          <div id="rugs-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Rugs</a>
+          <button type="button" popovertarget="rugs-dropdown" aria-label="Browse Rugs">▾</button>
+          <div id="rugs-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/rugs?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#wall-decor-dropdown" aria-expanded="false" aria-haspopup="dialog">Wall Art & Mirrors</a>
-          <div id="wall-decor-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Wall Art & Mirrors</a>
+          <button type="button" popovertarget="wall-decor-dropdown" aria-label="Browse Wall Art & Mirrors">▾</button>
+          <div id="wall-decor-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/wall-decor?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#home-decor-dropdown" aria-expanded="false" aria-haspopup="dialog">Décor</a>
-          <div id="home-decor-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Décor</a>
+          <button type="button" popovertarget="home-decor-dropdown" aria-label="Browse Décor">▾</button>
+          <div id="home-decor-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/home-decor?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#pillows-dropdown" aria-expanded="false" aria-haspopup="dialog">Pillows</a>
-          <div id="pillows-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Pillows</a>
+          <button type="button" popovertarget="pillows-dropdown" aria-label="Browse Pillows">▾</button>
+          <div id="pillows-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/pillows?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#kitchen-dining-dropdown" aria-expanded="false" aria-haspopup="dialog">Kitchen & Dining</a>
-          <div id="kitchen-dining-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Kitchen & Dining</a>
+          <button type="button" popovertarget="kitchen-dining-dropdown" aria-label="Browse Kitchen & Dining">▾</button>
+          <div id="kitchen-dining-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/kitchen-dining?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#bed-bath-dropdown" aria-expanded="false" aria-haspopup="dialog">Bed & Bath</a>
-          <div id="bed-bath-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Bed & Bath</a>
+          <button type="button" popovertarget="bed-bath-dropdown" aria-label="Browse Bed & Bath">▾</button>
+          <div id="bed-bath-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/bed-bath?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#window-dropdown" aria-expanded="false" aria-haspopup="dialog">Window</a>
-          <div id="window-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Window</a>
+          <button type="button" popovertarget="window-dropdown" aria-label="Browse Window">▾</button>
+          <div id="window-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/window?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#lighting-dropdown" aria-expanded="false" aria-haspopup="dialog">Lighting</a>
-          <div id="lighting-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Lighting</a>
+          <button type="button" popovertarget="lighting-dropdown" aria-label="Browse Lighting">▾</button>
+          <div id="lighting-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/lighting?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#storage-organization-dropdown" aria-expanded="false" aria-haspopup="dialog">Storage</a>
-          <div id="storage-organization-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Storage</a>
+          <button type="button" popovertarget="storage-organization-dropdown" aria-label="Browse Storage">▾</button>
+          <div id="storage-organization-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/storage-organization?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#holidays-dropdown" aria-expanded="false" aria-haspopup="dialog">Holidays</a>
-          <div id="holiday-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Outdoor</a>
+          <button type="button" popovertarget="outdoor-furniture-decor-dropdown" aria-label="Browse Outdoor">▾</button>
+          <div id="outdoor-furniture-decor-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/outdoor-furniture-decor?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#clearance-dropdown" aria-expanded="false" aria-haspopup="dialog">Sale & Clearance</a>
-          <div id="clearance-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Sale & Clearance</a>
+          <button type="button" popovertarget="clearance-dropdown" aria-label="Browse Sale & Clearance">▾</button>
+          <div id="clearance-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/clearance?type=html&amp;device=desktop"></div>
         </div>
       </div>
-      <div class="nav-subcats"></div>
     </nav>
-    <div class="hContent">
-      <img loading="eager" style="width: 100%; aspect-ratio: 45 / 2;" onload="monitor.push('eager loading image')" src="/placeholder/1800/80/c:eeeeee/t:Header Banner" alt="a thing number 1"/>
-    </div>
   </div>
 </header>
-<dialog class="Dialog sm" id="zip-dialog" aria-label="A zipcode dialog" aria-modal="false" hidden>
-  <button aria-label="close dialog" class="btn-close"></button>
+<dialog class="Dialog sm" id="zip-dialog" aria-labelledby="zip-dialog-title" aria-modal="true" hidden>
+  <button type="button" aria-label="Close Delivery ZIP" class="btn-close"></button>
+  <h2 id="zip-dialog-title" class="dHeader">Delivery ZIP</h2>
   <div class="dContent"></div>
 </dialog>
-<dialog class="Dialog sm" id="your-store-dialog" aria-label="Your Store dialog" aria-modal="false" hidden>
-  <button aria-label="close dialog" class="btn-close"></button> <div class="dContent"></div>
+<dialog class="Dialog md" id="your-store-dialog" aria-labelledby="your-store-title" aria-modal="true" hidden>
+  <button type="button" aria-label="Close Your Store" class="btn-close"></button>
+  <h2 id="your-store-title" class="dHeader">Your Store</h2>
+  <div class="dContent"></div>
 </dialog>
   
   <main class="page" role="main" id="main">
+    <a class="category-back" href="/plp">
+      <svg class="icon" width="16" height="16" aria-hidden="true"><use href="/images/ah-icons.svg#arrow-icon"></use></svg>
+      Back to Accent Chairs
+    </a>
     <nav aria-label="Breadcrumb" class="Breadcrumbs">
       <ol>
+        <li><a href="/">Home</a></li>
         <li><a href="/plp?nav=breadcrumb">Furniture</a></li>
         <li><a href="/plp?nav=breadcrumb">Accent Furniture</a></li>
         <li><a href="/plp?nav=breadcrumb">Accent Chairs</a></li>
+        <li aria-current="page">Product Two</li>
       </ol>
     </nav>
     <article class="Product-Page">
       <section class="Product-Hero-Area">
-        <div class="Product-Gallery" style="aspect-ratio: 1 / 1">
-          <picture>
-            <source srcset="/placeholder/600/600/c:FFDAB9/t:Product-2" media="(min-width: 768px)">
-            <img class="pHero" style="--vt:p-2;" src="/placeholder/600/600/c:FFDAB9/t:Product-2" alt="Product Two" fetchpriority="high" loading="eager"
-                onload="monitor.push({ text: 'Eager Loading product image', size: '240kb', group: 'images'})">
-          </picture>
-          <div class="pgThumbs">
-            <div class="pgThumb" style="aspect-ratio: 1;">
-              <img loading="lazy" data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:1" alt="a thing number 1"/>
-            </div>
-            <div class="pgThumb" style="aspect-ratio: 1;">
-              <img loading="lazy" data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:2" alt="a thing number 2"/>
-            </div>
-            <div class="pgThumb" style="aspect-ratio: 1;">
-              <img loading="lazy" data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:3" alt="a thing number 3"/>
-            </div>
-            <div class="pgThumb" style="aspect-ratio: 1;">
-              <img loading="lazy"  data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:4" alt="a thing number 4"/>
-            </div>
-            <div class="pgThumb" style="aspect-ratio: 1;">
-              <img loading="lazy"  data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:5" alt="a thing number 5"/>
-            </div>
-            <div class="pgThumb" style="aspect-ratio: 1;">
-              <img loading="lazy"  data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:6" alt="a thing number 6"/>
-            </div>
+        <div class="pHeading">
+          <h1>Product Two</h1>
+          <a class="Rating" aria-label="See 33 reviews" href="#reviews-section" style="--star-rating: 4.6;">
+            <span aria-hidden="true" class="stars"><span class="active"></span></span>4.6 (33)
+          </a>
+        </div>
+        <div class="Product-Gallery">
+          <div class="hero-frame">
+            <picture>
+              <source srcset="/placeholder/600/600/c:FFDAB9/t:Product-2" media="(min-width: 768px)">
+              <img class="pHero" style="--vt:p-2;" src="/placeholder/600/600/c:FFDAB9/t:Product-2" alt="Product Two" width="600" height="600" fetchpriority="high"
+                onload="monitor.push({ text: 'Product image loaded', group: 'images' })">
+            </picture>
+            <button type="button" class="btn secondary sm zoom-trigger">Click to Zoom</button>
           </div>
+          <div class="pgThumbs" aria-label="Product views">
+            <button type="button" data-view="" aria-label="Front view" aria-pressed="true"><img src="/placeholder/v2/56/56/c:e3ded8/t:Front" width="56" height="56" alt=""></button>
+            <button type="button" data-view="Side" aria-label="Side view" aria-pressed="false"><img src="/placeholder/v2/56/56/c:dbd3ca/t:Side" width="56" height="56" alt="" loading="lazy"></button>
+            <button type="button" data-view="Detail" aria-label="Detail view" aria-pressed="false"><img src="/placeholder/v2/56/56/c:d1ddda/t:Detail" width="56" height="56" alt="" loading="lazy"></button>
+            <button type="button" data-view="Back" aria-label="Back view" aria-pressed="false"><img src="/placeholder/v2/56/56/c:e5dccc/t:Back" width="56" height="56" loading="lazy" alt=""></button>
+            <button type="button" data-view="Seat" aria-label="Seat view" aria-pressed="false"><img src="/placeholder/v2/56/56/c:d9d2c0/t:Seat" width="56" height="56" loading="lazy" alt=""></button>
+            <button type="button" data-view="Fabric" aria-label="Fabric view" aria-pressed="false"><img src="/placeholder/v2/56/56/c:d0dcd7/t:Fabric" width="56" height="56" loading="lazy" alt=""></button>
+            <button type="button" data-view="Room" aria-label="Room view" aria-pressed="false"><img src="/placeholder/v2/56/56/c:e6ded4/t:Room" width="56" height="56" loading="lazy" alt=""></button>
+          </div>
+          <dialog class="product-zoom" aria-label="Enlarged product image">
+            <form method="dialog"><button class="btn secondary sm" autofocus>Close zoom</button></form>
+            <img alt="Product Two" width="900" height="900">
+          </dialog>
         </div>
         <div class="Product-Details">
-          <div class="pHeading">
-            <div class="Badge-List"><div class="badge new">New</div></div>
-            <h1>Product Two</h1>
-            <a class="Rating" aria-label="See 33 reviews" href="#reviews" style="--star-rating: 4.6;">
-              <span role="presentation" class="stars"><span class="active"></span></span>
-              <span role="presentation">4.6 (33)</span>
-            </a>
-          </div>
-          
-          <div class="Pricing">
-            <div class="fancy price">
-              <span>$167</span><sub>.</sub><sup>99</sup>
-            </div>
-          </div>
-          <div class="selection-area">
-            <div class="buy-box">
-              <div class="bb-item"></div>
-              <div class="bb-item"></div>
-              <div class="bb-item"></div>
-            </div>
-            <div class="add-to-cart-area">
-              <select class="quantity">
-                <option value="1">1</option>
-                <option value="2">2</option>
-              </select>
-              <button class="btn atc-button">Add to Cart</button>
-            </div>
-            <div class="payment-callouts-area">
-
-            </div>
-            <div class="product-action-area">
-              <button class="btn sm ghost">
-                <svg class="icon"><use xlink:href="#heart-icon"></use></svg>
-                Add to Wishlist
-              </button>
-              <button class="btn sm ghost">
-                <svg class="icon"><use xlink:href="#gift-box-icon"></use></svg>
-                Add to Registry</button>
-              <button class="btn sm ghost">
-                <svg class="icon"><use xlink:href="#map-pin-icon"></use></svg>
-                Locate in Store
-              </button>
-            </div>
-          </div>  
+<form class="purchase-form">
+  <fieldset>
+    <legend>Color: <strong id="selected-color">Natural</strong></legend>
+    <input type="hidden" name="color" value="Natural">
+    <div class="Swatches large" role="group" aria-label="Choose color">
+      <a class="Swatch" href="?color=Natural" aria-label="Natural" aria-current="page" data-name="Natural" data-color="">
+        <img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Cpath fill='%23c8af85' d='M0 0h1v1H0z'/%3E%3C/svg%3E">
+      </a>
+      <a class="Swatch" href="?color=Indigo" aria-label="Indigo" data-name="Indigo" data-color="657892">
+        <img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Cpath fill='%23394964' d='M0 0h1v1H0z'/%3E%3C/svg%3E">
+      </a>
+      <a class="Swatch" href="?color=Seafoam" aria-label="Seafoam" data-name="Seafoam" data-color="9dbeb6">
+        <img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Cpath fill='%23689995' d='M0 0h1v1H0z'/%3E%3C/svg%3E">
+      </a>
+    </div>
+  </fieldset>
+  <div class="Pricing"><div class="fancy price"><span>$167</span><sub>.</sub><sup>99</sup></div></div>
+  <fieldset class="fulfillment">
+    <legend class="sr">Fulfillment method</legend>
+    <div class="method">
+      <div class="Radio">
+        <input type="radio" id="fulfillment-store-pickup" name="method" value="Store pickup">
+        <label for="fulfillment-store-pickup">Store Pickup</label>
+      </div>
+      <div class="pickup-note"><span>Pickup available nearby</span>
+        <button type="button" class="btn secondary sm dialog-trigger" data-target="#your-store-dialog" data-content="/partials/your-store-modal.html?v=1798154479649">Find a Store</button></div></div>
+    <div class="method">
+      <div class="Radio">
+        <input type="radio" id="fulfillment-next-day-delivery" name="method" value="Next day delivery" checked>
+        <label for="fulfillment-next-day-delivery">Next Day Delivery</label>
+      </div>
+      <p>Starting at $10<br>Based on your ZIP: <button type="button" class="zip-link dialog-trigger" data-target="#zip-dialog" data-content="/partials/zip-modal.html?v=1798154479649" data-ui="user.zipCode">76104</button></p></div>
+    <div class="method">
+      <div class="Radio">
+        <input type="radio" id="fulfillment-standard-shipping" name="method" value="Standard shipping">
+        <label for="fulfillment-standard-shipping">Standard Shipping</label>
+      </div>
+      <p>Arrives in 3–5 business days</p></div>
+  </fieldset>
+  <div class="mini-cross-sell Check">
+    <input type="checkbox" id="matching-cushion" name="cushion">
+    <label for="matching-cushion"><img src="/placeholder/v2/64/64/c:ded4c7/t:Cushion" width="52" height="52" alt="" loading="lazy"><span>Add a matching cushion<br><strong>$12.00</strong></span></label>
+  </div>
+  <div class="add-to-cart-area">
+    <div class="Field">
+      <select aria-label="Quantity" name="quantity">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select>
+    </div>
+    <button class="btn" type="submit">Add to Cart</button>
+  </div>
+  <p class="cart-result" role="status"></p>
+  <section class="payment-callouts" aria-label="Payment options">
+    <div><strong>Card payment</strong><p>Pay $167.99 in full at checkout.</p></div>
+    <div><strong>Pay in four</strong><p>Three payments of $42.00 and a final payment of $41.99.</p></div>
+  </section>
+</form>
+<div class="product-action-area">
+  <button type="button" class="btn sm ghost" aria-pressed="false"><svg class="icon"><use href="#heart-icon"></use></svg>Add to Wishlist</button>
+  <button type="button" class="btn sm ghost" aria-pressed="false"><svg class="icon"><use href="#gift-box-icon"></use></svg>Add to Registry</button>
+  <button type="button" class="btn sm ghost dialog-trigger" data-target="#your-store-dialog" data-content="/partials/your-store-modal.html?v=1798154479649">Locate in Store</button>
+</div>
         </div>
       </section>
-      
-      <section class="product-overview">
-        <div class="section-text">
-          <h2 class="display">Product Overview</h2>
-          <p>The 2x7ft. Ivory Bordered Scalloped Braided Jute Runner is a natural flatweave that 
-            brings gentle curves and easy texture to your space. Braided jute in warm tan tones 
-            is outlined with an ivory scalloped edge for a crisp, inviting finish. The 
-            low-profile sits smoothly under doors and stands up to daily foot traffic. This 
-            runner is the right length for hallways and entries, creating a clean, defined path. 
-            Its neutral palette complements coastal, farmhouse, and modern rustic decor. A 
-            simple way to add organic texture and charm from the moment you step in.</p>
+      <nav class="pdp-sections" aria-label="Product information">
+        <a href="#product-overview">Product Overview</a><a href="#specifications">Specifications</a>
+        <a href="#reviews-section">Reviews</a><a href="#styled-for-you">Styled for You</a>
+      </nav>
+      <div class="product-information">
+        <details id="product-overview" class="Expander d-discreet">
+          <summary><h2>Product Overview</h2></summary>
+          <div class="detail-body illustrated"><p>Product Two is a compact accent chair with a padded seat, a gently curved back and tapered legs. The woven upholstery adds texture, and the low arms leave room for a side table. Pair it with a cushion to make a reading corner.</p>
+            <img src="/placeholder/v2/600/400/c:e6ded4/t:Room" width="600" height="400" loading="lazy" alt="Room setting placeholder"></div>
+        </details>
+        <details id="specifications" class="Expander d-discreet">
+          <summary><h2>Specifications</h2></summary>
+          <div class="detail-body illustrated"><dl><dt>Dimensions</dt><dd>28″ W × 30″ D × 32″ H</dd><dt>Weight</dt><dd>24 lb</dd><dt>Material</dt><dd>Woven polyester and wood</dd><dt>Department</dt><dd>Accent furniture</dd></dl>
+            <img src="/placeholder/v2/600/400/c:e4e7e4/t:Size" width="600" height="400" loading="lazy" alt="Dimensions placeholder"></div>
+        </details>
+        <details class="Expander d-discreet" id="reviews-section">
+          <summary><h2>Reviews <small>★ 4.6 (33 reviews)</small></h2></summary>
+          <div class="detail-body review-samples">
+            <div class="review-photos" aria-label="Sample customer photos">
+              <img src="/placeholder/v2/320/320/c:d5cec1/t:Nook" width="320" height="320" loading="lazy" alt="Reading corner placeholder">
+              <img src="/placeholder/v2/320/320/c:b7c9c8/t:Office" width="320" height="320" loading="lazy" alt="Home office placeholder">
+              <img src="/placeholder/v2/320/320/c:c2b4a9/t:Lounge" width="320" height="320" loading="lazy" alt="Living room placeholder">
+              <img src="/placeholder/v2/320/320/c:e4daca/t:Weave" width="320" height="320" loading="lazy" alt="Fabric detail placeholder">
+              <img src="/placeholder/v2/320/320/c:cbc9d5/t:Bedroom" width="320" height="320" loading="lazy" alt="Bedroom placeholder">
+            </div>
+            <div class="review-cards">
+              <figure><figcaption>Reading corner</figcaption><blockquote>A comfortable fit beside my bookcase.</blockquote><small>Sam · Sample review</small></figure>
+              <figure><figcaption>Easy assembly</figcaption><blockquote>The legs were easy to attach and the chair feels sturdy.</blockquote><small>Alex · Sample review</small></figure>
+              <figure><figcaption>Small-space seating</figcaption><blockquote>The low arms fit nicely under the window.</blockquote><small>Morgan · Sample review</small></figure>
+              <figure><figcaption>Fabric texture</figcaption><blockquote>The weave has more texture than I expected.</blockquote><small>Riley · Sample review</small></figure>
+            </div>
           </div>
-          <div class="section-image">
-            <picture>
-              <source srcset="/placeholder/800/800/c:dedede/t:Environ" media="(min-width: 768px)">
-              <img src="/placeholder/600/600/c:dedede/t:Environ" alt="product 1" loading="lazy"
-                  onload="monitor.push({ text: 'Lazy loading product image', size: '240kb', group: 'images'})">
-            </picture>
-          </div>
-      </section>
-      <section class="product-specifications">
-        <div class="section-text">
-          <div>
-            <h2 class="display">Specifications</h2>
-            <table>
-              <tr><th>Dimensions</th><td>84.0" L x 24.0" W x 0.3" H</td></tr>
-              <tr><th>Weight</th><td>7.3 lbs.</td></tr>
-              <tr><th>Color</th><td>Natural</td></tr>
-              <tr><th>Material</th><td>Jute</td></tr>
-              <tr><th>Department</th><td>Rugs</td></tr>
-              <tr><th>UPC</th><td>197154979020</td></tr>
-              <tr><th>Location ID</th><td>48-G05</td></tr>
-            </table>
-          </div>
-        </div>
-        <div class="section-image">
-          <picture>
-              <source srcset="/placeholder/800/800/c:dedede/t:Specs-Image" media="(min-width: 768px)">
-              <img src="/placeholder/600/600/c:dedede/t:Specs-Image" alt="product 1" loading="lazy"
-                  onload="monitor.push({ text: 'Lazy loading product image', size: '240kb', group: 'images'})">
-            </picture>
-        </div>
-      </section>
-      <section class="product-recommendations">
+        </details>
+        <details class="Expander d-discreet" hidden>
+          <summary><h2>Q &amp; A</h2></summary>
+          <p class="detail-body"><strong>Is assembly required?</strong> Yes. Attach the four legs before use.</p>
+        </details>
+      </div>
+      <section class="product-recommendations" aria-label="Product recommendations">
+<div id="styled-for-you" class="recommendations-container">
+  <h2>Styled for You</h2>
+  <div class="carousel recs-carousel" data-recs-strategy-id="styled-for-you"></div>
+</div>
 <div class="recommendations-container">
-  <h3>You May Also Like</h3>
+  <h2>You May Also Like</h2>
   <div class="carousel recs-carousel" data-recs-strategy-id="p-1"></div>
 </div>
 <div class="recommendations-container">
-  <h3>Similar Items</h3>
+  <h2>Shop Similar Styles</h2>
   <div class="carousel recs-carousel" data-recs-strategy-id="p-2"></div>
 </div>
 <div class="recommendations-container">
-  <h3>Recently Viewed</h3>
+  <h2>Recently Viewed</h2>
   <div class="carousel recs-carousel" data-recs-strategy-id="p-3"></div>
 </div>
       </section>
-      <section class="product-reviews"></section>
+      <details class="Expander d-discreet">
+        <summary><h2>Returns Guarantee</h2></summary>
+        <p class="detail-body">Keep the packaging and receipt for this demo item.</p>
+      </details>
     </article>
   </main>
 <style>
@@ -912,16 +924,17 @@ footer {
   </div>
 </footer>
 <aside id="monitor" class="minimized">
-  <button class="toggle-button">
+  <button class="toggle-button" aria-label="Performance monitor" aria-expanded="false">
     <svg class="icon close-icon"><use xlink:href="#close-icon"></use></svg>
-    <span class="indicator"></div>
+    <span class="indicator"></span>
   </button>
   <div class="duplos">
     <div class="duplo" data-group="images"><span>images</span><span>0/0</span></div>
-    <div class="duplo" data-group="partials"><span>partials</span><span>0/0</span></div>
+    <div class="duplo" data-group="partials"><span>partials</span><span>0</span></div>
     <div class="duplo" data-group="scripts"><span>scripts</span><span>0/0</span></div>
     <div class="duplo" data-group="stylesheets"><span>stylesheets</span><span>0/0</span></div>
   </div>
+  <a class="guide-link" href="/performance-guide.html">Performance field guide ↗</a>
   <div class="rows"></div>
 </aside>
 
@@ -1012,10 +1025,14 @@ footer {
     border-radius: 50vw;
   }
 
-  #monitor.minimized .rows { display: none; } 
+  #monitor .guide-link { color: inherit; margin: 0 20px 8px; }
+  #monitor.minimized .guide-link, #monitor.minimized .rows { display: none; }
   #monitor.minimized .duplos { display: none; }  
   #monitor.minimized .close-icon { display: none; }
   #monitor.minimized  .indicator { display: block; }
+  @media (max-width: 767px) {
+    #monitor { inset: auto 12px 12px auto; max-width: calc(100vw - 24px); }
+  }
 </style>
 
 <script>
@@ -1039,7 +1056,9 @@ footer {
 
     function updateDuplos(){
       duplos.forEach( dup => {
-        dup.children[1].innerText = `${counts[dup.dataset.group].loaded}/${counts[dup.dataset.group].total}`
+        const group = dup.dataset.group;
+        const { loaded, total } = counts[group];
+        dup.children[1].innerText = group === 'partials' ? loaded : `${loaded}/${total}`;
       });
     }
 
@@ -1061,7 +1080,7 @@ footer {
     
     if ( starting ) starting.forEach(push);
     closeButton.addEventListener('click', () => {
-      monitor.classList.toggle('minimized');
+      closeButton.setAttribute('aria-expanded', String(!monitor.classList.toggle('minimized')));
     })
     return { push }
   }

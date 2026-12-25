@@ -1,0 +1,25 @@
+{
+  "counts": [
+    24,
+    36,
+    48,
+    60
+  ],
+  "requests": [
+    {
+      "url": "http://localhost:3000/multipleTiles?delay=500&num=12&start=24",
+      "status": 200,
+      "cache": false
+    },
+    {
+      "url": "http://localhost:3000/multipleTiles?delay=500&num=12&start=36",
+      "status": 200,
+      "cache": false
+    },
+    {
+      "url": "http://localhost:3000/multipleTiles?delay=500&num=12&start=48",
+      "status": 200,
+      "cache": false
+    }
+  ]
+}

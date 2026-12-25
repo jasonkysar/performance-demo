@@ -35,26 +35,23 @@
 </svg>
 <header class="site-header" role="banner">
   <a href="#site-navigation" class="skip" aria-label="Skip to Site Navigation">Skip to Site Navigation</a>
-  <a href="#site-search" class="skip" aria-label="Skip to Search">Skip to Search</a>
+  <a href="#site-search-input" class="skip" aria-label="Skip to Search">Skip to Search</a>
   <a href="#main" class="skip" aria-label="Skip to Homepage Content">Skip to Homepage Content</a>
   <a href="#site-footer" class="skip" aria-label="Skip to footer content">Skip to footer content</a>
   <div class="hTop">
     <div class="hTop-inner">
       <div class="hFocusLinks">
-        <a href="#" style="font-family:var(--font-display); text-transform: uppercase;"/>Design Rewards</a>
-        <a href="#">Halloween</a>
+        <a href="#">Design Rewards</a>
+        <a href="#">Christmas</a>
         <a href="#">Free 2-Hr Pickup</a>
       </div>
-      <div class="hTopPromo">
-        <!-- A promotion -->
-      </div>
       <div class="hLocationActions">
-        <button id="your-store-modal-trigger" class="rot dialog-trigger" data-target="#your-store-dialog" data-content="/partials/your-store-modal.html?delay=1500">
+        <button id="your-store-modal-trigger" class="rot dialog-trigger" data-target="#your-store-dialog" data-content="/partials/your-store-modal.html?delay=1500&amp;v={version}">
           <svg class="icon"><use xlink:href="#store-icon"></use></svg>
           <span>Shopping</span>
           <b data-ui="user.storeId">Texas-Lewisville</b>
         </button>
-        <button id="zip-modal-trigger" class="rot dialog-trigger" data-target="#zip-dialog" data-content="/partials/zip-modal.html">
+        <button id="zip-modal-trigger" class="rot dialog-trigger" data-target="#zip-dialog" data-content="/partials/zip-modal.html?v={version}">
           <svg class="icon"><use xlink:href="#delivery-icon"></use></svg>
           <span>Deliver to</span>
           <b data-ui="user.zipCode">76104</b>
@@ -63,99 +60,128 @@
     </div>
   </div>
   <div class="hBottom">
-    <div class="hSearch">
-      <div class="site-search-group" id="site-search">
-        <input class="site-search" type="search" placeholder="Search At Home" aria-label="Search At Home">
-        <button aria-label="search"><svg class="icon"><use xlink:href="#magnifier-icon"></use></svg></button>
-      </div>
+    <button type="button" class="mobile-menu menu-button" aria-label="Categories" aria-expanded="false" aria-controls="site-navigation">
+      <svg class="icon menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path class="mi-t" d="M3 19H21"></path>
+        <path class="mi-tm" d="M3 12H21"></path>
+        <path class="mi-bm" d="M3 12H21"></path>
+        <path class="mi-b" d="M3 5H21"></path>
+      </svg>
+    </button>
+    <button type="button" class="mobile-search" aria-label="Search" aria-controls="header-search" aria-expanded="false">
+      <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#magnifier-icon"></use></svg>
+    </button>
+    <div class="hSearch" id="header-search">
+      <form class="site-search-group" id="site-search" role="search" action="/plp">
+        <div class="Field-Group inside">
+          <input id="site-search-input" class="site-search" type="search" name="q" required autocomplete="off" aria-label="Search At Home" placeholder="Search">
+          <button class="btn sm" type="submit" aria-label="Search"><svg class="icon"><use xlink:href="#magnifier-icon"></use></svg></button>
+        </div>
+        <div class="search-suggestions" hidden>
+          <div id="site-search-options" role="listbox" aria-label="Search suggestions"></div>
+          <span role="status"></span>
+        </div>
+      </form>
     </div>
     <a href="/" class="hLogo">
-      <img src="/images/at-home-logo.svg" aria-label="At Home homepage" alt="the at home logo">
+      <img src="/images/at-home-logo.svg" aria-label="At Home homepage" alt="At Home">
+      <span class="brand-signature">Redefined</span>
     </a>
     <div class="hAccountActions">
-      <div class="Dropdown">
-        <a href="#" class="dTrigger">
-          <svg class="icon"><use xlink:href="#account-icon"></use></svg>
-          <span>Hi, <span data-ui="user.firstName">Bob</span></span>
-        </a>
-        <div class="dOverlay"></div>
-      </div>
+      <button type="button" popovertarget="account-dropdown" aria-label="Account">
+        <svg class="icon"><use xlink:href="#account-icon"></use></svg>
+        <span>Account</span>
+      </button>
+      <div class="Dropdown" id="account-dropdown" popover="auto" data-position="bottom-end" data-content="/partials/account-dropdown.html"></div>
       <a href="#">
         <svg class="icon outline"><use xlink:href="#heart-icon"></use></svg>
         <span>Wishlist <i data-ui="user.wishlistItems" data-ui-hide-empty="true"></i></span>
       </a>
-      <a href="#">
+      <button type="button" aria-label="Cart" popovertarget="cart-dropdown">
         <svg class="icon"><use xlink:href="#cart-icon"></use></svg>
         <span>Cart</span>
-        <span class="cart-indicator" data-ui="user.cartItems" data-ui-hide-empty="true">3</span>
-      </a>
+        <span class="cart-indicator" data-ui="user.cartItems" data-ui-hide-empty="true" hidden></span>
+      </button>
+      <div class="Dropdown" id="cart-dropdown" popover="auto" data-position="bottom-end" data-content="/partials/cart-dropdown.html?v={version}"></div>
     </div>
     <nav class="hNav" role="navigation" id="site-navigation">
       <div class="nav-items">
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#outdoor-dropdown" aria-expanded="false" aria-haspopup="dialog">Outdoor</a>
-          <div id="outdoor-furniture-decor-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Holidays &amp; Gifts</a>
+          <button type="button" popovertarget="holiday-dropdown" aria-label="Browse Holidays &amp; Gifts">▾</button>
+          <div id="holiday-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/holiday?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#furniture-dropdown" aria-expanded="false" aria-haspopup="dialog">Furniture</a>
-          <div id="furniture-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Furniture</a>
+          <button type="button" popovertarget="furniture-dropdown" aria-label="Browse Furniture">▾</button>
+          <div id="furniture-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/furniture?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#rugs-dropdown" aria-expanded="false" aria-haspopup="dialog">Rugs</a>
-          <div id="rugs-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Rugs</a>
+          <button type="button" popovertarget="rugs-dropdown" aria-label="Browse Rugs">▾</button>
+          <div id="rugs-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/rugs?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#wall-decor-dropdown" aria-expanded="false" aria-haspopup="dialog">Wall Art & Mirrors</a>
-          <div id="wall-decor-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Wall Art & Mirrors</a>
+          <button type="button" popovertarget="wall-decor-dropdown" aria-label="Browse Wall Art & Mirrors">▾</button>
+          <div id="wall-decor-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/wall-decor?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#home-decor-dropdown" aria-expanded="false" aria-haspopup="dialog">Décor</a>
-          <div id="home-decor-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Décor</a>
+          <button type="button" popovertarget="home-decor-dropdown" aria-label="Browse Décor">▾</button>
+          <div id="home-decor-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/home-decor?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#pillows-dropdown" aria-expanded="false" aria-haspopup="dialog">Pillows</a>
-          <div id="pillows-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Pillows</a>
+          <button type="button" popovertarget="pillows-dropdown" aria-label="Browse Pillows">▾</button>
+          <div id="pillows-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/pillows?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#kitchen-dining-dropdown" aria-expanded="false" aria-haspopup="dialog">Kitchen & Dining</a>
-          <div id="kitchen-dining-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Kitchen & Dining</a>
+          <button type="button" popovertarget="kitchen-dining-dropdown" aria-label="Browse Kitchen & Dining">▾</button>
+          <div id="kitchen-dining-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/kitchen-dining?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#bed-bath-dropdown" aria-expanded="false" aria-haspopup="dialog">Bed & Bath</a>
-          <div id="bed-bath-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Bed & Bath</a>
+          <button type="button" popovertarget="bed-bath-dropdown" aria-label="Browse Bed & Bath">▾</button>
+          <div id="bed-bath-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/bed-bath?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#window-dropdown" aria-expanded="false" aria-haspopup="dialog">Window</a>
-          <div id="window-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Window</a>
+          <button type="button" popovertarget="window-dropdown" aria-label="Browse Window">▾</button>
+          <div id="window-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/window?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#lighting-dropdown" aria-expanded="false" aria-haspopup="dialog">Lighting</a>
-          <div id="lighting-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Lighting</a>
+          <button type="button" popovertarget="lighting-dropdown" aria-label="Browse Lighting">▾</button>
+          <div id="lighting-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/lighting?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#storage-organization-dropdown" aria-expanded="false" aria-haspopup="dialog">Storage</a>
-          <div id="storage-organization-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Storage</a>
+          <button type="button" popovertarget="storage-organization-dropdown" aria-label="Browse Storage">▾</button>
+          <div id="storage-organization-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/storage-organization?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#holidays-dropdown" aria-expanded="false" aria-haspopup="dialog">Holidays</a>
-          <div id="holiday-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Outdoor</a>
+          <button type="button" popovertarget="outdoor-furniture-decor-dropdown" aria-label="Browse Outdoor">▾</button>
+          <div id="outdoor-furniture-decor-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/outdoor-furniture-decor?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#clearance-dropdown" aria-expanded="false" aria-haspopup="dialog">Sale & Clearance</a>
-          <div id="clearance-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Sale & Clearance</a>
+          <button type="button" popovertarget="clearance-dropdown" aria-label="Browse Sale & Clearance">▾</button>
+          <div id="clearance-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/clearance?type=html&amp;device=desktop"></div>
         </div>
       </div>
-      <div class="nav-subcats"></div>
     </nav>
-    <div class="hContent">
-      <img loading="eager" style="width: 100%; aspect-ratio: 45 / 2;" onload="monitor.push('eager loading image')" src="/placeholder/1800/80/c:eeeeee/t:Header Banner" alt="a thing number 1"/>
-    </div>
   </div>
 </header>
-<dialog class="Dialog sm" id="zip-dialog" aria-label="A zipcode dialog" aria-modal="false" hidden>
-  <button aria-label="close dialog" class="btn-close"></button>
+<dialog class="Dialog sm" id="zip-dialog" aria-labelledby="zip-dialog-title" aria-modal="true" hidden>
+  <button type="button" aria-label="Close Delivery ZIP" class="btn-close"></button>
+  <h2 id="zip-dialog-title" class="dHeader">Delivery ZIP</h2>
   <div class="dContent"></div>
 </dialog>
-<dialog class="Dialog sm" id="your-store-dialog" aria-label="Your Store dialog" aria-modal="false" hidden>
-  <button aria-label="close dialog" class="btn-close"></button> <div class="dContent"></div>
+<dialog class="Dialog md" id="your-store-dialog" aria-labelledby="your-store-title" aria-modal="true" hidden>
+  <button type="button" aria-label="Close Your Store" class="btn-close"></button>
+  <h2 id="your-store-title" class="dHeader">Your Store</h2>
+  <div class="dContent"></div>
 </dialog>

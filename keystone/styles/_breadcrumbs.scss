@@ -1,0 +1,32 @@
+@use "variables" as *;
+
+.Breadcrumbs {
+  ol {
+    font-size: $font-size-xs;
+    color: $color-ah-black;
+    list-style-type: none;  
+    display: flex;  
+    align-items:center;
+    gap: $spacing-xxs;
+    overflow-x: auto;
+    padding: $spacing-xxs 0;
+  }
+  li:nth-child(n+2)::before {
+    content: var(--breadcrumb-separator, "/");
+    margin-right: $spacing-xxs;
+  }
+  a {
+    display: inline-block;
+    &:is(:active,:link) {
+      color: $color-ah-black;
+      text-decoration: none;
+    }
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  li[aria-current] a:hover {
+    text-decoration: none;
+    cursor: default;
+  }
+}

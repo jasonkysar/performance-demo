@@ -1,0 +1,76 @@
+.indicators {
+  display: flex;
+  flex-direction: row;
+  gap: var(--dot-gap);
+  transition: transform 300ms;
+
+  button {
+    color: transparent;
+    transition: transform 300ms, background 300ms, opacity 200ms, width 200ms, background-color 300ms;
+    text-align: center;
+    width: var(--dot-width);
+    height: var(--dot-height);
+    border-radius: var(--dot-border-radius);
+    background-color: var(--dot-color);
+    border: 1px solid var(--dot-border);
+    padding: 0;
+
+    &.is-selected {
+      opacity: 1;
+      width: var(--dot-selected-width);
+      background-color: var(--dot-selected);
+      border: 1px solid var(--dot-selected-border);
+    }
+
+    &.is-small {
+      opacity: 0.8;
+    }
+
+    &.is-first+.is-small,
+    &.is-first.is-small {
+      transform: var(--dot-small-first-transform);
+    }
+
+    &.is-selected~.is-small {
+      transform: var(--dot-small-last-transform);
+    }
+
+    &.is-mini {
+      opacity: 0.6;
+
+      &.is-first {
+        transform: var(--dot-mini-first-transform);
+      }
+
+      &.is-last {
+        transform: var(--dot-mini-last-transform);
+      }
+    }
+
+    &.is-last~.dot,
+    &:not(.is-first, .is-first ~ .dot) {
+      opacity: var(--dot-edge-opacity);
+      transform: var(--dot-base-transform);
+    }
+  }
+}
+
+
+
+#ci-2 {
+  --dot-width: 3px;
+  --dot-height: 3px;
+  --dot-gap: 8px;
+  --dot-edge-opacity: 0;
+  --dot-border-radius: 2px;
+  --dot-color: #242424;
+  --dot-border: transparent;
+  --dot-selected-width: 24px;
+  --dot-selected: #242424;
+  --dot-selected-border: #242424;
+  --dot-base-transform: scale(0);
+  --dot-small-first-transform: translateX(0.15em) scale(0.7) !important;
+  --dot-small-last-transform: translateX(-0.15em) scale(0.7) !important;
+  --dot-mini-first-transform: translateX(0.65em) scale(0.4) !important;
+  --dot-mini-last-transform: translateX(-0.65em) scale(0.4) !important;
+}

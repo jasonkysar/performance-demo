@@ -1,0 +1,43 @@
+@use "variables" as *;
+@use 'sass:color';
+
+.Pagination {
+  flex-direction: column;
+  color: $color-ah-black;
+  font-size: $font-size-sm;
+  gap: $spacing-s;
+}
+
+.Pagination, 
+.pgPages, 
+.pgText, 
+.pgNumbers,
+.pgPages :is(span,a) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pgCount {
+  color: $color-ah-gray;
+  text-align: center;
+}
+
+.pgPages {
+  gap: $spacing-xxs;
+  :is(span,a) {
+    text-decoration: none;
+    width: 2em;
+    height: 2em;
+  }
+  a[aria-current] {
+    background: $color-sand;
+    border-radius: $border-radius;
+  }
+  a:not([aria-current]):hover {
+    background: $color-light-sand;
+  }
+  .inactive {
+    color: $color-medium-gray !important;
+  }
+}

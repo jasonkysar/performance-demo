@@ -1,0 +1,39 @@
+@use "variables" as *;
+
+// On any block element
+// Check this: https://codepen.io/myf/pen/qGNXmm
+// Check this: https://codepen.io/ivorjetski/pen/djxVWP
+// TODO: small loaders get smaller stroke, large loaders get large stroker
+// TODO: Show on dark background, think about how to make is stand out
+
+[aria-busy="true"]:not(input,select,textarea,html,form,.btn-progress) {
+  white-space: nowrap;
+  &:before {
+    content: "";
+    color: currentColor;
+    display: inline-block;
+    width: var(--loader-size, 1em);
+    height: var(--loader-size, 1em);
+    mask: var(--spinner-icon);
+    mask-size: var(--loader-size, 1em);
+    mask-mode: luminance;
+    background-color: currentColor;
+    vertical-align: -.125em;
+    animation: spinning 2s infinite cubic-bezier(0.4, .2, 0.4, .8);
+  }
+  &:is(:empty,.loader-center) {
+    text-align: center;
+  }
+  &:not(:empty):before {
+    margin-inline-end: $spacing-xs;
+  }
+}
+ 
+// Progress controls must remain pointer targets so their click guard can run.
+[aria-busy=true]:is([role=button],[type=button],[type=reset],[type=submit],a,button):not([data-state=progress]) {
+  pointer-events: none;
+}
+
+[aria-busy=true]:not(input,select,textarea,html,form):not(:empty):before {
+  margin-inline-end: $spacing-xs;
+}

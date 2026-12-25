@@ -1,0 +1,73 @@
+@use "variables" as *;
+@use 'sass:color';
+
+.Qty {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  font-size: $font-size-sm;
+  gap: $spacing-xs;
+  height: 1.25em;
+  
+  &::before {
+    content: "";
+    width: 2em;
+    position: absolute;
+    inset: auto 0 0 auto;
+    border-bottom: 1px solid $color-ah-black;
+  }
+  &::after {
+    content: "";
+    width: .8em;
+    height: .8em;
+    background: var(--chevron-icon) no-repeat;
+    position: absolute;
+    right: 0;
+    pointer-events: none;
+  }
+  label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  select {
+    padding-left: 2.5em;
+    padding-right: 0em;
+    appearance: none;
+    background-color: transparent;
+    margin: 0;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: inherit;
+    line-height: inherit;
+    border: none;
+    outline: none;
+  }
+  input {
+    display: none;
+    margin-left: 2.5em;
+    width: 2em;
+    border: none;
+    text-align: center;
+    &:focus-visible {
+      outline: 2px solid color.adjust($color-focus, $lightness: 80%);
+      outline-offset: 2px;
+    }
+  }
+  &.is-high-quantity {
+    select {
+      display: none;
+    }
+    label {
+      pointer-events: all;
+    }
+    input {
+      display: inline-block;
+    }
+    &::after {
+      display: none;
+    }
+  }
+}

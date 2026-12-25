@@ -1,0 +1,28 @@
+.Gallery img {
+  width: 100%;
+  height: auto;
+}
+
+.gSlide {
+  transition: transformOrigin 200ms, background-size 200ms;
+}
+
+.gSlide.zoom {
+  .gImage {
+    width: 100%;
+    height: 100%;
+    transition: filter 200ms, backdrop-filter 200ms, background-size 200ms;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    cursor: crosshair;
+    display: block;
+  }
+
+  &.loading {
+    img { filter: blur(5px); }
+    backdrop-filter: blur(5px);
+    // background-color: #ffffff;
+  }
+}
+

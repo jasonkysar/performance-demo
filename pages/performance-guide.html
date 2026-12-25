@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Performance field guide · At Home</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/performance-guide.css?v={version}">
+</head>
+<body>
+<header class="mast"><a href="/" aria-label="At Home storefront"><img src="/images/at-home-logo.svg" width="116" height="25" alt="At Home"></a><nav aria-label="Guide"><a href="#patterns">Patterns</a><a href="#measurements">Measurements</a></nav></header>
+<main>
+<section class="intro">
+  <div><h1>Performance<br><em>field guide</em></h1>
+  <p>Follow a storefront visit from the first paint to the next product. See what loads, what waits, and what changes in the measurements.</p></div>
+  <nav class="journey" aria-label="Open a storefront demo"><h2>Explore the demos</h2>
+    <a href="/"><span>Home</span><small>Header &amp; search</small><b aria-hidden="true">↗</b></a>
+    <a href="/plp"><span>Product listing</span><small>Grid &amp; filters</small><b aria-hidden="true">↗</b></a>
+    <a href="/pdp"><span>Product detail</span><small>Gallery &amp; recommendations</small><b aria-hidden="true">↗</b></a>
+  </nav>
+</section>
+<section id="patterns" class="section">
+  <div class="section-head"><h2>Pattern library</h2><p>Open a pattern for its implementation and a way to try it. The monitor in the corner of each storefront page logs loads as they happen.</p></div>
+  <include="../includes/_guide-patterns.html" />
+</section>
+<section id="measurements" class="section">
+  <div class="section-head"><h2>Measurement log</h2><p>Compare a cold visit on the original build with the same route and device on the updated storefront. Each value is the median of three Lighthouse navigations.</p></div>
+  <div class="controls"><label>Page <select id="route"><option value="home">Home</option><option value="plp">Product listing</option><option value="pdp">Product detail</option></select></label>
+  <label>Device <select id="profile"><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select></label></div>
+  <p id="capture" role="status">Loading measurements…</p>
+  <div class="table-wrap"><table><caption>Cold navigation results</caption><thead><tr><th scope="col">Metric</th><th scope="col">Baseline</th><th scope="col">Updated</th><th scope="col">Change</th></tr></thead><tbody id="results"></tbody></table></div>
+  <noscript>Enable JavaScript to compare measurements by page and device.</noscript>
+  <details><summary>How to read the Web Vitals</summary><div class="notes">
+    <p><strong>Largest Contentful Paint (LCP)</strong> measures when the largest visible image or text block paints. Project target ≤ 1.5 s.</p>
+    <p><strong>Cumulative Layout Shift (CLS)</strong> measures how much content moves unexpectedly. Project target ≤ 0.05.</p>
+    <p><strong>Interaction to Next Paint (INP)</strong> measures responsiveness across a visit. Project target ≤ 100 ms. These cold navigations have no input. To investigate, record a DevTools Performance trace while opening Search, Cart, or a filter and inspect the Interactions track. Field assessment needs real visits at the 75th percentile.</p>
+    <p><strong>Total Blocking Time (TBT)</strong> measures main-thread blocking during the lab load. The score, requests, and transfer size describe the whole page. Changes can reflect several patterns at once.</p>
+  </div></details>
+  <details><summary>Repeat the comparison</summary><div class="notes"><p>Start the demo with <code>bun run server</code>. With Lighthouse 13.4.1 installed, record three fresh runs per route and profile. For example, run this mobile Home command three times, changing the final number each time.</p>
+  <pre><code>lighthouse http://localhost:3000/ --only-categories=performance \
+  --chrome-flags="--headless --disable-extensions" \
+  --output=json --output-path=home-mobile-1.json</code></pre>
+  <p>Use <code>/plp</code> and <code>/pdp</code> for the other pages. Add <code>--preset=desktop</code> for desktop. Name each file <code>{route}-{profile}-{run}.json</code>. From the repo root, rebuild the comparison with a complete directory of 18 reports.</p>
+  <pre><code>bun support/compare-audits.js /path/to/reports</code></pre>
+  <p>The original reports and capture protocol live in <code>baseline/</code>. Keep default delays, placeholder data, and the minimized monitor enabled. The byte counts come from Lighthouse’s resource summary. <a href="/performance-audits.json" download>Download the individual run measurements</a>.</p></div></details>
+</section>
+</main>
+<footer><a href="/">Return to storefront ↗</a><a href="#patterns">Back to patterns ↑</a></footer>
+<script type="module" src="/js/performance-guide.js?v={version}"></script>
+</body>
+</html>

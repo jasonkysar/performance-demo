@@ -97,7 +97,7 @@ export function createDataRepository(type = 'session') {
     set: (key, value, ttlMinutes = TTL) => writeCached(key, value, ttlMinutes),
     get: (key, includeExpired) => readCached(key, includeExpired)?.data,
     getExpiry: key => readCached(key, true)?.expiry || 0,
-    getRemote: async (key, url, ttl) => {
+    getRemote: async (key, url, ttlMinutes = TTL) => {
       const cached = readCached(key);
       if ( cached ) return cached.data;
       if ( url ) return await fetchAndCache(key, url, ttlMinutes);

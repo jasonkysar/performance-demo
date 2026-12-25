@@ -14,22 +14,19 @@
 <meta property="og:type" content="website">
 <meta property="og:description" content="Explore home décor, furniture, holiday décor, outdoor lighting, patio furniture, and more from At Home your destination for stylish living on any budget.">
 <meta property="og:image" content="https://static.athome.com/image/upload/f_auto,q_auto,w_1200,h_630,c_fill/v1663006514/AH%20Brand%20Assets/AH%20Store%20Fronts/2022-288_AlbuquerqueNW_NM_0038_b.jpg">
-<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96x96.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preload" as="script" href="/js/critical.js">
 <link rel="preload" as="font" href="/fonts/roboto-variable.woff2" type="font/woff2" crossorigin="anonymous">
 <link rel="preload" as="font" href="/fonts/ivymode-regular.woff2" type="font/woff2" crossorigin="anonymous">
 <script>
   window.startTime = performance.now();
   window.monitor = [{text: 'initializing...', timestamp: performance.now() }];</script>
-<link rel="stylesheet" href="css/keystone.css?v=1794319805785" onload="window.monitor.push({text: 'keystone.css loading', group: 'stylesheets' });">
-<link rel="stylesheet" href="/css/media/keystone-min-width-768.css?v=1794319805785" media="(min-width: 768px)">
-<link rel="stylesheet" href="/css/media/keystone-pointer-coarse.css?v=1794319805785" media="(pointer: coarse)">
-<link rel="stylesheet" href="/css/media/keystone-max-width-767-98.css?v=1794319805785" media="(max-width: 767.98px)">
-<link rel="stylesheet" href="/css/media/keystone-max-width-600.css?v=1794319805785" media="(max-width: 600px)">
-<link rel="stylesheet" href="/css/media/keystone-min-width-1200.css?v=1794319805785" media="(min-width: 1200px)">
+<link rel="stylesheet" href="/css/keystone/shell.css?v=1798154479669">
 <script src="js/critical.js"></script>
-<script async defer src="/js/main.js"></script>
+<script defer src="/js/main.js?v=1798154479669"></script>
 <script>
   async function preparePage(){
     await getAtHomeUtilities();
@@ -43,6 +40,8 @@
   };
   preparePage();
 </script>
+  <link id="product-styles" rel="stylesheet" href="/css/keystone/product.css?v=1798154479669">
+  <link rel="stylesheet" href="/css/keystone/listing.css?v=1798154479669">
 <style>body {
   font-size: 14px;
 }
@@ -65,49 +64,6 @@
   justify-content: space-between;
   gap: 4px;
   flex: 1;
-}
-
-.Dropdown {
-  position: relative;
-  
-  > .dOverlay {
-    position: absolute;
-    background: white;
-    min-height: 200px;
-    min-width: 250px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-    opacity: 0;
-    display: none;
-    transform-origin: top;
-    z-index: 2000;
-    transform: scale(0.95);
-  }
-
-  .dOverlay:not(.ready):after{
-    content: "loading";
-  }
-}
-
-.Dropdown:focus-within .dOverlay,
-.dOverlay:hover {
-  transition: 
-      display 0.4s allow-discrete, 
-      opacity 0.4s, 
-      transform 0.4s;
-  /* transition-delay: .1s, .45s, .45s; */
-  transform: scale(1);
-  opacity: 1;
-  display: block;
-}
-
-
-@starting-style {
-  .Dropdown:focus-within .dOverlay,
-  .dOverlay:hover {
-    transform: scale(0.95);
-    opacity: 0;
-  }
 }
 
 .intersection-helper {
@@ -299,8 +255,8 @@
   animation: 0.3s ease-out both slide-fade-scale-new;
 } */
 </style>
-  <link rel="stylesheet" href="/css/main.css?v=1794319805785"> 
-  <link rel="stylesheet" href="/css/plp.css?v=1794319805785">
+  <link rel="stylesheet" href="/css/main.css?v=1798154479669">
+  <link rel="stylesheet" href="/css/plp.css?v=1798154479669">
 <script>(() => {
   const root = document.documentElement;
   const isPLP = root.classList.contains("page-plp");
@@ -396,6 +352,7 @@
 })();
 </script>
   <title>At Home Listing Page</title>
+  <script type="module" src="/js/plp-sort.js?v=1798154479669"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" hidden="">
@@ -435,26 +392,23 @@
 </svg>
 <header class="site-header" role="banner">
   <a href="#site-navigation" class="skip" aria-label="Skip to Site Navigation">Skip to Site Navigation</a>
-  <a href="#site-search" class="skip" aria-label="Skip to Search">Skip to Search</a>
+  <a href="#site-search-input" class="skip" aria-label="Skip to Search">Skip to Search</a>
   <a href="#main" class="skip" aria-label="Skip to Homepage Content">Skip to Homepage Content</a>
   <a href="#site-footer" class="skip" aria-label="Skip to footer content">Skip to footer content</a>
   <div class="hTop">
     <div class="hTop-inner">
       <div class="hFocusLinks">
-        <a href="#" style="font-family:var(--font-display); text-transform: uppercase;"/>Design Rewards</a>
-        <a href="#">Halloween</a>
+        <a href="#">Design Rewards</a>
+        <a href="#">Christmas</a>
         <a href="#">Free 2-Hr Pickup</a>
       </div>
-      <div class="hTopPromo">
-        <!-- A promotion -->
-      </div>
       <div class="hLocationActions">
-        <button id="your-store-modal-trigger" class="rot dialog-trigger" data-target="#your-store-dialog" data-content="/partials/your-store-modal.html?delay=1500">
+        <button id="your-store-modal-trigger" class="rot dialog-trigger" data-target="#your-store-dialog" data-content="/partials/your-store-modal.html?delay=1500&amp;v=1798154479669">
           <svg class="icon"><use xlink:href="#store-icon"></use></svg>
           <span>Shopping</span>
           <b data-ui="user.storeId">Texas-Lewisville</b>
         </button>
-        <button id="zip-modal-trigger" class="rot dialog-trigger" data-target="#zip-dialog" data-content="/partials/zip-modal.html">
+        <button id="zip-modal-trigger" class="rot dialog-trigger" data-target="#zip-dialog" data-content="/partials/zip-modal.html?v=1798154479669">
           <svg class="icon"><use xlink:href="#delivery-icon"></use></svg>
           <span>Deliver to</span>
           <b data-ui="user.zipCode">76104</b>
@@ -463,102 +417,135 @@
     </div>
   </div>
   <div class="hBottom">
-    <div class="hSearch">
-      <div class="site-search-group" id="site-search">
-        <input class="site-search" type="search" placeholder="Search At Home" aria-label="Search At Home">
-        <button aria-label="search"><svg class="icon"><use xlink:href="#magnifier-icon"></use></svg></button>
-      </div>
+    <button type="button" class="mobile-menu menu-button" aria-label="Categories" aria-expanded="false" aria-controls="site-navigation">
+      <svg class="icon menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path class="mi-t" d="M3 19H21"></path>
+        <path class="mi-tm" d="M3 12H21"></path>
+        <path class="mi-bm" d="M3 12H21"></path>
+        <path class="mi-b" d="M3 5H21"></path>
+      </svg>
+    </button>
+    <button type="button" class="mobile-search" aria-label="Search" aria-controls="header-search" aria-expanded="false">
+      <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#magnifier-icon"></use></svg>
+    </button>
+    <div class="hSearch" id="header-search">
+      <form class="site-search-group" id="site-search" role="search" action="/plp">
+        <div class="Field-Group inside">
+          <input id="site-search-input" class="site-search" type="search" name="q" required autocomplete="off" aria-label="Search At Home" placeholder="Search">
+          <button class="btn sm" type="submit" aria-label="Search"><svg class="icon"><use xlink:href="#magnifier-icon"></use></svg></button>
+        </div>
+        <div class="search-suggestions" hidden>
+          <div id="site-search-options" role="listbox" aria-label="Search suggestions"></div>
+          <span role="status"></span>
+        </div>
+      </form>
     </div>
     <a href="/" class="hLogo">
-      <img src="/images/at-home-logo.svg" aria-label="At Home homepage" alt="the at home logo">
+      <img src="/images/at-home-logo.svg" aria-label="At Home homepage" alt="At Home">
+      <span class="brand-signature">Redefined</span>
     </a>
     <div class="hAccountActions">
-      <div class="Dropdown">
-        <a href="#" class="dTrigger">
-          <svg class="icon"><use xlink:href="#account-icon"></use></svg>
-          <span>Hi, <span data-ui="user.firstName">Bob</span></span>
-        </a>
-        <div class="dOverlay"></div>
-      </div>
+      <button type="button" popovertarget="account-dropdown" aria-label="Account">
+        <svg class="icon"><use xlink:href="#account-icon"></use></svg>
+        <span>Account</span>
+      </button>
+      <div class="Dropdown" id="account-dropdown" popover="auto" data-position="bottom-end" data-content="/partials/account-dropdown.html"></div>
       <a href="#">
         <svg class="icon outline"><use xlink:href="#heart-icon"></use></svg>
         <span>Wishlist <i data-ui="user.wishlistItems" data-ui-hide-empty="true"></i></span>
       </a>
-      <a href="#">
+      <button type="button" aria-label="Cart" popovertarget="cart-dropdown">
         <svg class="icon"><use xlink:href="#cart-icon"></use></svg>
         <span>Cart</span>
-        <span class="cart-indicator" data-ui="user.cartItems" data-ui-hide-empty="true">3</span>
-      </a>
+        <span class="cart-indicator" data-ui="user.cartItems" data-ui-hide-empty="true" hidden></span>
+      </button>
+      <div class="Dropdown" id="cart-dropdown" popover="auto" data-position="bottom-end" data-content="/partials/cart-dropdown.html?v=1798154479669"></div>
     </div>
     <nav class="hNav" role="navigation" id="site-navigation">
       <div class="nav-items">
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#outdoor-dropdown" aria-expanded="false" aria-haspopup="dialog">Outdoor</a>
-          <div id="outdoor-furniture-decor-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Holidays &amp; Gifts</a>
+          <button type="button" popovertarget="holiday-dropdown" aria-label="Browse Holidays &amp; Gifts">▾</button>
+          <div id="holiday-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/holiday?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#furniture-dropdown" aria-expanded="false" aria-haspopup="dialog">Furniture</a>
-          <div id="furniture-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Furniture</a>
+          <button type="button" popovertarget="furniture-dropdown" aria-label="Browse Furniture">▾</button>
+          <div id="furniture-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/furniture?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#rugs-dropdown" aria-expanded="false" aria-haspopup="dialog">Rugs</a>
-          <div id="rugs-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Rugs</a>
+          <button type="button" popovertarget="rugs-dropdown" aria-label="Browse Rugs">▾</button>
+          <div id="rugs-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/rugs?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#wall-decor-dropdown" aria-expanded="false" aria-haspopup="dialog">Wall Art & Mirrors</a>
-          <div id="wall-decor-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Wall Art & Mirrors</a>
+          <button type="button" popovertarget="wall-decor-dropdown" aria-label="Browse Wall Art & Mirrors">▾</button>
+          <div id="wall-decor-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/wall-decor?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#home-decor-dropdown" aria-expanded="false" aria-haspopup="dialog">Décor</a>
-          <div id="home-decor-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Décor</a>
+          <button type="button" popovertarget="home-decor-dropdown" aria-label="Browse Décor">▾</button>
+          <div id="home-decor-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/home-decor?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#pillows-dropdown" aria-expanded="false" aria-haspopup="dialog">Pillows</a>
-          <div id="pillows-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Pillows</a>
+          <button type="button" popovertarget="pillows-dropdown" aria-label="Browse Pillows">▾</button>
+          <div id="pillows-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/pillows?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#kitchen-dining-dropdown" aria-expanded="false" aria-haspopup="dialog">Kitchen & Dining</a>
-          <div id="kitchen-dining-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Kitchen & Dining</a>
+          <button type="button" popovertarget="kitchen-dining-dropdown" aria-label="Browse Kitchen & Dining">▾</button>
+          <div id="kitchen-dining-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/kitchen-dining?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#bed-bath-dropdown" aria-expanded="false" aria-haspopup="dialog">Bed & Bath</a>
-          <div id="bed-bath-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Bed & Bath</a>
+          <button type="button" popovertarget="bed-bath-dropdown" aria-label="Browse Bed & Bath">▾</button>
+          <div id="bed-bath-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/bed-bath?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#window-dropdown" aria-expanded="false" aria-haspopup="dialog">Window</a>
-          <div id="window-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Window</a>
+          <button type="button" popovertarget="window-dropdown" aria-label="Browse Window">▾</button>
+          <div id="window-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/window?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#lighting-dropdown" aria-expanded="false" aria-haspopup="dialog">Lighting</a>
-          <div id="lighting-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Lighting</a>
+          <button type="button" popovertarget="lighting-dropdown" aria-label="Browse Lighting">▾</button>
+          <div id="lighting-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/lighting?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#storage-organization-dropdown" aria-expanded="false" aria-haspopup="dialog">Storage</a>
-          <div id="storage-organization-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Storage</a>
+          <button type="button" popovertarget="storage-organization-dropdown" aria-label="Browse Storage">▾</button>
+          <div id="storage-organization-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/storage-organization?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#holidays-dropdown" aria-expanded="false" aria-haspopup="dialog">Holidays</a>
-          <div id="holiday-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Outdoor</a>
+          <button type="button" popovertarget="outdoor-furniture-decor-dropdown" aria-label="Browse Outdoor">▾</button>
+          <div id="outdoor-furniture-decor-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/outdoor-furniture-decor?type=html&amp;device=desktop"></div>
         </div>
         <div class="nav-item-l1">
-          <a href="/plp" aria-controls="#clearance-dropdown" aria-expanded="false" aria-haspopup="dialog">Sale & Clearance</a>
-          <div id="clearance-dropdown" class="nav-dropdown" hidden></div>
+          <a href="/plp">Sale & Clearance</a>
+          <button type="button" popovertarget="clearance-dropdown" aria-label="Browse Sale & Clearance">▾</button>
+          <div id="clearance-dropdown" class="Dropdown nav-dropdown" popover="auto" data-content="/navigation/clearance?type=html&amp;device=desktop"></div>
         </div>
       </div>
-      <div class="nav-subcats"></div>
     </nav>
-    <div class="hContent">
-      <img loading="eager" style="width: 100%; aspect-ratio: 45 / 2;" onload="monitor.push('eager loading image')" src="/placeholder/1800/80/c:eeeeee/t:Header Banner" alt="a thing number 1"/>
-    </div>
   </div>
 </header>
-<dialog class="Dialog sm" id="zip-dialog" aria-label="A zipcode dialog" aria-modal="false" hidden>
-  <button aria-label="close dialog" class="btn-close"></button>
+<dialog class="Dialog sm" id="zip-dialog" aria-labelledby="zip-dialog-title" aria-modal="true" hidden>
+  <button type="button" aria-label="Close Delivery ZIP" class="btn-close"></button>
+  <h2 id="zip-dialog-title" class="dHeader">Delivery ZIP</h2>
   <div class="dContent"></div>
 </dialog>
-<dialog class="Dialog sm" id="your-store-dialog" aria-label="Your Store dialog" aria-modal="false" hidden>
-  <button aria-label="close dialog" class="btn-close"></button> <div class="dContent"></div>
+<dialog class="Dialog md" id="your-store-dialog" aria-labelledby="your-store-title" aria-modal="true" hidden>
+  <button type="button" aria-label="Close Your Store" class="btn-close"></button>
+  <h2 id="your-store-title" class="dHeader">Your Store</h2>
+  <div class="dContent"></div>
 </dialog>
+  <aside class="mobile-offer" aria-label="Featured collection">
+    <strong>Global Header Banner</strong>
+    <a href="#chair-grid">Shop Now</a>
+  </aside>
   <main class="page Category" role="main" id="main">
     <header class="cHeading">
       <nav aria-label="Breadcrumb" class="Breadcrumbs">
@@ -573,130 +560,36 @@
         <h2>Find modern and cozy seating options</h2>
       </hgroup>
     </header>
-    <aside class="cSidebar" role="navigation">
-<style>
-  .Refinements {
-    display: grid;
-    gap: 16px;
-  }
-  .Expander.RefinementGroup {
-    padding-inline: 0;
-  }
-  .Expander.RefinementGroup summary {
-    margin-bottom: 8px; 
-  }
-
-  .Expander.RefinementGroup:last-child {
-    border-bottom: none;
-  }
-
-  .RefinementGroup[data-refinement="color"] .RefinementValues {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-  
-  .RefinementGroup[data-refinement="color"] a {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .RefinementGroup em {
-    font-style: normal;
-  }
-
-  .RefinementSwatch {
-    display: block;
-    background: var(--swatch);
-    width: 16px;
-    height: 16px;
-    border-radius: 50vw;
-  }
-
-  .RefinementGroup:not([data-refinement="color"]) a:before {
-    content: "[]";
-  }
-</style>
-
-<div class="Refinements">
-  <details class="Expander RefinementGroup" data-refinement="color" open>
-    <summary><span>Color</span></summary>
-    <div class="RefinementValues">
-      <a href="#" data-item-count="10">
-        <span class="RefinementSwatch" style="--swatch: blue;"></span>
-        <span>Blue <em>(10)</em></span>
-      </a>
-      <a href="#" data-item-count="8">
-        <span class="RefinementSwatch" style="--swatch: red;"></span>
-        <span>Red <em>(8)</em></span>
-      </a>
-      <a href="#" data-item-count="6">
-        <span class="RefinementSwatch" style="--swatch: green;"></span>
-        <span>Green <em>(6)</em></span>
-      </a>
-    </div>
-  </details>
-  <details class="Expander RefinementGroup" data-refinement="price" open>
-    <summary><span>Price</span></summary>
-    <div>
-      <div class="h-list g-2">
-        <select name="price-low" id="price-low" aria-label="Select Minimum Price">
-          <option>Min</option>
-          <option value="0">0</option>
-          <option value="100">100</option>
-        </select>
-        <span>to</span>
-        <select name="price-high" id="price-high" aria-label="Select Maximum Price">
-          <option>Max</option>
-          <option value="0">100</option>
-          <option value="100">200</option>
-        </select>
-      </div>
-    </div>
-  </details>
-  <details class="Expander RefinementGroup" open>
-    <summary><span>Style</span></summary>
-    <div class="v-list g-2">
-      <a href="#" data-item-count="20">Traditional <em>(20)</em></a>
-      <a href="#" data-item-count="10">Rustic/Farmhouse <em>(10)</em></a>
-      <a href="#" data-item-count="5">Modern/Contemporary <em>(5)</em></a>
-      <a href="#" data-item-count="1">Boho Chic <em>(1)</em></a>
-    </div>
-  </details>
-</div>
-    </aside>
     <article class="cContent">
-
-<style>
-  .content-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-block: 0 12px;
-  }
-</style>
 <div class="content-top">
   <span>145 items</span>
-  <div class="Custom-Select tight svelte-oqoa1v" id="grid-sort-selector" aria-controls="grid-sort-selector-options">
-    <button id="grid-sort-selector-selector" class="selector svelte-oqoa1v" tabindex="0" aria-label="Choose Sort"
-            aria-haspopup="true" aria-expanded="false" aria-controls="grid-sort-selector-options">Most Popular</button>
-    <div id="grid-sort-selector-options" class="options" role="listbox" tabindex="-1"
-         aria-labelledby="grid-sort-selector-selector">
-      <button role="option" aria-selected="true" data-value="Credera with Availability v2" tabindex="-1">Most
-        Popular</button>
-      <button role="option" aria-selected="false" data-value="PriceHighToLow" tabindex="-1">Price High To Low</button>
-      <button role="option" aria-selected="false" data-value="PriceLowToHigh" tabindex="-1">Price Low to High</button>
-      <button role="option" aria-selected="false" data-value="RatingHighToLow" tabindex="-1">Top Rated</button>
+  <section class="filter-buttons" aria-label="Filter products">
+    <button type="button" class="btn tertiary dialog-trigger" data-target="#filter-sheet" data-section="shopping" aria-haspopup="dialog" aria-controls="filter-sheet">Pickup or Shipping</button>
+    <button type="button" class="btn tertiary dialog-trigger mobile-filter" data-target="#filter-sheet" data-section="new" aria-haspopup="dialog" aria-controls="filter-sheet">New Arrivals</button>
+    <button type="button" class="btn tertiary dialog-trigger" data-target="#filter-sheet" data-section="color" aria-haspopup="dialog" aria-controls="filter-sheet">Color</button>
+    <button type="button" class="btn tertiary dialog-trigger" data-target="#filter-sheet" data-section="price" aria-haspopup="dialog" aria-controls="filter-sheet">Price</button>
+    <button type="button" class="btn tertiary dialog-trigger" data-target="#filter-sheet" data-section="style" aria-haspopup="dialog" aria-controls="filter-sheet">Style</button>
+    <button type="button" class="btn tertiary dialog-trigger" data-target="#filter-sheet" data-section="design" aria-haspopup="dialog" aria-controls="filter-sheet">Design Type</button>
+    <button type="button" class="btn tertiary dialog-trigger" data-target="#filter-sheet" data-section="" aria-haspopup="dialog" aria-controls="filter-sheet"><span class="desktop-filter-label">All Filters</span><span class="mobile-filter">Filters &amp; Sort</span></button>
+  </section>
+  <div class="Custom-Select tight" id="grid-sort-selector" data-value="Credera with Availability v2">
+    <span id="grid-sort-label">Sort by</span>
+    <button type="button" class="selector" id="grid-sort-trigger" aria-labelledby="grid-sort-label grid-sort-trigger"
+            aria-haspopup="listbox" aria-expanded="false" aria-controls="grid-sort-selector-options">Most Popular</button>
+    <div id="grid-sort-selector-options" class="options" role="listbox" aria-labelledby="grid-sort-label">
+      <button type="button" role="option" aria-selected="true" data-value="Credera with Availability v2" tabindex="-1">Most Popular</button>
+      <button type="button" role="option" aria-selected="false" data-value="PriceHighToLow" tabindex="-1">Price High To Low</button>
+      <button type="button" role="option" aria-selected="false" data-value="PriceLowToHigh" tabindex="-1">Price Low to High</button>
+      <button type="button" role="option" aria-selected="false" data-value="RatingHighToLow" tabindex="-1">Top Rated</button>
     </div>
-    <input name="grid-sort-selector" type="hidden" value="1">
+    <input name="grid-sort-selector" type="hidden" value="Credera with Availability v2">
   </div>
 </div>
-<div class="ProductGrid">
+<div class="ProductGrid" id="chair-grid">
   <div class="ProductTile">
     <picture>
       <source srcset="/placeholder/600/600/c:FFF09C/t:Product-1" media="(min-width: 768px)">
-      <img class="ptImage" style="--vt:p-1" src="/placeholder/400/400/c:FFF09C/t:Product-1" alt="product 1" loading="lazy"
+      <img class="ptImage" style="--vt:p-1" src="/placeholder/400/400/c:FFF09C/t:Product-1" alt="Product 1" loading="lazy"
            onload="monitor.push({ text: 'Lazy loading product image', size: '40kb', group: 'images'})">
     </picture>
     <div class="Badge-List"><span class="Badge online-only">Online Only</span></div>
@@ -725,7 +618,7 @@
   <div class="ProductTile">
     <picture>
       <source srcset="/placeholder/600/600/c:FFDAB9/t:Product-2" media="(min-width: 768px)">
-      <img class="ptImage" style="--vt:p-2" src="/placeholder/400/400/c:FFDAB9/t:Product-2" alt="product 2" loading="lazy"
+      <img class="ptImage" style="--vt:p-2" src="/placeholder/400/400/c:FFDAB9/t:Product-2" alt="Product 2" loading="lazy"
            onload="monitor.push({ text: 'Lazy loading product image', size: '40kb', group: 'images'})">
     </picture>
     <a class="Rating" aria-label="See 28 reviews" href="#reviews" style="--star-rating: 2.2;">
@@ -1433,6 +1326,156 @@
 </nav>
 <script async src="/js/filter.js"></script>
     </article> 
+<dialog class="Dialog sheet filter-sheet" id="filter-sheet" aria-labelledby="filter-title" hidden>
+  <button type="button" class="btn-close" aria-label="Close filters"></button>
+  <div class="dBody">
+    <h2 class="dHeader" id="filter-title">Filter By</h2>
+    <div class="dContent">
+      <div id="mobile-sort-slot"></div>
+      <details class="Expander" name="plp-facet" id="facet-shopping">
+        <summary>How would you like to shop?</summary>
+        <div class="filter-options">
+          <div class="Check">
+            <input type="checkbox" id="filter-shopping-store-pickup" name="shopping" value="Store pickup">
+            <label for="filter-shopping-store-pickup">Store pickup</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-shopping-ship-to-me" name="shopping" value="Ship to me">
+            <label for="filter-shopping-ship-to-me">Ship to me</label>
+          </div>
+        </div>
+      </details>
+      <details class="Expander mobile-filter" name="plp-facet" id="facet-new">
+        <summary>New Arrivals</summary>
+        <div class="Check">
+          <input type="checkbox" id="filter-new-arrivals" name="new-arrivals">
+          <label for="filter-new-arrivals">New arrivals only</label>
+        </div>
+      </details>
+      <details class="Expander" name="plp-facet" id="facet-color">
+        <summary>Color</summary>
+        <div class="filter-options color-options">
+          <div class="Check">
+            <input type="checkbox" id="filter-color-grey" name="color" value="Grey">
+            <label for="filter-color-grey" style="--swatch: #808080">Grey (4)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-blue" name="color" value="Blue">
+            <label for="filter-color-blue" style="--swatch: #0046cf">Blue (2)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-orange" name="color" value="Orange">
+            <label for="filter-color-orange" style="--swatch: #ef8500">Orange (1)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-yellow" name="color" value="Yellow">
+            <label for="filter-color-yellow" style="--swatch: #eed900">Yellow (1)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-purple" name="color" value="Purple">
+            <label for="filter-color-purple" style="--swatch: #842785">Purple (1)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-brown" name="color" value="Brown">
+            <label for="filter-color-brown" style="--swatch: #674927">Brown (4)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-white" name="color" value="White">
+            <label for="filter-color-white" style="--swatch: #fff">White (2)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-black" name="color" value="Black">
+            <label for="filter-color-black" style="--swatch: #111">Black (1)</label>
+          </div>
+        </div>
+        <details class="more-colors">
+          <summary>See all colors</summary>
+          <div class="filter-options color-options">
+          <div class="Check">
+            <input type="checkbox" id="filter-color-red" name="color" value="Red">
+            <label for="filter-color-red" style="--swatch: #b63830">Red (8)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-green" name="color" value="Green">
+            <label for="filter-color-green" style="--swatch: #33714a">Green (6)</label>
+          </div>
+          </div>
+        </details>
+      </details>
+      <details class="Expander" name="plp-facet" id="facet-price">
+        <summary>Price</summary>
+        <div class="filter-options">
+          <label>Minimum price
+          <select name="price-low"><option value="">Min</option><option value="0">$0</option><option value="100">$100</option></select>
+        </label>
+        <label>Maximum price
+          <select name="price-high"><option value="">Max</option><option value="100">$100</option><option value="200">$200</option></select>
+        </label>
+        </div>
+      </details>
+      <details class="Expander" name="plp-facet" id="facet-style">
+        <summary>Style</summary>
+        <div class="filter-options">
+          <div class="Check">
+            <input type="checkbox" id="filter-style-traditional" name="style" value="Traditional">
+            <label for="filter-style-traditional">Traditional (20)</label>
+          </div>
+        <div class="Check">
+          <input type="checkbox" id="filter-style-rustic-farmhouse" name="style" value="Rustic/Farmhouse">
+          <label for="filter-style-rustic-farmhouse">Rustic/Farmhouse (10)</label>
+        </div>
+        <div class="Check">
+          <input type="checkbox" id="filter-style-modern-contemporary" name="style" value="Modern/Contemporary">
+          <label for="filter-style-modern-contemporary">Modern/Contemporary (5)</label>
+        </div>
+        <div class="Check">
+          <input type="checkbox" id="filter-style-boho-chic" name="style" value="Boho Chic">
+          <label for="filter-style-boho-chic">Boho Chic (1)</label>
+        </div>
+        </div>
+      </details>
+      <details class="Expander" name="plp-facet" id="facet-design">
+        <summary>Design Type</summary>
+        <div class="filter-options">
+          <div class="Check">
+            <input type="checkbox" id="filter-design-armchair" name="design" value="Armchair">
+            <label for="filter-design-armchair">Armchair</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-design-recliner" name="design" value="Recliner">
+            <label for="filter-design-recliner">Recliner</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-design-wingback-chair" name="design" value="Wingback chair">
+            <label for="filter-design-wingback-chair">Wingback chair</label>
+          </div>
+        </div>
+      </details>
+      <details class="Expander" name="plp-facet" id="facet-materials">
+        <summary>Materials</summary>
+        <div class="filter-options">
+          <div class="Check">
+            <input type="checkbox" id="filter-materials-fabric" name="materials" value="Fabric">
+            <label for="filter-materials-fabric">Fabric</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-materials-wood" name="materials" value="Wood">
+            <label for="filter-materials-wood">Wood</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-materials-faux-leather" name="materials" value="Faux leather">
+            <label for="filter-materials-faux-leather">Faux leather</label>
+          </div>
+        </div>
+      </details>
+      <div class="Check stock-filter">
+        <input type="checkbox" id="filter-include-out-of-stock" name="include-out-of-stock">
+        <label for="filter-include-out-of-stock">Include out of stock</label>
+      </div>
+    </div>
+    <div class="dFooter"><button type="button" class="btn cta" data-dialog-close>Done</button></div>
+  </div>
+</dialog>
   </main>
 <style>
 footer {
@@ -1643,16 +1686,17 @@ footer {
   </div>
 </footer>
 <aside id="monitor" class="minimized">
-  <button class="toggle-button">
+  <button class="toggle-button" aria-label="Performance monitor" aria-expanded="false">
     <svg class="icon close-icon"><use xlink:href="#close-icon"></use></svg>
-    <span class="indicator"></div>
+    <span class="indicator"></span>
   </button>
   <div class="duplos">
     <div class="duplo" data-group="images"><span>images</span><span>0/0</span></div>
-    <div class="duplo" data-group="partials"><span>partials</span><span>0/0</span></div>
+    <div class="duplo" data-group="partials"><span>partials</span><span>0</span></div>
     <div class="duplo" data-group="scripts"><span>scripts</span><span>0/0</span></div>
     <div class="duplo" data-group="stylesheets"><span>stylesheets</span><span>0/0</span></div>
   </div>
+  <a class="guide-link" href="/performance-guide.html">Performance field guide ↗</a>
   <div class="rows"></div>
 </aside>
 
@@ -1743,10 +1787,14 @@ footer {
     border-radius: 50vw;
   }
 
-  #monitor.minimized .rows { display: none; } 
+  #monitor .guide-link { color: inherit; margin: 0 20px 8px; }
+  #monitor.minimized .guide-link, #monitor.minimized .rows { display: none; }
   #monitor.minimized .duplos { display: none; }  
   #monitor.minimized .close-icon { display: none; }
   #monitor.minimized  .indicator { display: block; }
+  @media (max-width: 767px) {
+    #monitor { inset: auto 12px 12px auto; max-width: calc(100vw - 24px); }
+  }
 </style>
 
 <script>
@@ -1770,7 +1818,9 @@ footer {
 
     function updateDuplos(){
       duplos.forEach( dup => {
-        dup.children[1].innerText = `${counts[dup.dataset.group].loaded}/${counts[dup.dataset.group].total}`
+        const group = dup.dataset.group;
+        const { loaded, total } = counts[group];
+        dup.children[1].innerText = group === 'partials' ? loaded : `${loaded}/${total}`;
       });
     }
 
@@ -1792,7 +1842,7 @@ footer {
     
     if ( starting ) starting.forEach(push);
     closeButton.addEventListener('click', () => {
-      monitor.classList.toggle('minimized');
+      closeButton.setAttribute('aria-expanded', String(!monitor.classList.toggle('minimized')));
     })
     return { push }
   }

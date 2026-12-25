@@ -1,0 +1,132 @@
+@use "sass:meta";
+@use "styles/dropdowns";
+@use "styles/variables";
+
+.Dropdown.nav-dropdown:popover-open {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 1rem;
+  --dropdown-gap: 0px;
+  --dropdown-width: min(56rem, 90vw);
+}
+
+#cart-dropdown {
+  @include meta.load-css("styles/loaders");
+  --dropdown-width: 26.5rem;
+  padding: 0;
+  max-height: min(35rem, 70dvh);
+  border-color: #d6d6d6;
+  text-align: start;
+
+  .cart-loader {
+    --loader-size: 2rem;
+    display: grid;
+    place-items: center;
+    min-height: 8rem;
+  }
+  .cart-loader::before { margin: 0; }
+
+  .cart-preview { --gutter: clamp(1rem, 4vw, 2rem); position: relative; }
+  .Pricing { font-size: variables.$font-size-sm; }
+  h2 { margin: 0; padding: 1.75rem 3rem 1rem var(--gutter); font-size: 1.3rem; }
+  .cart-close {
+    position: absolute;
+    inset: .25rem .25rem auto auto;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+  }
+  .cart-close svg { width: 1rem; height: 1rem; }
+  .cart-lines { list-style: none; margin: 0; padding: 0 var(--gutter) 1.75rem; }
+  .cart-lines li:not([hidden]) {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    gap: .85rem;
+    align-items: start;
+    padding-block: 1rem;
+  }
+  .cart-lines li + li { border-top: 1px solid #d6d6d6; }
+  .cart-lines small { display: block; margin-top: .25rem; color: #595959; }
+  .cart-empty { padding: 0 var(--gutter) 2rem; }
+  footer { border-top: 1px solid #d6d6d6; padding: 1.5rem var(--gutter); }
+  button { font: inherit; }
+  .cart-checkout {
+    width: 100%;
+    min-height: 3rem;
+    background: #00819d;
+    color: white;
+    border: 0;
+    border-radius: 3px;
+  }
+  .cart-totals { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: 1rem; }
+  .cart-total { display: flex; align-items: baseline; gap: .25em; }
+  .cart-edit { padding: 0; border: 0; background: transparent; color: inherit; text-decoration: underline; }
+}
+
+#account-dropdown {
+  --dropdown-width: 19rem;
+  padding: 0;
+  max-height: min(34rem, 70dvh);
+  border-color: #d6d6d6;
+  text-align: start;
+
+  .account-summary {
+    position: relative;
+    padding: 1.5rem 1.5rem 2rem;
+    background: #e6f5f8;
+  }
+  h2 {
+    margin: 0 2rem .5rem 0;
+    font: 1.35rem/1.2 var(--font-display);
+    text-transform: uppercase;
+  }
+  p { margin: 0; }
+  .account-greeting { margin-bottom: .85rem; font-size: 1.05rem; }
+  .account-caption { font-size: .875rem; }
+  .account-close {
+    position: absolute;
+    inset: .25rem .25rem auto auto;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+  }
+  .account-close svg { width: 1rem; height: 1rem; }
+  progress {
+    display: block;
+    appearance: none;
+    width: 100%;
+    height: 1rem;
+    margin: .5rem 0 .75rem;
+    border: 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: white;
+  }
+  progress::-webkit-progress-bar { background: white; }
+  progress::-webkit-progress-value { background: #009cba; border-radius: 1rem; }
+  progress::-moz-progress-bar { background: #009cba; border-radius: 1rem; }
+  .account-links {
+    display: grid;
+    padding: 1rem 1.5rem;
+  }
+  .account-links a {
+    display: block;
+    padding-block: .65rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .account-links a:is(:hover, :focus-visible) { text-decoration: underline; }
+  .account-signout {
+    width: 100%;
+    padding: 1rem;
+    border: 0;
+    border-top: 1px solid #d6d6d6;
+    background: white;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+}

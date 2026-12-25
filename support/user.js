@@ -1,37 +1,68 @@
-const FAUX_DATA = {
-  userId: [1111, 2222, 3333, 4444, 5555],
-  firstName: ['Teddy', 'Kate', 'Cleo', 'Zane', 'Lewis', 'Emma', 'Ricky'],
-  loginStatus: ['Anonymous', 'Registered', 'Authenticated', 'Registered', 'Authenticated'],
-  membershipLevel: ['None', 'Design Rewards VIP', 'Design Rewards Pro', 'Design Rewards', 'Design Rewards VIP'],
-  totalPoints: [133, 0, 242, 88, 199],
-  nextReward: ['$190', '$200', '$250', "$10", '$28'],
-  wishlistItems: [0, '(3)', '(8)', '(14)', '(7)'],
-  cartItems: [0, 1, 2, 3, 4, 0, 1, 2],
-  zipCode: ['75214', '67110', '90210', '11203', '76104'],
-  storeId: ['Texas-Lewisville', 'Texas-Fort Worth', 'Texas-Euless', 'Texas-Alliance', 'Florida-Kissimmee']
-}
-const colorRandom = () => COLORS[Math.floor(Math.random() * COLORS.length)];
-function getRandom(prop, userId){
-  if ( userId ) {
-    const index = FAUX_DATA.userId.findIndex( d => d === userId);
-    return FAUX_DATA[prop][index] || '';
-  } else {
-    const options = FAUX_DATA[prop];
-    return options[(Math.floor(Math.random() * options.length))] || '';
+const profiles = [
+  {
+    "userId": 1111,
+    "firstName": "Teddy",
+    "loginStatus": "Anonymous",
+    "membershipLevel": "None",
+    "totalPoints": 133,
+    "nextReward": "$190",
+    "wishlistItems": 0,
+    "cartItems": 0,
+    "zipCode": "75214",
+    "storeId": "Texas-Lewisville"
+  },
+  {
+    "userId": 2222,
+    "firstName": "Kate",
+    "loginStatus": "Registered",
+    "membershipLevel": "Design Rewards VIP",
+    "totalPoints": 0,
+    "nextReward": "$200",
+    "wishlistItems": "(3)",
+    "cartItems": 1,
+    "zipCode": "67110",
+    "storeId": "Texas-Fort Worth"
+  },
+  {
+    "userId": 3333,
+    "firstName": "Cleo",
+    "loginStatus": "Authenticated",
+    "membershipLevel": "Design Rewards Pro",
+    "totalPoints": 242,
+    "nextReward": "$250",
+    "wishlistItems": "(8)",
+    "cartItems": 2,
+    "zipCode": "90210",
+    "storeId": "Texas-Euless"
+  },
+  {
+    "userId": 4444,
+    "firstName": "Zane",
+    "loginStatus": "Registered",
+    "membershipLevel": "Design Rewards",
+    "totalPoints": 88,
+    "nextReward": "$10",
+    "wishlistItems": "(14)",
+    "cartItems": 3,
+    "zipCode": "11203",
+    "storeId": "Texas-Alliance"
+  },
+  {
+    "userId": 5555,
+    "firstName": "Lewis",
+    "loginStatus": "Authenticated",
+    "membershipLevel": "Design Rewards VIP",
+    "totalPoints": 199,
+    "nextReward": "$28",
+    "wishlistItems": "(7)",
+    "cartItems": 4,
+    "zipCode": "76104",
+    "storeId": "Florida-Kissimmee"
   }
-}
+];
 
-export function getData(userId){
-  return {
-    userId: userId || getRandom('userId'),
-    firstName: getRandom('firstName', userId),
-    loginStatus: getRandom('loginStatus', userId),
-    membershipLevel: getRandom('membershipLevel'),
-    totalPoints: getRandom('totalPoints', userId),
-    nextReward: getRandom('nextReward', userId),
-    wishlistItems: getRandom('wishlistItems', userId),
-    cartItems: getRandom('cartItems', userId),
-    zipCode: getRandom('zipCode', userId),
-    storeId: getRandom('storeId', userId)
-  };
+/** @param {string|number} [id] */
+export function getData(id) {
+  return profiles.find(profile => profile.userId === Number(id))
+    ?? profiles[Math.floor(Math.random() * profiles.length)];
 }

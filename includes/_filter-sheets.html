@@ -1,0 +1,150 @@
+<dialog class="Dialog sheet filter-sheet" id="filter-sheet" aria-labelledby="filter-title" hidden>
+  <button type="button" class="btn-close" aria-label="Close filters"></button>
+  <div class="dBody">
+    <h2 class="dHeader" id="filter-title">Filter By</h2>
+    <div class="dContent">
+      <div id="mobile-sort-slot"></div>
+      <details class="Expander" name="plp-facet" id="facet-shopping">
+        <summary>How would you like to shop?</summary>
+        <div class="filter-options">
+          <div class="Check">
+            <input type="checkbox" id="filter-shopping-store-pickup" name="shopping" value="Store pickup">
+            <label for="filter-shopping-store-pickup">Store pickup</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-shopping-ship-to-me" name="shopping" value="Ship to me">
+            <label for="filter-shopping-ship-to-me">Ship to me</label>
+          </div>
+        </div>
+      </details>
+      <details class="Expander mobile-filter" name="plp-facet" id="facet-new">
+        <summary>New Arrivals</summary>
+        <div class="Check">
+          <input type="checkbox" id="filter-new-arrivals" name="new-arrivals">
+          <label for="filter-new-arrivals">New arrivals only</label>
+        </div>
+      </details>
+      <details class="Expander" name="plp-facet" id="facet-color">
+        <summary>Color</summary>
+        <div class="filter-options color-options">
+          <div class="Check">
+            <input type="checkbox" id="filter-color-grey" name="color" value="Grey">
+            <label for="filter-color-grey" style="--swatch: #808080">Grey (4)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-blue" name="color" value="Blue">
+            <label for="filter-color-blue" style="--swatch: #0046cf">Blue (2)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-orange" name="color" value="Orange">
+            <label for="filter-color-orange" style="--swatch: #ef8500">Orange (1)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-yellow" name="color" value="Yellow">
+            <label for="filter-color-yellow" style="--swatch: #eed900">Yellow (1)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-purple" name="color" value="Purple">
+            <label for="filter-color-purple" style="--swatch: #842785">Purple (1)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-brown" name="color" value="Brown">
+            <label for="filter-color-brown" style="--swatch: #674927">Brown (4)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-white" name="color" value="White">
+            <label for="filter-color-white" style="--swatch: #fff">White (2)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-black" name="color" value="Black">
+            <label for="filter-color-black" style="--swatch: #111">Black (1)</label>
+          </div>
+        </div>
+        <details class="more-colors">
+          <summary>See all colors</summary>
+          <div class="filter-options color-options">
+          <div class="Check">
+            <input type="checkbox" id="filter-color-red" name="color" value="Red">
+            <label for="filter-color-red" style="--swatch: #b63830">Red (8)</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-color-green" name="color" value="Green">
+            <label for="filter-color-green" style="--swatch: #33714a">Green (6)</label>
+          </div>
+          </div>
+        </details>
+      </details>
+      <details class="Expander" name="plp-facet" id="facet-price">
+        <summary>Price</summary>
+        <div class="filter-options">
+          <label>Minimum price
+          <select name="price-low"><option value="">Min</option><option value="0">$0</option><option value="100">$100</option></select>
+        </label>
+        <label>Maximum price
+          <select name="price-high"><option value="">Max</option><option value="100">$100</option><option value="200">$200</option></select>
+        </label>
+        </div>
+      </details>
+      <details class="Expander" name="plp-facet" id="facet-style">
+        <summary>Style</summary>
+        <div class="filter-options">
+          <div class="Check">
+            <input type="checkbox" id="filter-style-traditional" name="style" value="Traditional">
+            <label for="filter-style-traditional">Traditional (20)</label>
+          </div>
+        <div class="Check">
+          <input type="checkbox" id="filter-style-rustic-farmhouse" name="style" value="Rustic/Farmhouse">
+          <label for="filter-style-rustic-farmhouse">Rustic/Farmhouse (10)</label>
+        </div>
+        <div class="Check">
+          <input type="checkbox" id="filter-style-modern-contemporary" name="style" value="Modern/Contemporary">
+          <label for="filter-style-modern-contemporary">Modern/Contemporary (5)</label>
+        </div>
+        <div class="Check">
+          <input type="checkbox" id="filter-style-boho-chic" name="style" value="Boho Chic">
+          <label for="filter-style-boho-chic">Boho Chic (1)</label>
+        </div>
+        </div>
+      </details>
+      <details class="Expander" name="plp-facet" id="facet-design">
+        <summary>Design Type</summary>
+        <div class="filter-options">
+          <div class="Check">
+            <input type="checkbox" id="filter-design-armchair" name="design" value="Armchair">
+            <label for="filter-design-armchair">Armchair</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-design-recliner" name="design" value="Recliner">
+            <label for="filter-design-recliner">Recliner</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-design-wingback-chair" name="design" value="Wingback chair">
+            <label for="filter-design-wingback-chair">Wingback chair</label>
+          </div>
+        </div>
+      </details>
+      <details class="Expander" name="plp-facet" id="facet-materials">
+        <summary>Materials</summary>
+        <div class="filter-options">
+          <div class="Check">
+            <input type="checkbox" id="filter-materials-fabric" name="materials" value="Fabric">
+            <label for="filter-materials-fabric">Fabric</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-materials-wood" name="materials" value="Wood">
+            <label for="filter-materials-wood">Wood</label>
+          </div>
+          <div class="Check">
+            <input type="checkbox" id="filter-materials-faux-leather" name="materials" value="Faux leather">
+            <label for="filter-materials-faux-leather">Faux leather</label>
+          </div>
+        </div>
+      </details>
+      <div class="Check stock-filter">
+        <input type="checkbox" id="filter-include-out-of-stock" name="include-out-of-stock">
+        <label for="filter-include-out-of-stock">Include out of stock</label>
+      </div>
+    </div>
+    <div class="dFooter"><button type="button" class="btn cta" data-dialog-close>Done</button></div>
+  </div>
+</dialog>

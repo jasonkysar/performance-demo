@@ -1,0 +1,53 @@
+@use "sass:meta";
+@use "styles/dialogs";
+
+.Dialog {
+  @include meta.load-css("styles/loaders");
+}
+
+#your-store-dialog,
+#zip-dialog {
+  .dHeader {
+    display: flex;
+    align-items: center;
+    min-height: calc(0.75rem * 2 + 44px);
+    padding: 0.75rem calc(44px + 1rem) 0.75rem var(--dialog-inline-pad);
+    font-size: 1.25rem;
+  }
+
+  > .btn-close { top: 0.75rem; }
+  .dBody { gap: 0; }
+  .dBody > .dContent {
+    display: grid;
+    gap: 1rem;
+    padding-top: 0;
+  }
+}
+
+#your-store-dialog {
+  // Reserve room for the store details and their 3:2 image during the fetch.
+  --dialog-height: min(90dvh, calc(min(100vw, 30rem) * 2 / 3 + 21rem));
+  .dBody { flex: 1; }
+  .dContent > img { width: 100%; height: auto; }
+  .store-card {
+    --link-decorate: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+    align-items: start;
+  }
+
+  .store-details strong { font-size: 1rem; }
+  .store-actions { display: grid; justify-items: end; gap: 0.5rem; }
+  .store-hours { grid-column: 1 / -1; padding-inline: 0; }
+  .store-hours summary { gap: 0.75ch; }
+}
+
+#zip-dialog {
+  .dBody > .dContent { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .zip-entry:has(input:is(:user-invalid, .is-invalid):not(:placeholder-shown)) > .invalid-message {
+    display: block;
+  }
+  .dContent > .btn { justify-self: start; }
+  .dContent p { margin: 0; }
+}

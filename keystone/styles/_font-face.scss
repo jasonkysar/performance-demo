@@ -1,0 +1,73 @@
+@use "variables" as *;
+
+$export-type: docs !default;
+$sfcc-cachebuster: "?$staticlink$";
+
+$font-roboto-woff2: "/fonts/roboto-variable.woff2";
+$font-ivymode-woff: "/fonts/ivymode-regular.woff";
+$font-ivymode-woff2: "/fonts/ivymode-regular.woff2";
+$font-futura-demi-woff: "/fonts/futura-demi.woff";
+$font-futura-demi-woff2: "/fonts/futura-demi.woff2";
+
+// Actual Dev
+// https://development.athome.com/on/demandware.static/-/Library-Sites-AtHomeLibrary/default/dw10ba1c5e/fonts/roboto-variable.woff2
+
+// Generated
+// https://development.athome.com/on/demandware.static/-/Library-Sites-AtHomeLibrary/default/v694979921499/roboto-variable.woff2
+
+@if $export-type == download {
+  $font-roboto-woff2: $font-roboto-woff2 + $sfcc-cachebuster;
+  $font-ivymode-woff: $font-ivymode-woff + $sfcc-cachebuster;
+  $font-ivymode-woff2: $font-ivymode-woff2 + $sfcc-cachebuster;
+  $font-futura-demi-woff: $font-futura-demi-woff + $sfcc-cachebuster;
+  $font-futura-demi-woff2: $font-futura-demi-woff2 + $sfcc-cachebuster;
+}
+
+@if $export-type == production {
+  // Replaced with the shared content version by build-keystone.js.
+  $version: "v__KEYSTONE_VERSION__";
+  // $version: 'dw10ba1c5e';
+  $path: #{"/on/demandware.static/-/Library-Sites-AtHomeLibrary/default/"}#{$version}#{"/fonts/"};
+  $font-roboto-woff2: "#{$path}roboto-variable.woff2";
+  $font-ivymode-woff: "#{$path}ivymode-regular.woff";
+  $font-ivymode-woff2: "#{$path}ivymode-regular.woff2";
+  $font-futura-demi-woff: "#{$path}futura-demi.woff";
+  $font-futura-demi-woff2: "#{$path}futura-demi.woff2";
+}
+  
+@supports (font-variation-settings: normal) {
+  @font-face {
+    font-family: "Roboto";
+    src: local("Roboto"),
+         url($font-roboto-woff2)format("woff2 supports variations"), 
+         url($font-roboto-woff2)format("woff2-variations");
+    font-weight: 300 900;
+    font-display: swap;
+    font-stretch: 100%;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+}
+
+@font-face {
+  font-family: 'IvyMode';
+  src: local("IvyMode-Regular"),
+    url($font-ivymode-woff2) format('woff2'),
+    url($font-ivymode-woff) format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'FuturaDemi';
+  src: local("Futura PT Demi"),
+    local("FuturaPT-Demi"),
+    url($font-futura-demi-woff2) format('woff2'),
+    url($font-futura-demi-woff) format('woff'),
+    local("Futura");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+20-3A, U+3F, U+41-5A, U+61-7A, U+C9, U+E9, U+2013, U+2014;
+}

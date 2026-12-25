@@ -30,8 +30,14 @@ function getPlaceholderProps(path){
   ph.height = ph.height || ph.width;
   ph.color = ph.color || '#cccccc';
   ph.text = ph.text || `${ph.width}×${ph.height}`
-  ph.textColor = ph.textColor = getContrastingColor(ph.color);
-  ph.path = `${PLACEHOLDER_PATH}/${ph.width}-${ph.height}-${ph.color}-${ph.text.replaceAll(/\s+/g, '_')}.svg`;
+  ph.textColor = getContrastingColor(ph.color);
+  // Leave room for both the label and the edges of a thumbnail.
+  ph.fontSize = Math.max(1, Math.floor(Math.min(
+    48,
+    Math.min(ph.width, ph.height) * 0.22,
+    ph.width * 0.8 / Array.from(ph.text).length,
+  )));
+  ph.path = `${PLACEHOLDER_PATH}/scaled-${ph.width}-${ph.height}-${ph.color}-${ph.text.replaceAll(/\s+/g, '_')}.svg`;
   return ph;
 }
 
@@ -44,7 +50,7 @@ export async function getOrCreatePlaceholder(path) {
     const svg = 
     `<svg xmlns="http://www.w3.org/2000/svg" width="${ph.width}" height="${ph.height}" viewBox="0 0 ${ph.width} ${ph.height}">
       <rect width="100%" height="100%" fill="${ph.color}"/>
-      <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Roboto, sans-serif" font-size="48" font-weight="medium" fill="${ph.textColor}">${ph.text}</text>
+      <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Roboto, sans-serif" font-size="${ph.fontSize}" font-weight="medium" fill="${ph.textColor}">${ph.text}</text>
     </svg>`;
     await Bun.write(ph.path, svg);
     file = Bun.file(ph.path);

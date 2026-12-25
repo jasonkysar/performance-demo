@@ -1,0 +1,338 @@
+@use "variables" as *;
+@use "utils/mixins" as *;
+@use 'sass:string';
+
+a {
+  --link-color-default: #{$color-ah-black};
+  color: var(--link-color, var(--link-color-default));
+  text-decoration: var(--link-decorate, none);
+  &:not(.btn):hover {
+    color: var(--link-color, var(--link-color-default));
+  }
+  &:where(:visited,:active) {
+    color: var(--link-color, var(--link-color-default));
+  }
+}
+
+:is(p a, .link, .link:visited) {
+  --link-color-default: #{$color-ah-black};
+  color: var(--link-color, var(--link-color-default));
+  text-decoration: var(--link-decorate, underline);
+  text-underline-offset: .3em;
+  transition: background-color 300ms;
+  background: unset;
+  border: unset;
+  padding: unset;
+  letter-spacing: inherit;
+  &:hover {
+    color: var(--link-color-hover, var(--link-color-default), var(--link-color-default));
+    background-color: none;
+    cursor: pointer;
+  }
+  &.callout {
+    color: $color-link-blue;
+  }
+  &.danger {
+    color: $color-madder;
+    background: $color-white;
+  }
+}
+
+:is(a[role="button"], button, .btn) {
+  &:where(:focus, :focus-within) {
+    outline: 2px solid transparent;
+  }
+  &:focus-visible {
+    outline: 2px solid $color-focus;
+  }
+}
+
+.btn {
+  --btn-text: #{$color-white};
+  --btn-background: #{$color-twill};
+  --btn-background-hover: #{$color-serge};
+  --btn-background-outline: #{$color-water};
+  --btn-background-disabled: #{$color-lighthouse-gray};
+  --btn-v-pad: 2em;
+  --btn-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  outline: none;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-normal;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: $font-letter-spacing-body;
+  color: var(--btn-text, #{$color-ah-black});
+  background-color: var(--btn-background, #{$color-white});
+  border: 1px solid var(--btn-border, var(--btn-background, transparent));
+  min-height: var(--btn-height);
+  padding: 0 var(--btn-v-pad);
+  border-radius: 2px;
+  transition: color 200ms, transform 100ms cubic-bezier(.4,0,.2,1), background-color 200ms, border-color 200ms;
+  cursor: pointer;
+  &:where(:hover) {
+    color: var(--btn-hover-text, var(--btn-text, #{$color-ah-black}));
+    background-color: var(--btn-background-hover, var(--btn-background));
+    border-color: var(--btn-border-hover, var(--btn-background-hover));
+  }
+  &:where(:active):not(:disabled) {
+    background-color: var(--btn-background-hover, var(--btn-background));
+    transform: scale(.97);
+  }
+  & .icon {
+    font-size: 1.14em;
+  }
+}
+
+.btn {
+  &.xs {
+    --btn-v-pad: .5em;
+    --btn-height: 32px;
+    font-size: $font-size-xs;
+  }
+  &.sm {
+    --btn-v-pad: 1em;
+    --btn-height: 40px;
+    font-size: $font-size-xs;
+  }
+  &.lg {
+    --btn-v-pad: 3em; 
+    --btn-height: 56px;
+  }
+  &.icon-only {
+    --btn-v-pad: .5em;
+    aspect-ratio: 1/1;
+  }
+  &.flush-right {
+    --btn-v-pad: .5em;
+    margin-right: calc(-1 * var(--btn-v-pad));
+  }
+  &.flush-left {
+    --btn-v-pad: .5em;
+    margin-left: calc(-1 * var(--btn-v-pad));
+  }
+  &.tight {
+    --btn-v-pad: .5em;
+  }
+  &.inline {
+    display: inline-block;
+    font-weight: inherit;
+    border-radius: 0;
+    outline-offset: $spacing-xxs;
+    outline-width: 1px;
+    --btn-v-pad: 0;
+    --btn-height: 0;
+  }
+  &.block {
+    --btn-v-pad: 0;
+    display: flex;
+    width: 100%;
+  }
+  &.round {
+    border-radius: 100vw;
+  }
+
+  &:is(.sm,.xs) {
+    @include touchable(after);
+  }
+}
+
+// Button Types
+.btn {
+  &.cta {
+    --btn-background: #{$color-ah-black};
+    --btn-background-hover: #{$color-dark-gray};
+  }
+  &:is(.secondary, .light, .ghost) {
+    --btn-text: #{$color-ah-black};
+    --btn-background-hover: #{$color-white-sand};
+  }
+  &:is(.secondary,.ghost) {
+    --btn-background: transparent;
+    --btn-background-disabled: transparent;
+  }
+  &.secondary {
+    --btn-border: #{$color-ah-black};
+    --btn-border-hover: #{$color-ah-black};
+  }
+  &.light {
+    --btn-background: #{$color-white};
+  }
+  &.tertiary {
+    --btn-text: #{$color-ah-black};
+    --btn-background: #{$color-sand};
+    --btn-background-hover: #{$color-light-sand};
+  }
+  &.danger {
+    --btn-background: #{$color-error};
+    --btn-background-hover: #{$color-claret};
+  }
+}
+
+.btn {
+  &.is-disabled { pointer-events: none; }
+  &:is(:disabled,.is-disabled,[aria-disabled="true"]):not([aria-busy="true"]) {
+    color: $color-oyster-gray;
+    background-color: var(--btn-background-disabled);
+    border-color: var(--btn-background-disabled);
+    cursor: not-allowed;
+    &.secondary {
+      border-color: $color-oyster-gray;
+    }
+  }
+}
+
+.dark {
+  :is(p a, .link, .link:visited) {
+    color: white;
+  }
+  .btn {
+    --btn-background-disabled: #{$color-dark-gray};
+    &:is(:disabled,.is-disabled,[aria-disabled="true"]):not([aria-busy="true"]) {
+      opacity: 60%;
+      border-color: var(--btn-background-disabled);
+      background-color: var(--btn-background-disabled);
+    }
+    &:is(.ghost,.secondary) {
+      --btn-background-disabled: transparent;
+      --btn-text: #{$color-white};
+      --btn-hover-text: #{$color-black};
+    }
+    &.secondary {
+      --btn-border: #{$color-white};
+      --btn-border-hover: #{$color-white};
+      --btn-background: transparent;
+    }
+  }
+}
+
+.btn-progress {
+  position: relative;
+  .spinner, .success, .error { display: none; }
+  &[data-state="success"] {
+    .success { display: block; }
+    .text { display: none; }
+    .error { display: none; }
+  }
+  &[data-state="error"] {
+    background: $color-madder;
+    color: $color-white;
+    .text { display: none; }
+    .error { display: block; }
+  }
+  &[data-state="progress"] {
+    .text { visibility: hidden; }
+    .spinner {
+      position: absolute; 
+      display: block;
+      z-index: 1;
+      inset: 0.35em;
+      background: transparent var(--spinner-icon) center center no-repeat;
+      animation: spinning 2s infinite cubic-bezier(0.4, .2, 0.4, .8);
+      background-size: 1.5em 1.5em;
+    }
+    // TODO: This needs an alternative solution
+    &:is(.tertiary, .ghost, .link, .secondary) .spinner  {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 81 81" fill="none"><path fill="%23' + string.slice("#{$color-ah-black}",2) + '" d="M81 40.5A40.5 40.5 0 1 1 40.5 0v6.38A34.12 34.12 0 1 0 74.62 40.5H81Z"/></svg>');
+    }
+  }
+}
+
+:where([role="group"]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+  & > .btn {
+    --btn-v-pad: #{$spacing-xs};
+    --btn-border: #{$color-medium-gray};
+    --btn-text: #{$color-ah-black};
+    --btn-background: transparent;
+    --btn-border-hover: #{$color-ah-black};
+    --btn-background-disabled: transparent;
+    --btn-background-hover: #{$color-light-sand};
+  }
+  & > .is-selected {
+    --btn-border: #{$color-ah-black};
+    &:is(:focus,:focus-within,:active) {
+      background-color: $color-white;
+    }
+  }
+  & > .is-unavailable {
+    --btn-text: #{$color-medium-gray};
+    border-style: dashed;
+    background: $color-white url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" preserveAspectRatio="none" ><path vector-effect="non-scaling-stroke" d="M1 48 48 1m0 48L1 1" stroke="%23D6D6D6" stroke-width="1.3"/></svg>')
+        center no-repeat;
+    background-size: 100% 100%;
+    cursor: pointer !important;
+    &.is-selected {
+      border-style: dashed;
+    }
+  }
+  &.tight {
+    gap: 0;
+    & > .btn {
+      --btn-v-pad: #{$spacing-md};
+      &:not(:last-child) {
+        border-right-width: .5px;
+      }
+      &:not(:first-child) {
+        border-left-width: .5px;
+      }
+      &.is-selected {
+        background-color: $color-sand;
+      }
+    }
+  }
+}
+
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: $spacing-md;
+  & > .btn {
+    --btn-v-pad: #{$spacing-xs};
+    flex: 1;
+  }
+}
+
+// TODO: Optimize and fully implemen close button for alerts, dialogs, pills, toasts, etc.
+
+button.close {
+  border: none;
+  background: rgba(255,255,255,.5);
+  padding: 0;
+}
+
+.btn-close {
+  --_icon-size: var(--close-size, #{$font-size-sm});
+  --_size: var(--size, #{$min-touch-size});
+  --_bgc: var(--close-bg, #{$color-white});
+  border: none;
+  color: currentColor;
+  width: var(--_size);
+  height: var(--_size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: $z-modal + 10;
+  &:after {
+    content: "";
+    block-size: 1em;
+    inline-size: 1em;
+    display: inline-block;
+    background: currentColor;
+    mask-image: var(--close-icon);
+    mask: var(--close-icon) center center / 100% auto no-repeat;
+  }
+  @include touchable();
+}

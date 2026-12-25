@@ -1,0 +1,91 @@
+@use "variables" as *;
+@use 'sass:color';
+// TODO: Support for below;
+
+$color-option-selected: $color-light-sand;
+$color-option-hover: $color-light-sand;
+
+// Dropdown Selector
+.Custom-Select {
+  --options-offset: 0%;
+  display: inline-flex;
+  flex-direction: column;
+  position: relative;
+  max-width: 100%;
+  :is(.selector, .option, [role="option"]) {
+    color: $color-ah-black;
+    text-align: left;
+    padding: $spacing-xs $spacing-ss $spacing-xs $spacing-xs;
+    background: $color-white;
+  }
+  .selector {
+    border: 1px solid $color-smoky-gray;
+    border-radius: 2px;
+    position: relative;
+    padding-left: $spacing-ss;
+    padding-right: $spacing-l;
+    min-width: 100%;
+    min-height: 44px;
+    z-index: 1;
+    &:after {
+      content: "";
+      position: absolute;
+      right: $spacing-xs;
+      top: calc(50% - .5em);
+      width: 1em;
+      height: 1em;
+      background: currentColor;
+      -webkit-mask: var(--chevron-icon);
+      mask: var(--chevron-icon);
+    }
+  }
+  .options {
+    position: absolute;
+    transform: translateY(var(--options-offset));
+    display: none;
+    opacity: 0;
+    z-index: $z-modal + 10;
+    gap: $spacing-xxs;
+    border: 1px solid $color-smoky-gray;
+    border-radius: 2px;
+    min-width: 100%;
+    background: white;
+    transition: opacity 200ms, display 200ms;
+    max-height: 60vh;
+    overflow-y: auto;
+    transition-behavior: allow-discrete;
+  }
+  .selector[aria-expanded="true"] ~ .options {
+    display: block;
+    opacity: 1;
+  }
+  &[data-direction="dynamic"].at-bottom .options {
+    transform: translateY(-100%);
+  }
+
+  :is(.option,[role="option"]) {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border: none;
+    width: 100%;
+    min-height: 44px;
+    border-left: 4px solid transparent;
+    &:not([disabled],.disabled):is(:hover,:focus) {
+      background: $color-option-hover;
+      outline-offset: -1px;
+    }
+    &[aria-selected="true"] {
+      border-left-color: $color-ah-black;
+      background: $color-option-selected;
+    }
+    &:is([disabled],.disabled) {
+      opacity: .7;
+    }
+  }
+  &.tight {
+    min-width: auto;
+    .selector {
+      border: none;
+    }
+  }
+}

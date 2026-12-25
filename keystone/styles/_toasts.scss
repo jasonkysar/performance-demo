@@ -1,0 +1,137 @@
+@use "variables" as *;
+@use "utils/mixins" as *;
+
+$toast-close-button-size-mobile: 44px;
+$toast-close-button-size-desktop: 32px;
+$toast-inset-desktop: $spacing-xl;
+$toast-inset-mobile: $spacing-xs;
+
+.Toasts {
+  --toast-close-size: #{$toast-close-button-size-mobile};
+  position: fixed;
+  pointer-events: none;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: calc(100vw - #{$toast-inset-mobile * 2});
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+  justify-content: flex-end;
+  gap: $spacing-s;
+  inset: auto $toast-inset-mobile $toast-inset-mobile $toast-inset-mobile;
+  // Keep the stack within the viewport even when the page itself overflows.
+  bottom: max(#{$toast-inset-mobile}, calc(100% - 100dvh + #{$toast-inset-mobile}));
+  &:popover-open {
+    display: flex;
+  }
+  &::backdrop {
+    pointer-events: none;
+  }
+}
+
+.Toast {
+  pointer-events: all;
+  position: relative;
+  width: 100%;
+  min-width: 275px;
+  min-height: 100px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  opacity: 1;
+  padding: $spacing-m;
+  background-color: $color-white-sand;
+  border: 1px solid $color-ah-black;
+  border-radius: $border-radius;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 0px 24px;
+  transition: transform 200ms;
+  view-transition-class: toast;
+  &.flat {
+    box-shadow: none;
+  }
+  &.rich {
+    font-size: $font-size-base;
+  }
+  &.has-close {
+    .tTitle {
+      max-width: calc(100% - #{$toast-close-button-size-mobile})
+    }
+  }
+}
+
+.Toast.alert {
+  background-color: $color-error;
+  color: $color-white;
+  border-color: $color-error;
+}
+
+.Toast.right {
+  position: absolute;
+  right: 48px;
+}
+
+.Toast.left {
+  position: absolute;
+  left: 48px;
+}
+
+.Toast > .btn-close {
+  background: inherit var(--close-icon) center no-repeat;
+  background-size: .75rem .75rem;
+  border: none;
+  width: var(--close-size, #{$toast-close-button-size-mobile});
+  height: var(--close-size, #{$toast-close-button-size-mobile});
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.tImage {
+  max-width: 60px;
+  max-height: auto;
+}
+
+.tContent {
+  width: 100%;
+  color: inherit;
+}
+
+.tTitle {
+  font-size: $font-size-md;
+  margin-bottom: 0;
+}
+
+::view-transition-old(root) {
+  animation-duration: 300ms;
+}
+::view-transition-new(root) {
+  animation-duration: 300ms;
+}
+
+@include breakpoint-up(md){
+  .Toasts {
+    --close-size: #{$toast-close-button-size-desktop};
+    gap: $spacing-m;
+    inset: $toast-inset-desktop $toast-inset-desktop auto auto;
+    right: max(#{$toast-inset-desktop}, calc(100% - 100vw + #{$toast-inset-desktop}));
+    width: 27rem;
+    max-width: calc(100vw - #{$toast-inset-desktop * 2});
+    align-items: flex-end;
+    justify-content: start;
+  }
+
+  .Toast {
+    width: 27rem;
+    padding: $spacing-m;
+  }
+
+  .tImage {
+    max-width: 80px;
+  }
+}

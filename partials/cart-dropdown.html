@@ -1,0 +1,31 @@
+<div class="cart-preview">
+  <h2>Your Cart</h2>
+  <button type="button" class="cart-close" aria-label="Close cart" popovertarget="cart-dropdown" popovertargetaction="hide">
+    <svg class="icon" aria-hidden="true"><use href="#close-icon"></use></svg>
+  </button>
+  <div class="cart-empty" hidden>
+    <p>Your cart is empty.</p>
+    <a href="/plp">Continue shopping</a>
+  </div>
+  <div class="cart-filled" hidden>
+    <ul class="cart-lines">
+      <li data-price-cents="39999">
+        <img src="/placeholder/56/56/c:FFF09C/t:1" alt="" width="56" height="56">
+        <div>Product Name<small>Qty: <span></span></small></div>
+        <div class="Pricing"><span class="price"></span></div>
+      </li>
+      <li data-price-cents="1799">
+        <img src="/placeholder/56/56/c:FFDAB9/t:2" alt="" width="56" height="56">
+        <div>Product Name<small>Qty: <span></span></small></div>
+        <div class="Pricing"><span class="price"></span></div>
+      </li>
+    </ul>
+    <footer>
+      <button class="cart-checkout" type="button" disabled>Checkout</button>
+      <div class="cart-totals">
+        <button class="cart-edit" type="button" disabled></button>
+        <div class="cart-total">Subtotal: <div class="Pricing"><span class="price cart-subtotal"></span></div></div>
+      </div>
+    </footer>
+  </div>
+</div>

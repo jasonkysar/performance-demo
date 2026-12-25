@@ -1,0 +1,58 @@
+@use "variables" as *;
+@use "reset" as *;
+@use "animations" as *;
+@use "custom_properties" as cp;
+
+:root {
+  --font-body: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "IvyMode", "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-pricing: "Futura PT", "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --brand-bar-background: #182A74;
+  @include cp.rootIcons;
+  @include cp.rootColors;
+}
+
+body {
+  background-color: $color-white;
+  color: $color-ah-black;
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: $line-height-lg;
+  letter-spacing: $font-letter-spacing-body;
+}
+
+:where(h1,h2,h3,h4,h5,h6) {
+  letter-spacing: $font-letter-spacing-heading;
+}
+
+button {
+  letter-spacing: $font-letter-spacing-body;
+}
+
+// include loader
+.ah-spinner {
+  color: blue;
+  font-size: $font-size-xxl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading .ah-spinner > .icon {
+  animation-duration: .5s;
+  animation-name: rotate;
+  animation-iteration-count: infinite;
+}
+
+.dropdown-menu {
+  &.show {
+    & > .ah-spinner {
+      display: flex;
+    }
+  }
+  &.loaded {
+    & > .ah-spinner {
+      display: none;
+    }
+  }
+}

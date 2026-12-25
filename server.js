@@ -83,10 +83,10 @@ Bun.serve({
       });
     }
 
-    if (url.pathname === "/partials/zip-modal.html") {
+    if (["/partials/zip-modal.html", "/partials/account-dropdown.html", "/partials/cart-dropdown.html"].includes(url.pathname)) {
       const delay = parseInt(url.searchParams.get('delay') || 0);
       await new Promise(resolve => setTimeout(resolve, delay));
-      return new Response(Bun.file("partials/zip-modal.html"), {
+      return new Response(Bun.file("." + url.pathname), {
         headers: { 
           "Content-Type": "text/html",
           "Cache-Control": `public, max-age=${CACHE_MON}`
@@ -227,8 +227,5 @@ Bun.serve({
 
     // Fallback 404
     return new Response("Page Not Found", { status: 404 });
-  },
-  routes: {
-    "/favicon.ico": Bun.file("./favicon.ico")
   }
 });

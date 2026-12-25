@@ -1,0 +1,26 @@
+@use 'utils/mixins' as *;
+
+html.scroll-lock {
+  padding-right: var(--scrollbar-width, 0);
+  overflow: hidden;
+  pointer-events: none;
+  touch-action: none
+  // body {
+  //   position: fixed;
+  //   top: var(--scroll-lock-position, 0);
+  // }
+}
+
+img[loading="lazy"].fadeIn {
+  opacity: 0;
+  transition: opacity 250ms;
+}
+
+img[loading="lazy"].fadeIn.loaded {
+  opacity: 1;
+}
+
+
+.touchable {
+  @include touchable();
+}

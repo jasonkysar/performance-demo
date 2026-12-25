@@ -58,10 +58,10 @@ function getCategoryHTML(catIndex, device){
     else if ( device === 'mobile' && !cat.m ) return '';
   }
   if ( device === 'desktop' && cat.l === 3 ) {
-    return `<a href="/${cat.id}?nav=top_nav">${cat.n}</a>`;
+    return `<a href="/plp?category=${encodeURIComponent(cat.id)}&amp;nav=top_nav">${cat.n}</a>`;
   } else {
     return `<div cat-id="${cat.id}" class="nav-item lvl-${cat.l}">
-        <a href="/${cat.id}?nav=top_nav">${cat.n}</a>
+        <a href="/plp?category=${encodeURIComponent(cat.id)}&amp;nav=top_nav">${cat.n}</a>
         ${cat.sub ? `
           <div class="list-level-${cat.l + 1}">
             ${ cat.sub.map( sc => getCategoryHTML(sc, device) ).join("\n") }
@@ -72,13 +72,13 @@ function getCategoryHTML(catIndex, device){
 
 export async function html(catIndex, device) {
   await loadNavigationCats();
-  if ( catIndex = 'root') {
+  if (catIndex === 'root') {
     const out = navigationCats['root'].sub.reduce( (acc, l1) => {
       acc[l1] = navigationCats[l1].sub.map( sc => getCategoryHTML(sc, device)).join("")
       return acc;
     }, {});
     return out
   } else {
-    getCategoryHTML(catIndex, device)
+    return navigationCats[catIndex]?.sub?.map(id => getCategoryHTML(id, device)).join("") || "";
   }
 }

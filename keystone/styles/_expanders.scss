@@ -1,0 +1,108 @@
+@use "variables" as *;
+@use "utils/mixins" as *;
+
+.Expander {
+  --_icon-size: var(--icon-size, 1rem);
+  padding-block: $spacing-xs;
+  padding-inline: $spacing-md;
+  overflow: hidden;
+  border-bottom: 1px solid $color-oyster-gray;
+  
+  &::details-content {
+    height: 0;
+    transition: height 300ms, content-visibility 300ms, overflow 300ms;
+    transition-behavior: allow-discrete;
+  }
+
+  & > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  > summary {
+    list-style: none;
+    position: relative;
+    width: 100%;
+    padding-block: $spacing-xs;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    outline-offset: $spacing-xxs;
+    &::after {
+      content: "";
+      transition: transform 200ms; 
+      position: absolute;
+      top: 50%;
+      right:0;
+      background-image: var(--chevron-icon);
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: var(--_icon-size) var(--_icon-size);
+      width: var(--_icon-size);
+      height: var(--_icon-size);
+      transform: translate(0px, -50%) rotate(0);
+    }
+  }
+
+  > summary[tabindex="-1"] {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  &[open] {
+    &::details-content {
+      height: auto;
+      overflow: visible;
+    }
+    > summary::after {
+      transform: translate(0px, -50%) rotate(180deg);
+    }
+  }
+
+  @include breakpoint-up(md){
+    &.d-discreet {
+      > summary {
+        cursor: default;
+        &::after {
+          content: initial;
+        }
+      }
+      &::details-content {
+        display: contents !important;
+        height: 100% !important;
+        overflow: visible !important;
+      }
+    }
+  }
+  
+  @include breakpoint-down(md){
+    &.m-discreet {
+      > summary {
+        cursor: default;
+        &::after {
+          content: initial;
+        }
+      }
+      &::details-content {
+        display: contents !important;
+        height: 100% !important;
+        overflow: visible !important;
+      }
+    }
+  }
+
+  &.tight {
+    border-bottom: none;
+    padding-inline: 0;
+    --icon-size: 1em;
+    & > summary {
+      outline-offset: 0px;
+      display: inline-flex;
+      padding-right: $spacing-m;
+      margin-bottom: $spacing-xxs;
+      width: auto;
+    }
+  }
+  &.no-icon summary::after {
+    content: unset;
+  }
+}

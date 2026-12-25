@@ -1,0 +1,25 @@
+$breakpoints: map.deep-merge(
+  (
+    sm: (
+        breakpoint: 576px,
+        viewport: 510px
+      ),
+    md: (
+        breakpoint: 768px,
+        viewport: 700px
+      ),
+    lg: (
+        breakpoint: 1024px,
+        viewport: 950px
+      ),
+    xl: (
+        breakpoint: 1280px,
+        viewport: 1200px
+      ),
+    xxl: (
+        breakpoint: 1536px,
+        viewport: 1450px
+      )
+  ),
+  $breakpoints
+);

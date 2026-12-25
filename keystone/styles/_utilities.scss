@@ -1,0 +1,283 @@
+@use "variables" as *;
+@use "utils/mixins" as *;
+
+.flex {
+  display: flex !important;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.flex-col {
+  flex: var(--flex-rel, 1);
+  min-width: min(100%, var(--flex-min, 50%));
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-fix {
+  flex: none;
+  width: var(--w, 50%);
+  max-width: 100%;
+}
+
+.flex-grower {
+  flex: 0.001;
+  min-width: min(100%, var(--w, 50%));
+}
+
+.h-list {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+}
+
+.v-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.self-end {
+  align-self: end;
+}
+
+.center:is(.v-list, .h-list) {
+  justify-content: center;
+}
+
+.img-t {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.img-b {
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.img-l {
+  object-fit: cover;
+  object-position: left center;
+}
+
+// Keep focusable content visible while it or a descendant has focus.
+:is(.sr, .sr-focus:not(:focus-within)) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// TEMPORARY RESPONSIVE UTILITIES
+@include media-breakpoint-up(md) {
+  .h-list-md {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+  }
+
+  .v-list-md {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .center:is(.v-list-md, .h-list-md) {
+    justify-content: center;
+  }
+}
+
+@include media-breakpoint-down(sm) {
+  .h-list-sm {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+  }
+
+  .v-list-sm {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .center:is(.v-list-sm, .h-list-sm) {
+    justify-content: center;
+  }
+} 
+
+.aspect-ratio {
+	// Reset internal values so nested utilities resolve their own ratio.
+	--ar-sm: initial;
+	--ar-md: initial;
+	--ar-lg: initial;
+	--ar-xl: initial;
+	--ar-xs: var(--xs-aspect-ratio, var(--aspect-ratio, 1));
+	--ar: var(--ar-xl, var(--ar-lg, var(--ar-md, var(--ar-sm, var(--ar-xs, 1)))));
+	width: 100%;
+	aspect-ratio: var(--ar);
+	&:is(img) {
+		height: auto;
+	}
+}
+
+$aspect-ratio-sm: (
+  vary: true,
+  selector: aspect-ratio,
+  property: --ar-sm,
+  values: ( sm: var(--sm-aspect-ratio, var(--ar-xs)) ) 
+);
+$aspect-ratio-md: (
+  vary: true,
+  selector: aspect-ratio,
+  property: --ar-md,
+  values: ( md: var(--md-aspect-ratio, var(--ar-sm)) ) 
+);
+$aspect-ratio-lg: (
+  vary: true,
+  selector: aspect-ratio,
+  property: --ar-lg,
+  values: ( lg: var(--lg-aspect-ratio, var(--ar-md)) ) 
+);
+
+$aspect-ratio-xl: (
+  vary: true,
+  selector: aspect-ratio,
+  property: --ar-xl,
+  values: ( xl: var(--xl-aspect-ratio, var(--ar-lg)) ) 
+);
+
+$display: (
+  prefix: 'd',
+  property: 'display',
+  values: ( none, inline, inline-block, block, flex, inline-flex, grid, inline-grid, contents ),
+  important: true
+);
+
+$width: (
+  prefix: 'w',
+  property: 'width',
+  values: ( auto: auto, 25: 25%, 33: 33.3%, 50: 50%, 100: 100% ),
+);
+
+$padding: (
+  prefix: 'p',
+  property: 'padding',
+  values: ( 1: $spacing-xxs, 2: $spacing-xs, 3: $spacing-ss, 4: $spacing-s, 5: $spacing-m ),
+  important: false
+);
+
+$padding-x: (
+  prefix: 'px',
+  property: 'padding-inline',
+  values: ( 1: $spacing-xxs, 2: $spacing-xs, 3: $spacing-ss, 4: $spacing-s, 5: $spacing-m ),
+  important: false
+);
+
+$padding-y: (
+  prefix: 'py',
+  property: 'padding-block',
+  values: ( 1: $spacing-xxs, 2: $spacing-xs, 3: $spacing-ss, 4: $spacing-s, 5: $spacing-m ),
+  important: false
+);
+
+$margin: (
+  prefix: 'm',
+  property: 'margin',
+  values: ( auto: auto, 1: $spacing-xxs, 2: $spacing-xs, 3: $spacing-ss, 4: $spacing-s, 5: $spacing-m ),
+  important: false
+);
+
+$margin-x: (
+  prefix: 'mx',
+  property: 'margin-inline',
+  values: ( auto: auto, 1: $spacing-xxs, 2: $spacing-xs, 3: $spacing-ss, 4: $spacing-s, 5: $spacing-m ),
+  important: false
+);
+
+$margin-y: (
+  prefix: 'my',
+  property: 'margin-block',
+  values: ( auto: auto, 1: $spacing-xxs, 2: $spacing-xs, 3: $spacing-ss, 4: $spacing-s, 5: $spacing-m ),
+  important: false
+);
+
+$margin-top: (
+  prefix: 'mt',
+  property: 'margin-top',
+  values: ( 1: $spacing-xxs, 2: $spacing-xs, 3: $spacing-ss, 4: $spacing-s, 5: $spacing-m ),
+  important: false
+);
+
+$margin-bottom: (
+  prefix: 'mb',
+  property: 'margin-bottom',
+  values: ( 1: $spacing-xxs, 2: $spacing-xs, 3: $spacing-ss, 4: $spacing-s, 5: $spacing-m ),
+  important: false
+);
+
+$margin-left: (
+  prefix: 'ml',
+  property: 'margin-left',
+  values: ( 1: $spacing-xxs, 2: $spacing-xs, 3: $spacing-ss, 4: $spacing-s, 5: $spacing-m ),
+  important: false
+);
+
+$margin-right: (
+  prefix: 'mr',
+  property: 'margin-right',
+  values: ( 1: $spacing-xxs, 2: $spacing-xs, 3: $spacing-ss, 4: $spacing-s, 5: $spacing-m ),
+  important: false
+);
+
+$gap: (
+  prefix: 'g',
+  property: 'gap',
+  values: ( 1: $spacing-xxs, 2: $spacing-xs, 3: $spacing-ss, 4: $spacing-s, 5: $spacing-m, 6: $spacing-l, 7: $spacing-xl ),
+  important: false
+);
+
+$order: (
+  prefix: 'order',
+  property: 'order',
+  values: (first: -1, 0: 0, 1: 1, 2: 2, 3: 3, last: 13),
+  important: false
+);
+
+// We run these together to eliminate tons of dupe media queries
+// TODO: separate stylesheets by mq
+@include generate-utility-classes((
+  $display,
+  $width, 
+  $padding, $padding-x, $padding-y,
+  $margin, $margin-x, $margin-y, $margin-top, $margin-bottom, $margin-left, $margin-right,
+  $gap,
+  $order,
+  $aspect-ratio-sm, $aspect-ratio-md, $aspect-ratio-lg, $aspect-ratio-xl
+));
+
+.pos-rel {
+  position: relative;
+}
+
+.pos-abs {
+  position: absolute;
+}
+
+.stretched {
+  @include stretched;
+}

@@ -1,0 +1,65 @@
+<form class="purchase-form">
+  <fieldset>
+    <legend>Color: <strong id="selected-color">Natural</strong></legend>
+    <input type="hidden" name="color" value="Natural">
+    <div class="Swatches large" role="group" aria-label="Choose color">
+      <a class="Swatch" href="?color=Natural" aria-label="Natural" aria-current="page" data-name="Natural" data-color="">
+        <img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Cpath fill='%23c8af85' d='M0 0h1v1H0z'/%3E%3C/svg%3E">
+      </a>
+      <a class="Swatch" href="?color=Indigo" aria-label="Indigo" data-name="Indigo" data-color="657892">
+        <img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Cpath fill='%23394964' d='M0 0h1v1H0z'/%3E%3C/svg%3E">
+      </a>
+      <a class="Swatch" href="?color=Seafoam" aria-label="Seafoam" data-name="Seafoam" data-color="9dbeb6">
+        <img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Cpath fill='%23689995' d='M0 0h1v1H0z'/%3E%3C/svg%3E">
+      </a>
+    </div>
+  </fieldset>
+  <div class="Pricing"><div class="fancy price"><span>$167</span><sub>.</sub><sup>99</sup></div></div>
+  <fieldset class="fulfillment">
+    <legend class="sr">Fulfillment method</legend>
+    <div class="method">
+      <div class="Radio">
+        <input type="radio" id="fulfillment-store-pickup" name="method" value="Store pickup">
+        <label for="fulfillment-store-pickup">Store Pickup</label>
+      </div>
+      <div class="pickup-note"><span>Pickup available nearby</span>
+        <button type="button" class="btn secondary sm dialog-trigger" data-target="#your-store-dialog" data-content="/partials/your-store-modal.html?v={version}">Find a Store</button></div></div>
+    <div class="method">
+      <div class="Radio">
+        <input type="radio" id="fulfillment-next-day-delivery" name="method" value="Next day delivery" checked>
+        <label for="fulfillment-next-day-delivery">Next Day Delivery</label>
+      </div>
+      <p>Starting at $10<br>Based on your ZIP: <button type="button" class="zip-link dialog-trigger" data-target="#zip-dialog" data-content="/partials/zip-modal.html?v={version}" data-ui="user.zipCode">76104</button></p></div>
+    <div class="method">
+      <div class="Radio">
+        <input type="radio" id="fulfillment-standard-shipping" name="method" value="Standard shipping">
+        <label for="fulfillment-standard-shipping">Standard Shipping</label>
+      </div>
+      <p>Arrives in 3–5 business days</p></div>
+  </fieldset>
+  <div class="mini-cross-sell Check">
+    <input type="checkbox" id="matching-cushion" name="cushion">
+    <label for="matching-cushion"><img src="/placeholder/v2/64/64/c:ded4c7/t:Cushion" width="52" height="52" alt="" loading="lazy"><span>Add a matching cushion<br><strong>$12.00</strong></span></label>
+  </div>
+  <div class="add-to-cart-area">
+    <div class="Field">
+      <select aria-label="Quantity" name="quantity">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select>
+    </div>
+    <button class="btn" type="submit">Add to Cart</button>
+  </div>
+  <p class="cart-result" role="status"></p>
+  <section class="payment-callouts" aria-label="Payment options">
+    <div><strong>Card payment</strong><p>Pay $167.99 in full at checkout.</p></div>
+    <div><strong>Pay in four</strong><p>Three payments of $42.00 and a final payment of $41.99.</p></div>
+  </section>
+</form>
+<div class="product-action-area">
+  <button type="button" class="btn sm ghost" aria-pressed="false"><svg class="icon"><use href="#heart-icon"></use></svg>Add to Wishlist</button>
+  <button type="button" class="btn sm ghost" aria-pressed="false"><svg class="icon"><use href="#gift-box-icon"></use></svg>Add to Registry</button>
+  <button type="button" class="btn sm ghost dialog-trigger" data-target="#your-store-dialog" data-content="/partials/your-store-modal.html?v={version}">Locate in Store</button>
+</div>

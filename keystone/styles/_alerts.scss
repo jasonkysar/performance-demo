@@ -1,0 +1,87 @@
+@use "variables" as *;
+@use "animations" as *;
+
+.Alert {
+  border-radius: 2px;
+  border: 1px solid transparent;
+  background: $color-ah-black;
+  color: $color-white;
+  font-size: var(--alert-size, #{$font-size-base});
+  display: grid;
+  grid-template-columns: min-content 1fr min-content;
+  align-items: flex-start;
+  justify-content: center;
+  padding: $spacing-s;
+  column-gap: $spacing-s;
+  position: relative;
+  &.warning {
+    background-color: $color-warning;
+    color: $color-ah-black;
+  }
+  &.error {
+    background-color: $color-madder;
+  }
+  &.info {
+    color: $color-ah-black;
+    background-color: $color-sand;
+  }
+  &.subtle {
+    background-color: $color-light-sand;
+    color: $color-ah-black;
+  }
+  .is-hiding {
+    overflow: hidden;
+    animation: fade-out 400ms forwards;
+  }
+  .is-showing {
+    overflow: hidden;
+    animation: fade-in 400ms forwards;
+  }
+}
+
+.aIcon {
+  grid-row-end: span 2;
+  display: flex;
+  min-width: 1em;
+  height: 100%;
+  min-height: 1em;
+  font-size: 1.625em;
+  line-height: 1;
+  container-type: size;
+  @container (max-height: 2.5rem){
+    .icon { align-self: center; }
+  }
+}
+.aTitle { font-weight: $font-weight-medium; }
+.aSubmessage { font-size: .875em; }
+.aDismiss {
+  color: inherit;
+  background: transparent;
+  border: none;
+  grid-row-end: span 2;
+  font-size: $font-size-sm;
+  line-height: 1;
+  padding: 0;
+  &:is(:focus, :active) {
+    outline: none;
+  }
+  &:focus-visible {
+    outline: 2px solid $color-focus;
+  }
+}
+
+.Alert > .btn-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.Alert.sm {
+  --alert-size: #{$font-size-sm};
+  column-gap: $spacing-xs;
+  padding: $spacing-xs;
+  .aTitle {
+    font-weight: $font-weight-normal;
+  }
+}
+

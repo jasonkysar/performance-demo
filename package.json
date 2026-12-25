@@ -1,8 +1,10 @@
 {
 	"scripts": {
+		"test": "bun test",
 		"server": "bun run server.js",
-		"build": "bun build.js",
-		"css": "bunx --bun postcss \"src/css/*.css\" --base src/css --dir public/css --config . --no-map && bun run compile",
+		"build": "bun build.js && bun run css",
+		"css:keystone": "sass --load-path=keystone --no-source-map --style=compressed src/keystone:public/css/keystone",
+		"css": "bun run css:keystone && bunx --bun postcss \"src/css/*.css\" --base src/css --dir public/css --config . --no-map && bun run compile",
 		"hot-server": "bun --hot run server.js",
 		"watch": "bun run watcher.js",
 		"compile": "bun run compile.js"
@@ -15,10 +17,11 @@
 		"cssnano": "^9.2.2",
 		"postcss": "^8.5.28",
 		"postcss-cli": "^12.0.0",
-		"postcss-extract-media-query": "^3.2.0"
+		"postcss-extract-media-query": "^3.2.0",
+		"sass": "1.93.2"
 	},
 	"browserslist": [
-    "and_chr 154",
+		"and_chr 154",
 		"android 154",
 		"chrome 154",
 		"chrome 153",
@@ -40,5 +43,5 @@
 		"safari 26.5",
 		"safari 18.5-18.7",
 		"samsung 30"
-  ]
+	]
 }

@@ -1,0 +1,40 @@
+@use "variables" as *;
+
+$star-dim: 1.1em;
+$rating-width: $star-dim * 5;
+$rating-height: $star-dim;
+$rating-plus-spacing: $rating-width + .5em;
+$color-ah-black: #242424;
+
+.Rating {
+  position: relative;
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: normal;
+  line-height: 1.1;
+  gap: 0.285em;
+  color: $color-ah-black;
+  white-space: nowrap;
+  padding-left: $rating-plus-spacing;
+  width: $rating-width;
+  height: $rating-height;
+  --link-decorate: none;
+  --star-rating: 0;
+  vertical-align: .2em;
+  &:before, &:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  &:before {
+    width: $rating-width;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="%23D6D6D6"><path d="M8.5 12.9 3.2 16l1.4-6L0 6l6-.4L8.6 0 11 5.6l6 .5-4.6 4 1.4 6z" /></svg>') top left repeat-x;
+    background-size: $rating-height $rating-height;
+  }
+  &:after {
+    width: calc( #{$rating-width} * var(--star-rating) / 5);
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="%23242424"><path d="M8.5 12.9 3.2 16l1.4-6L0 6l6-.4L8.6 0 11 5.6l6 .5-4.6 4 1.4 6z" /></svg>') top left repeat-x;
+    background-size: $rating-height $rating-height;
+  }
+}

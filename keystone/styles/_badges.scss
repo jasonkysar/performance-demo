@@ -1,0 +1,58 @@
+@use "variables" as *;
+@use "sass:string";
+
+.Badges {
+  --badge-size: #{$font-size-xs};
+  --badge-weight: #{$font-weight-medium};
+  --badge-color: #{$color-ah-black};
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: $spacing-ss;
+  padding-inline: 0;
+  .xs { --badge-size: #{$font-size-xxs}; }
+  .md { --badge-size: #{$font-size-sm}; }
+}
+
+.Badge {
+  font-size: var(--badge-size, #{$font-size-xs});
+  font-weight: var(--badge-weight, #{$font-weight-medium});
+  color: var(--badge-color, #{$color-ah-black});
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding-block: 2px;
+  border: 1px solid transparent;
+  letter-spacing: 0.03em;
+  &:is(.sale,.clearance,.flash-find) {
+    color: $color-sale;
+  }
+  &.flash-find {
+    border: 1px solid $color-sale;
+    padding-inline: 4px;
+  }
+  &:is(.new,.sneak-peek) {
+    color: $color-twill;
+  }
+  &.black-friday {
+    color: $color-white;
+    background-color: $color-ah-black;
+    padding-inline: $spacing-xxs;
+  }
+  &.vip {
+    background-color: $color-bay;
+    padding-inline: 4px;
+  }
+  &.member {
+    background-color: $color-water;
+    padding-inline: 4px;
+  }
+  &.fulfillment {
+    font-weight: $font-weight-normal;
+    padding-left: 1.5em;
+    background: transparent 
+      url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none"><circle cx="6" cy="6" r="5" fill="%23' + string.slice("#{$color-dark-gray}", 2) + '" stroke="none"/><path stroke="%23fff" stroke-linecap="round" stroke-linejoin="round" d="m8.4 4.6-1 .96L5.16 7.6 3.4 5.94"/></svg>') left center no-repeat;
+    background-size: 1.2em 1.2em;
+  }
+}

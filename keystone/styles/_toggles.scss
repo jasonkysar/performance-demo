@@ -1,0 +1,54 @@
+@use "variables" as *;
+
+.Toggle[role="switch"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  box-sizing: content-box;
+  position: relative;
+  color: $color-white;
+  font-size: inherit;
+  width: 2em;
+  height: 1em;
+  padding: .25em;
+  background: $color-medium-gray;
+  border-radius: 1em;
+  border: none;
+  vertical-align: text-bottom;
+  transition: background-color .2s;
+}
+
+.Toggle[role="switch"]::before {
+  content: "";
+  font-size: 1em;
+  position: absolute;
+  top: 50%;
+  left: .25em;
+  transform: translate(0, -50%);
+  width: 1em;
+  height: 1em;
+  margin: 0;
+  background: white var(--close-icon) center no-repeat;
+  background-size: 70%;
+  border-radius: 100vw;
+  transition: transform .2s;
+  vertical-align:super;
+}
+
+.Toggle[role="switch"]:checked {
+  background: $color-ah-black;
+}
+
+.Toggle[role="switch"]:checked::before {
+  content: "";
+  background: white var(--check-icon) center no-repeat;
+  transform: translate(99%, -50%);
+}
+
+.Toggle[role="switch"]:disabled {
+  background: $color-lighthouse-gray;
+  & + label {
+    cursor: not-allowed;
+  }
+}
+

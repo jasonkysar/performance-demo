@@ -1,0 +1,112 @@
+.conveyor {
+  --card-size: clamp(100px, 5vmin, 200px);
+  --scroll-padding: clamp(2rem, calc(var(--padding) * 1vw) + 1rem, 50vw - 100px);
+  --gap: 16px;
+  --dot-size: 3px;
+  --dot-gap: 4px;
+  display: flex;
+  flex-direction: column;
+  place-items: center;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  max-width: 100%;
+
+  &.scroll-hint {
+    &::before, &::after {
+      content: "";
+      transition: opacity 100ms;
+      position: absolute;
+      z-index: 1;
+      width: 20px;
+      inset: 0 auto 8px 0;
+      background: linear-gradient(90deg,rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+    }
+    &::after {
+      inset: 0 0 8px auto;
+      background: linear-gradient(90deg,rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 100%);
+    }
+  }
+  &.at-start::before {
+      opacity: 0;
+    }
+  &.at-end::after {
+    opacity: 0;  
+  }
+  &.at-start.at-end [data-to] {
+    display: none;
+  }
+}
+
+[data-conveyor-index] {
+  scroll-snap-align: start;
+}
+
+.conveyor-button:is([data-to="prev"],[data-to="next"]) {
+  position: absolute;
+  z-index: 2;
+  top: 45%;
+  transform: translateY(-50%);
+}
+
+.conveyor-button[data-to="prev"] {
+  left: 0;
+}
+
+.conveyor-button[data-to="next"] {
+  right: 0;
+}
+
+.conveyor-belt {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--gap, 16px);
+  overflow: auto;
+  scroll-padding-inline: var(--scroll-padding);
+  padding-inline: var(--scroll-padding);
+  list-style-type: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #F0E6D8 transparent;
+  scrollbar-width: thin;
+  padding-bottom: 4px;
+}
+
+.conveyor[data-pagination="dots"] [data-belt] {
+  scrollbar-color: transparent transparent;
+}
+
+.conveyor-belt::-webkit-scrollbar {
+  border-radius: 8px;
+  background: blue;
+}
+
+.conveyor-indicators {
+  font-size: 14px;
+  width: 100%;
+  height: 40px;
+  display: flex;
+  justify-content: flex-start;
+  position: relative;
+  align-items: center;
+  overflow: hidden;
+  --indicator-show: 7;
+  --conveyor-move: 3;
+  --dot-width: 1em;
+  --dot-height: 1em;
+  --dot-gap: 0.7em;
+  --dot-edge-opacity: 0;
+  --dot-border-radius: 2px;
+  --dot-color: #F0E6D8;
+  --dot-border: transparent;
+  --dot-selected: #F0E6D8;
+  --dot-selected-width: var(--dot-width);
+  --dot-selected-border: #242424;
+  --dot-base-transform: scale(0);
+  --dot-small-first-transform: translateX(0.15em) scale(0.7) !important;
+  --dot-small-last-transform: translateX(-0.15em) scale(0.7) !important;
+  --dot-mini-first-transform: translateX(0.65em) scale(0.4) !important;
+  --dot-mini-last-transform: translateX(-0.65em) scale(0.4) !important;
+}

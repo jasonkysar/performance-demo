@@ -1,0 +1,86 @@
+.icon { 
+  width: 1em;
+  height: 1em;
+  stroke-width: 1.33;
+  stroke-width: clamp(1px, .1em, 2px);
+  vertical-align: -0.15em;
+  color: currentColor;
+
+  &.md {
+    width: 1.25em;
+    height: 1.25em;
+  }
+
+  &.lg {
+    width: 1.5em;
+    height: 1.5em
+  }
+}
+
+.icon.outline { 
+  fill: transparent;
+}
+
+.icon.fill { 
+  --fill: currentColor;
+  fill: currentColor;
+}
+
+.icon.checked {
+  --checked: 1;
+}
+
+.icon.opened {
+  --opened: 1;
+}
+
+.icon.left {
+  --dir: rotate(-90deg);
+}
+
+.icon.right {
+  --dir: rotate(90deg);
+}
+
+.icon.down {
+  --dir: rotate(180deg);
+}
+
+.menu-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  stroke: black;
+  --time-p1: 200ms;
+  --time-p2: 400ms;
+}
+
+.menu-button {
+  path { 
+    transform-origin: center center; 
+    &:is(.mi-tm, .mi-bm) {
+      transition: transform var(--time-p2);
+    }
+    &:is(.mi-t, .mi-b) {
+      transition: opacity var(--time-p1) var(--time-p1), transform var(--time-p2) var(--time-p1);
+    }
+  }
+  &.open path {
+    &:is(.mi-t, .mi-b) {
+      opacity: 0;
+      transform: translateY(.15em) scale(.5);
+      transition: opacity var(--time-p1), transform var(--time-p2);
+    }
+    &:is(.mi-tm, .mi-bm) {
+      transition: transform var(--time-p2) var(--time-p1);
+    }
+    &.mi-tm {
+      transform: rotate(45deg);
+    }
+    &.mi-bm {
+      transform: rotate(-45deg);
+    }
+  }
+}
+

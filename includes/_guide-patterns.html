@@ -1,0 +1,68 @@
+<details class="pattern" open>
+  <summary><span>Prioritize the first paint</span><small>Shared shell</small></summary>
+  <div class="pattern-body"><p>The server sends compiled HTML with critical styles inline. The head preloads the critical script and fonts, then defers the main script so the parser can finish the page.</p><figure><figcaption>includes/_head.html</figcaption><pre><code>&lt;link rel=&quot;preload&quot; as=&quot;script&quot; href=&quot;/js/critical.js&quot;&gt;
+&lt;script defer src=&quot;/js/main.js?v={version}&quot;&gt;&lt;/script&gt;</code></pre></figure>
+  <p class="try"><a href="/">Try it ↗</a> Reload Home with the Network waterfall open. Find the critical script and fonts near the document request. Watch LCP to see when visible content finishes painting.</p></div>
+</details>
+<details class="pattern">
+  <summary><span>Size and prioritize images</span><small>Home &amp; product detail</small></summary>
+  <div class="pattern-body"><p>The home hero declares its dimensions and selects a different crop on wider screens. High fetch priority gives the hero an early start. Lazy carousel images can wait until the browser expects to need them.</p><figure><figcaption>includes/_homepage-main.html</figcaption><pre><code>&lt;source media=&quot;(min-width: 768px)&quot; srcset=&quot;/placeholder/1440/600&quot;&gt;
+&lt;img fetchpriority=&quot;high&quot; width=&quot;720&quot; height=&quot;900&quot;
+     src=&quot;/placeholder/720/900&quot; alt=&quot;A heroic halloween set&quot;&gt;</code></pre></figure>
+  <p class="try"><a href="/">Try it ↗</a> Switch between phone and desktop widths. Inspect the selected hero URL and watch for layout shifts as the images arrive.</p></div>
+</details>
+<details class="pattern">
+  <summary><span>Split code and styles by route</span><small>Product listing</small></summary>
+  <div class="pattern-body"><p>The shared header loads shell styles. The listing adds product and listing styles plus its sort module. Other pages avoid the listing controls and their initialization work.</p><figure><figcaption>pages/plp.html</figcaption><pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/keystone/listing.css?v={version}&quot;&gt;
+&lt;script type=&quot;module&quot; src=&quot;/js/plp-sort.js?v={version}&quot;&gt;&lt;/script&gt;</code></pre></figure>
+  <p class="try"><a href="/plp">Try it ↗</a> Compare JS and CSS requests on Home and the product listing. Open the sort control on the listing.</p></div>
+</details>
+<details class="pattern">
+  <summary><span>Load controls on interaction</span><small>Shared header</small></summary>
+  <div class="pattern-body"><p>Search imports its typeahead module on focus. Account, cart, and dialog triggers load their behavior and styles when activated. HTML partials fill the panel, and repeat opens reuse loaded content.</p><figure><figcaption>public/js/main.js</figcaption><pre><code>searchInput?.addEventListener(&#x27;focus&#x27;, initializeSearch);
+// Inside initializeSearch
+const { init } = await import(&#x27;./typeahead.js&#x27; + assetVersion);
+init(searchInput);</code></pre></figure>
+  <p class="try"><a href="/">Try it ↗</a> Focus Search, then open Cart twice. Compare the first and second Network logs. Check the first interaction in a Performance trace for any delay before visual feedback.</p></div>
+</details>
+<details class="pattern">
+  <summary><span>Wait for hover intent</span><small>Navigation</small></summary>
+  <div class="pattern-body"><p>A mouse pointer must stay on a category for 180 ms before the dropdown starts loading. Leaving cancels the timer. Click and keyboard activation can open the control directly.</p><figure><figcaption>public/js/main.js</figcaption><pre><code>hoverTimer = setTimeout(() =&gt; openHeaderDropdown(button), 180);</code></pre></figure>
+  <p class="try"><a href="/">Try it ↗</a> Sweep across desktop categories, then pause on one. Watch which navigation requests happen.</p></div>
+</details>
+<details class="pattern">
+  <summary><span>Reuse data and in-flight work</span><small>Shared header</small></summary>
+  <div class="pattern-body"><p>A local repository renders a cached profile immediately. Fresh data skips the user request, while expired data can render during refresh. The asset loader shares pending requests for the same URL and releases failed entries for retry.</p><figure><figcaption>public/js/main.js · public/js/data-repo.js · public/js/load.js</figcaption><pre><code>const store = createDataRepository(&#x27;local&#x27;);
+const cached = store.get(&#x27;ah-user&#x27;, true);</code></pre></figure>
+  <p class="try"><a href="/">Try it ↗</a> Reload after the profile appears. Filter Network by /user and compare the repeat visit with one after clearing site storage.</p></div>
+</details>
+<details class="pattern">
+  <summary><span>Schedule secondary work at idle</span><small>Shared shell</small></summary>
+  <div class="pattern-body"><p>Structured data and supporting icons are scheduled when the browser has spare time. They can still appear in a cold-load audit because the capture includes idle work.</p><figure><figcaption>public/js/main.js · includes/_head.html</figcaption><pre><code>window.requestIdleCallback(() =&gt; {
+  getSchema();
+});</code></pre></figure>
+  <p class="try"><a href="/">Try it ↗</a> Filter the Home waterfall by getSchema and inspect when it starts relative to the document and critical script.</p></div>
+</details>
+<details class="pattern">
+  <summary><span>Preload the next batch of tiles</span><small>Product listing</small></summary>
+  <div class="pattern-body"><p>The grid begins with 24 real tiles. It hints the next batch early, then replaces placeholders when the last loaded tile enters view. Twelve tiles arrive at a time until the grid reaches 60.</p><figure><figcaption>public/js/main.js</figcaption><pre><code>onceInView.default(allTiles[loaded - 1]).then(loadMoreTiles);</code></pre></figure>
+  <p class="try"><a href="/plp">Try it ↗</a> Scroll through the listing with Network filtered to multipleTiles. Follow offsets 24, 36, and 48 and compare request timing with the moment the tiles appear.</p></div>
+</details>
+<details class="pattern">
+  <summary><span>Fetch recommendations near the viewport</span><small>Product detail</small></summary>
+  <div class="pattern-body"><p>The page registers recommendation containers and inserts placeholders. A one-shot visibility observer triggers the engine request near each carousel. Returned IDs drive the tile request while product styles can load alongside it.</p><figure><figcaption>public/js/recs-loader.js · public/js/once-in-view.js</figcaption><pre><code>createPlaceHolders(rc, 5);
+onceInView.default(rc, -200).then(loadRecommendations);</code></pre></figure>
+  <p class="try"><a href="/pdp">Try it ↗</a> Scroll toward recommendations and look for simulatedRecsEngine followed by multipleTiles. Check the Layout Shifts track when the tiles replace their placeholders.</p></div>
+</details>
+<details class="pattern">
+  <summary><span>Carry the product image across navigation</span><small>Listing → detail</small></summary>
+  <div class="pattern-body"><p>Matching the selected tile to the detail image lets the browser animate between the two pages. The transition respects reduced motion. This changes how navigation feels and carries no guaranteed score improvement.</p><figure><figcaption>includes/_product-transitions.js</figcaption><pre><code>image.style.viewTransitionName = &quot;product-image&quot;;</code></pre></figure>
+  <p class="try"><a href="/plp">Try it ↗</a> Open a product from the grid, then go back. Repeat with reduced motion enabled to compare the transition.</p></div>
+</details>
+<details class="pattern">
+  <summary><span>Compress responses and cache assets</span><small>HTTP delivery</small></summary>
+  <div class="pattern-body"><p>The compiler writes gzip copies of the pages. The home route serves the compressed document, and the server compresses selected JSON responses. Long-lived cache headers let the browser reuse static assets. Versioned stylesheet and module URLs change when the pages are rebuilt.</p>
+  <figure><figcaption>server.js · Home response headers</figcaption><pre><code>"Cache-Control": `public, max-age=${CACHE_DAY}`,
+"Content-Encoding": "gzip"</code></pre></figure>
+  <p class="try"><a href="/">Try it ↗</a> Inspect the document response headers and compare transferred size with resource size. Revisit with the browser cache enabled to see which assets are reused.</p></div>
+</details>

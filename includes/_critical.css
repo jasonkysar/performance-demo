@@ -22,49 +22,6 @@ body {
   flex: 1;
 }
 
-.Dropdown {
-  position: relative;
-  
-  > .dOverlay {
-    position: absolute;
-    background: white;
-    min-height: 200px;
-    min-width: 250px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-    opacity: 0;
-    display: none;
-    transform-origin: top;
-    z-index: 2000;
-    transform: scale(0.95);
-  }
-
-  .dOverlay:not(.ready):after{
-    content: "loading";
-  }
-}
-
-.Dropdown:focus-within .dOverlay,
-.dOverlay:hover {
-  transition: 
-      display 0.4s allow-discrete, 
-      opacity 0.4s, 
-      transform 0.4s;
-  /* transition-delay: .1s, .45s, .45s; */
-  transform: scale(1);
-  opacity: 1;
-  display: block;
-}
-
-
-@starting-style {
-  .Dropdown:focus-within .dOverlay,
-  .dOverlay:hover {
-    transform: scale(0.95);
-    opacity: 0;
-  }
-}
-
 .intersection-helper {
   position: absolute;
   top: var(--distance, 0);

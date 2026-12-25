@@ -1,0 +1,545 @@
+@use "variables" as *;
+@use 'sass:color';
+
+// TODO: Inline fields, helper text, errors
+
+fieldset {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-s;
+}
+
+fieldset.inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.Form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.Input-Pin {
+  min-width: 0;
+  padding: 0;
+  gap: $spacing-xs;
+
+  > legend {
+    margin-bottom: $spacing-xs;
+  }
+
+  > .pin-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-xs;
+
+    > input {
+      width: 3em;
+      min-width: 0;
+      padding: $spacing-xs;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+// Authored checklist for forms.addRequirementsTooltip().
+.Input-requirements {
+  list-style: none;
+  margin: $spacing-xs 0 0;
+  padding: 0;
+
+  > li {
+    position: relative;
+    padding-left: 1.5em;
+    margin-block: $spacing-xxs;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: .25em;
+      width: 1em;
+      height: 1em;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+    }
+
+    &.is-met::before {
+      background: var(--check-icon) center / contain no-repeat;
+    }
+  }
+
+  [data-requirement-status] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+:where(input, textarea, select):not([type="range"],[type="radio"],[type="checkbox"]) {
+  font-size: 1rem;
+  background-color: #fff;
+  border: 1px solid $color-smoky-gray;
+  border-radius: 2px;
+  color: $color-ah-black;
+  font-weight: 400;
+  height: 3em;
+  line-height: 1.5;
+  padding: $spacing-xs $spacing-s;
+  vertical-align: middle;
+  width: 100%;
+  outline: none;
+  &[placeholder] {
+    text-overflow: ellipsis;
+  }
+  &::placeholder {
+    color: $color-ah-gray;
+    opacity: 1;
+  }
+  &:focus {
+    box-shadow: 0 0 0 2px color.adjust($color-focus, $lightness: 40%)
+  }
+  &.sm {
+    width: 120px;
+  }
+  &:where(textarea){
+    height: auto;
+  }
+}
+
+label {
+  color: $color-ah-gray;
+  display: block;
+  font-size: 1rem;
+  letter-spacing: $font-letter-spacing-body;
+  line-height: $line-height-lg;
+  margin-bottom: 0;
+  white-space: nowrap;
+  user-select: none;
+}
+
+:is(.invalid-message, .valid-message){
+  display: none;
+  margin-top: $spacing-xxs;
+}
+
+.invalid-message {
+  color: $color-madder;
+}
+
+.Field {
+  --supports-user-valid: 0;
+  position: relative;
+  & > :is(input, textarea):not([type="range"],[type="radio"],[type="checkbox"]) {
+    padding: $spacing-m $spacing-s $spacing-xs $spacing-s;
+    &::placeholder {
+      color: rgba(0, 0, 0, 0);
+    }
+    &:not(:placeholder-shown), 
+    &:focus,
+    &:autofill {
+      ~ label {
+        transform: translateY($spacing-xxs) scale(.75);
+      }
+    }
+  }
+
+  & > label {
+    position: absolute;
+    transform-origin: 0 0;
+    transform: translateY($spacing-ss);
+    transition: all .1s ease-in-out;
+    margin-left: $spacing-s;
+    top: 0;
+    width: 100%;
+    cursor: text;
+    pointer-events: none;
+  }
+}
+
+input:is(:user-invalid, .is-invalid):not(:placeholder-shown) {
+  box-shadow: 0 0 0 2px $color-madder;
+  border: 1px solid color.adjust($color-focus, $lightness: 40%);
+  & ~ .invalid-message {
+    display: block;
+  }
+}
+
+input:is(:user-valid, .is-valid):not(:placeholder-shown) {
+  & ~ .valid-message {
+    display: block;
+  }
+}
+
+.Field > select {
+  appearance: none;
+  background-image: var(--chevron-icon);
+  background-position: right 16px top 50%;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  border: 1px solid $color-ah-gray;
+  color: #000;
+  font-size: 1rem;
+  font-weight: 400;
+  &:focus {
+    border-color: $color-focus;
+    box-shadow: 0 0 0 2px rgba(0, 152, 189, .478);
+  }
+  &:not(:has(option[value=""]:checked)) ~ label {
+    transform: translateY($spacing-xxs) scale(.75);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  &:not([value=""]):is(:focus,:valid) {
+    padding: $spacing-s $spacing-s 0;
+    padding: $spacing-s $spacing-xl 0 $spacing-s;
+  }
+  &:has(option[value=""]:checked) {
+    &:is(.is-invalid, :invalid):focus {
+      box-shadow: 0 0 0 2px $color-madder;
+      border: 1px solid color.adjust($color-focus, $lightness: 80%);
+    }
+  }
+}
+
+
+.Field > input[type="number"]::-webkit-outer-spin-button,
+.Field > input[type="number"]::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.Field > input[type="number"] {
+  appearance: textfield;
+}
+
+.Field > input[type="number"].spinner::-webkit-inner-spin-button  {
+  cursor: pointer;
+  display: block;
+  width: 8px;
+  color: $color-dark-gray;
+  text-align: center;
+  position: relative;
+}
+
+// Range inputs keep native keyboard and drag behavior.
+.Field > input[type="range"],
+.Range-Single > input[type="range"],
+.Input-Range input[type="range"] {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  outline: none;
+
+  &::-webkit-slider-runnable-track {
+    background: $color-ah-black;
+    border: 0;
+    border-radius: 100px;
+    height: 8px;
+  }
+
+  &::-moz-range-track {
+    background: $color-ah-black;
+    border: 0;
+    border-radius: 100px;
+    height: 8px;
+  }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    margin-top: -6px;
+    width: 20px;
+    height: 20px;
+    box-sizing: border-box;
+    border: 2px solid $color-white;
+    border-radius: 50%;
+    background: $color-ah-black;
+  }
+
+  &::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    box-sizing: border-box;
+    border: 2px solid $color-white;
+    border-radius: 50%;
+    background: $color-ah-black;
+  }
+
+  &:focus::-webkit-slider-thumb {
+    outline: 2px solid #87cbd9;
+  }
+
+  &:focus::-moz-range-thumb {
+    outline: 2px solid #87cbd9;
+  }
+}
+
+.Range-Single {
+  max-width: 20rem;
+
+  > input[type="range"] {
+    &::-webkit-slider-runnable-track {
+      background: linear-gradient(to right, $color-ah-black var(--range-value, 50%), #d8d9da var(--range-value, 50%));
+    }
+    &::-moz-range-track {
+      background: linear-gradient(to right, $color-ah-black var(--range-value, 50%), #d8d9da var(--range-value, 50%));
+    }
+  }
+}
+
+.Input-Range {
+  --range-start: 0%;
+  --range-end: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 20rem;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+
+  .range-track {
+    position: relative;
+    height: 44px;
+    touch-action: none;
+    cursor: pointer;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 18px 10px;
+      height: 8px;
+      border-radius: 100px;
+      pointer-events: none;
+      background: linear-gradient(to right,
+        #d8d9da 0% var(--range-start),
+        $color-ah-black var(--range-start) var(--range-end),
+        #d8d9da var(--range-end) 100%);
+    }
+
+    input[type="range"] {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+
+      &::-webkit-slider-runnable-track { background: transparent; }
+      &::-moz-range-track { background: transparent; }
+      &::-webkit-slider-thumb { pointer-events: auto; }
+      &::-moz-range-thumb { pointer-events: auto; }
+    }
+  }
+
+  .range-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 7.25rem) auto minmax(0, 7.25rem);
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-xs;
+  }
+
+  .range-separator { color: $color-ah-gray; }
+
+  .Field {
+    min-width: 0;
+
+    > input {
+      border-radius: 4px;
+      &:not(:placeholder-shown) { padding-inline-start: calc(#{$spacing-s} + 1ch); }
+    }
+
+    > .range-currency {
+      display: none;
+      position: absolute;
+      left: $spacing-s;
+      top: 0;
+      bottom: 0;
+      padding-block: $spacing-m $spacing-xs;
+      align-items: center;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.5;
+      pointer-events: none;
+    }
+
+    > input:not(:placeholder-shown) ~ .range-currency { display: flex; }
+    > input::-webkit-inner-spin-button,
+    > input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+    > input { appearance: textfield; }
+  }
+}
+
+@supports selector(:user-valid) {
+  .Field {
+    --supports-user-valid: 1;
+  }
+}
+
+:is(.Check,.Radio) {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  font-size: $font-size-sm;
+  line-height: 1.2;
+  position: relative;
+  column-gap: $spacing-xs;
+  & > label {
+    color: $color-ah-black;
+    font-size: $font-size-sm;
+    line-height: 1.5em;
+  }
+
+  :where(input[type="radio"],input[type="checkbox"]) {
+    cursor: pointer;
+    appearance: none;
+    vertical-align: middle;
+    user-select: none;
+    color: $color-ah-black;
+    background: $color-white no-repeat center;
+    background-origin: border-box;
+    background-size: 50%;
+    border: 1.8px solid $color-ah-black;
+    flex-shrink: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+    padding: 0;
+    display: inline-block;
+    border-radius: 100%;
+    transition: background-size .15s;
+    &:hover {
+      background-color: $color-water;
+    }
+    &:checked {
+      border-color: $color-ah-black;
+      background-size: 100%;
+    }
+    &:is(:disabled,.disabled) {
+      opacity: 0.5;
+      background-color: $color-white;
+      background-image: var(--prohibited-icon);
+      background-size: cover;
+      &::hover {
+        background-color: $color-white;
+      }
+      + label {
+        opacity: 0.5;
+      }
+    }
+    &:focus-within {
+      outline: 2px solid $color-water;
+      outline-offset: 1px;
+    }
+    &:focus-visible {
+      outline-color: $color-focus;
+    }
+  }
+
+  input[type="radio"] {
+    &:checked {
+      background-image: var(--circle-icon);
+    }
+    &:is(:disabled,.disabled) {
+      background-size: 90%;
+    }
+  }
+
+  input[type="checkbox"]:not([role="switch"]) {
+    border-radius: 0px;
+    &:checked {
+      background-image: var(--check-icon);
+    }
+  }
+
+  &.stacked {
+    display: grid;
+    grid-template: min-content 1fr / min-content 1fr;
+  }
+  .stacked-sublabel {
+    grid-column: 2;
+    padding-top: $spacing-xs;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-normal;
+    color: $color-ah-gray;
+    line-height: 1.3;
+    &.show-on-checked {
+      display: none;
+    }
+  }
+  & input:checked ~ .show-on-checked {
+    display: block;
+  }
+}
+
+
+.Field-Group {
+  display: flex;
+  border: 1px solid $color-smoky-gray;
+  border-radius: 2px;
+  width: 100%;
+  input {
+    border: none;
+  }
+  .Field {
+    flex: 1;
+    min-width: 0;
+  }
+
+  > :is(.prepended, .appended) {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding-inline: $spacing-s;
+  }
+  
+  &.inside {
+    position: relative;
+    // Keep buttons in the flex flow so input text cannot run underneath them.
+    > .btn {
+      align-self: stretch;
+      margin: 2px;
+      min-height: 0;
+    }
+
+    :is(.appended,.prepended) {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      right: 2px;
+      top: 2px;
+      bottom: 2px;
+      min-height: 0;
+      z-index: 100;
+    }
+    :is(.prepended,.appended) {
+      right: auto;
+      left: 2px;
+      justify-content: flex-end;
+      min-width: 32px;
+    }
+    .appended {
+      right: 2px;
+      left: auto;
+      justify-content: flex-start;
+    }
+  }
+  
+  &.append button {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  &.prepend button {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}

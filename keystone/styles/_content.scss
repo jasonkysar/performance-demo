@@ -1,0 +1,35 @@
+.content-area {
+  &.centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .headline {
+    font-weight: normal;
+    font-family: var(--font-display);
+    font-size: 1em;
+  }
+  .eyebrow {
+    font-size: .333em;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .offer {
+    font-family: var(--font-pricing);
+    font-size: 2em;
+  }
+  .price-point {
+    font-family: var(--font-pricing);
+    font-size: 1em;
+    sup, sub {
+      font-size: .5em;
+    }
+  }
+  p {
+    font-size: .333em;
+    letter-spacing: .02em;
+  }
+}

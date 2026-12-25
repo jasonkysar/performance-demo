@@ -1,0 +1,108 @@
+@use "variables" as *;
+
+.Pricing {
+  font-size: $font-size-md;
+  color: $color-ah-black;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: $spacing-xxs;
+   
+  .price {
+    font-family: var(--font-pricing, var(--font-body));
+    font-weight: $font-weight-medium;
+    font-size: 1em;
+    letter-spacing: .02em;
+    display: inline-flex;
+    align-items: center;
+  }
+  
+  .group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $spacing-xs;
+    line-height: $line-height-sm;
+    
+    &.range {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: $spacing-xxs;
+    }
+  }
+
+  s {
+    font-size: 0.667em;
+    color: $color-ah-gray;
+  }
+  
+  :is(.well,.simple-well) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    font-size: $font-size-xxs;
+    align-items: baseline;
+    line-height: 1;
+    gap: $spacing-xs;
+    padding: $spacing-xs;
+    border-radius: 2px;
+    button {
+      font-size: inherit;
+      border: none;
+      background: none;
+      color: $color-ah-black;
+      text-decoration: underline;
+      text-underline-offset: .3em;
+      padding: 0;
+    }
+  }
+  
+
+  &:is(.sale, .promo, .store, .loyalty:not(.loyalty-guest)) {
+    .price {
+      color: $color-sale;
+    }
+  }
+  &.loyalty {
+    .well {
+      background-color: $color-water;
+    }
+  }
+  &.boss {
+    .well {
+      background-color: $color-bay;
+    }
+  }
+  &.promo {
+    .well {
+      background-color: $color-sale;
+      color: white;
+    }
+  }
+  .simple-well {
+    color: $color-sale;
+    padding: 0;
+  }
+  &.boss .price:not(.fancy) {
+    color: $color-sale;
+  }
+}
+
+.price.fancy {
+  sup {
+    position: relative;
+    top: -0.25em;
+    vertical-align: super;
+    font-size: 0.6em;
+  }
+  sub {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+}
+
+.Pricing.large {
+  font-size: $font-size-lg;
+}

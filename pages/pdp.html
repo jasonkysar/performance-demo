@@ -2,151 +2,115 @@
 <!DOCTYPE html>
 <html lang="en" class="page-pdp">
 <head>
-  <title>At Home | A Great Chair</title>
+  <title>{{name}} | At Home</title>
   <link rel="canonical" href="https://www.athome.com/pdp">
   <meta property="og:url" content="https://www.athome.com/pdp">
   <meta property="og:title" content="At Home | A Great Chair">
   <include="../includes/_head.html" />
+  <link id="product-styles" rel="stylesheet" href="/css/keystone/product.css?v={version}">
   <include="../includes/_critical.css" />
-  <link rel="stylesheet" href="/css/main.css?v={version}"> 
+  <link rel="stylesheet" href="/css/main.css?v={version}">
   <link rel="stylesheet" href="/css/pdp.css?v={version}">
   <include="../includes/_product-transitions.js" />
-  <title>At Home Product Page</title>
+  <script type="module" src="/js/pdp.js?v={version}"></script>
 </head>
 <body>
   <include="../includes/_header.html" />
   
   <main class="page" role="main" id="main">
+    <a class="category-back" href="/plp">
+      <svg class="icon" width="16" height="16" aria-hidden="true"><use href="/images/ah-icons.svg#arrow-icon"></use></svg>
+      Back to Accent Chairs
+    </a>
     <nav aria-label="Breadcrumb" class="Breadcrumbs">
       <ol>
+        <li><a href="/">Home</a></li>
         <li><a href="/plp?nav=breadcrumb">Furniture</a></li>
         <li><a href="/plp?nav=breadcrumb">Accent Furniture</a></li>
         <li><a href="/plp?nav=breadcrumb">Accent Chairs</a></li>
+        <li aria-current="page">{{name}}</li>
       </ol>
     </nav>
     <article class="Product-Page">
       <section class="Product-Hero-Area">
-        <div class="Product-Gallery" style="aspect-ratio: 1 / 1">
-          <picture>
-            <source srcset="{{image}}" media="(min-width: 768px)">
-            <img class="pHero" style="--vt:p-{{index}};" src="{{image}}" alt="{{name}}" fetchpriority="high" loading="eager"
-                onload="monitor.push({ text: 'Eager Loading product image', size: '240kb', group: 'images'})">
-          </picture>
-          <div class="pgThumbs">
-            <div class="pgThumb" style="aspect-ratio: 1;">
-              <img loading="lazy" data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:1" alt="a thing number 1"/>
-            </div>
-            <div class="pgThumb" style="aspect-ratio: 1;">
-              <img loading="lazy" data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:2" alt="a thing number 2"/>
-            </div>
-            <div class="pgThumb" style="aspect-ratio: 1;">
-              <img loading="lazy" data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:3" alt="a thing number 3"/>
-            </div>
-            <div class="pgThumb" style="aspect-ratio: 1;">
-              <img loading="lazy"  data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:4" alt="a thing number 4"/>
-            </div>
-            <div class="pgThumb" style="aspect-ratio: 1;">
-              <img loading="lazy"  data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:5" alt="a thing number 5"/>
-            </div>
-            <div class="pgThumb" style="aspect-ratio: 1;">
-              <img loading="lazy"  data-kb="12kb" onload="monitor.push({ text: 'Lazy loading image', size: '12kb', group: 'images'})" src="/placeholder/80/80/c:212121/t:6" alt="a thing number 6"/>
-            </div>
+        <div class="pHeading">
+          <h1>{{name}}</h1>
+          <a class="Rating" aria-label="See 33 reviews" href="#reviews-section" style="--star-rating: 4.6;">
+            <span aria-hidden="true" class="stars"><span class="active"></span></span>4.6 (33)
+          </a>
+        </div>
+        <div class="Product-Gallery">
+          <div class="hero-frame">
+            <picture>
+              <source srcset="{{image}}" media="(min-width: 768px)">
+              <img class="pHero" style="--vt:p-{{index}};" src="{{image}}" alt="{{name}}" width="600" height="600" fetchpriority="high"
+                onload="monitor.push({ text: 'Product image loaded', group: 'images' })">
+            </picture>
+            <button type="button" class="btn secondary sm zoom-trigger">Click to Zoom</button>
           </div>
+          <div class="pgThumbs" aria-label="Product views">
+            <button type="button" data-view="" aria-label="Front view" aria-pressed="true"><img src="/placeholder/v2/56/56/c:e3ded8/t:Front" width="56" height="56" alt=""></button>
+            <button type="button" data-view="Side" aria-label="Side view" aria-pressed="false"><img src="/placeholder/v2/56/56/c:dbd3ca/t:Side" width="56" height="56" alt="" loading="lazy"></button>
+            <button type="button" data-view="Detail" aria-label="Detail view" aria-pressed="false"><img src="/placeholder/v2/56/56/c:d1ddda/t:Detail" width="56" height="56" alt="" loading="lazy"></button>
+            <button type="button" data-view="Back" aria-label="Back view" aria-pressed="false"><img src="/placeholder/v2/56/56/c:e5dccc/t:Back" width="56" height="56" loading="lazy" alt=""></button>
+            <button type="button" data-view="Seat" aria-label="Seat view" aria-pressed="false"><img src="/placeholder/v2/56/56/c:d9d2c0/t:Seat" width="56" height="56" loading="lazy" alt=""></button>
+            <button type="button" data-view="Fabric" aria-label="Fabric view" aria-pressed="false"><img src="/placeholder/v2/56/56/c:d0dcd7/t:Fabric" width="56" height="56" loading="lazy" alt=""></button>
+            <button type="button" data-view="Room" aria-label="Room view" aria-pressed="false"><img src="/placeholder/v2/56/56/c:e6ded4/t:Room" width="56" height="56" loading="lazy" alt=""></button>
+          </div>
+          <dialog class="product-zoom" aria-label="Enlarged product image">
+            <form method="dialog"><button class="btn secondary sm" autofocus>Close zoom</button></form>
+            <img alt="{{name}}" width="900" height="900">
+          </dialog>
         </div>
         <div class="Product-Details">
-          <div class="pHeading">
-            <div class="Badge-List"><div class="badge new">New</div></div>
-            <h1>{{name}}</h1>
-            <a class="Rating" aria-label="See 33 reviews" href="#reviews" style="--star-rating: 4.6;">
-              <span role="presentation" class="stars"><span class="active"></span></span>
-              <span role="presentation">4.6 (33)</span>
-            </a>
-          </div>
-          
-          <div class="Pricing">
-            <div class="fancy price">
-              <span>$167</span><sub>.</sub><sup>99</sup>
-            </div>
-          </div>
-          <div class="selection-area">
-            <div class="buy-box">
-              <div class="bb-item"></div>
-              <div class="bb-item"></div>
-              <div class="bb-item"></div>
-            </div>
-            <div class="add-to-cart-area">
-              <select class="quantity">
-                <option value="1">1</option>
-                <option value="2">2</option>
-              </select>
-              <button class="btn atc-button">Add to Cart</button>
-            </div>
-            <div class="payment-callouts-area">
-
-            </div>
-            <div class="product-action-area">
-              <button class="btn sm ghost">
-                <svg class="icon"><use xlink:href="#heart-icon"></use></svg>
-                Add to Wishlist
-              </button>
-              <button class="btn sm ghost">
-                <svg class="icon"><use xlink:href="#gift-box-icon"></use></svg>
-                Add to Registry</button>
-              <button class="btn sm ghost">
-                <svg class="icon"><use xlink:href="#map-pin-icon"></use></svg>
-                Locate in Store
-              </button>
-            </div>
-          </div>  
+          <include="../includes/_pdp-purchase.html" />
         </div>
       </section>
-      
-      <section class="product-overview">
-        <div class="section-text">
-          <h2 class="display">Product Overview</h2>
-          <p>The 2x7ft. Ivory Bordered Scalloped Braided Jute Runner is a natural flatweave that 
-            brings gentle curves and easy texture to your space. Braided jute in warm tan tones 
-            is outlined with an ivory scalloped edge for a crisp, inviting finish. The 
-            low-profile sits smoothly under doors and stands up to daily foot traffic. This 
-            runner is the right length for hallways and entries, creating a clean, defined path. 
-            Its neutral palette complements coastal, farmhouse, and modern rustic decor. A 
-            simple way to add organic texture and charm from the moment you step in.</p>
+      <nav class="pdp-sections" aria-label="Product information">
+        <a href="#product-overview">Product Overview</a><a href="#specifications">Specifications</a>
+        <a href="#reviews-section">Reviews</a><a href="#styled-for-you">Styled for You</a>
+      </nav>
+      <div class="product-information">
+        <details id="product-overview" class="Expander d-discreet">
+          <summary><h2>Product Overview</h2></summary>
+          <div class="detail-body illustrated"><p>{{name}} is a compact accent chair with a padded seat, a gently curved back and tapered legs. The woven upholstery adds texture, and the low arms leave room for a side table. Pair it with a cushion to make a reading corner.</p>
+            <img src="/placeholder/v2/600/400/c:e6ded4/t:Room" width="600" height="400" loading="lazy" alt="Room setting placeholder"></div>
+        </details>
+        <details id="specifications" class="Expander d-discreet">
+          <summary><h2>Specifications</h2></summary>
+          <div class="detail-body illustrated"><dl><dt>Dimensions</dt><dd>28″ W × 30″ D × 32″ H</dd><dt>Weight</dt><dd>24 lb</dd><dt>Material</dt><dd>Woven polyester and wood</dd><dt>Department</dt><dd>Accent furniture</dd></dl>
+            <img src="/placeholder/v2/600/400/c:e4e7e4/t:Size" width="600" height="400" loading="lazy" alt="Dimensions placeholder"></div>
+        </details>
+        <details class="Expander d-discreet" id="reviews-section">
+          <summary><h2>Reviews <small>★ 4.6 (33 reviews)</small></h2></summary>
+          <div class="detail-body review-samples">
+            <div class="review-photos" aria-label="Sample customer photos">
+              <img src="/placeholder/v2/320/320/c:d5cec1/t:Nook" width="320" height="320" loading="lazy" alt="Reading corner placeholder">
+              <img src="/placeholder/v2/320/320/c:b7c9c8/t:Office" width="320" height="320" loading="lazy" alt="Home office placeholder">
+              <img src="/placeholder/v2/320/320/c:c2b4a9/t:Lounge" width="320" height="320" loading="lazy" alt="Living room placeholder">
+              <img src="/placeholder/v2/320/320/c:e4daca/t:Weave" width="320" height="320" loading="lazy" alt="Fabric detail placeholder">
+              <img src="/placeholder/v2/320/320/c:cbc9d5/t:Bedroom" width="320" height="320" loading="lazy" alt="Bedroom placeholder">
+            </div>
+            <div class="review-cards">
+              <figure><figcaption>Reading corner</figcaption><blockquote>A comfortable fit beside my bookcase.</blockquote><small>Sam · Sample review</small></figure>
+              <figure><figcaption>Easy assembly</figcaption><blockquote>The legs were easy to attach and the chair feels sturdy.</blockquote><small>Alex · Sample review</small></figure>
+              <figure><figcaption>Small-space seating</figcaption><blockquote>The low arms fit nicely under the window.</blockquote><small>Morgan · Sample review</small></figure>
+              <figure><figcaption>Fabric texture</figcaption><blockquote>The weave has more texture than I expected.</blockquote><small>Riley · Sample review</small></figure>
+            </div>
           </div>
-          <div class="section-image">
-            <picture>
-              <source srcset="/placeholder/800/800/c:dedede/t:Environ" media="(min-width: 768px)">
-              <img src="/placeholder/600/600/c:dedede/t:Environ" alt="product 1" loading="lazy"
-                  onload="monitor.push({ text: 'Lazy loading product image', size: '240kb', group: 'images'})">
-            </picture>
-          </div>
-      </section>
-      <section class="product-specifications">
-        <div class="section-text">
-          <div>
-            <h2 class="display">Specifications</h2>
-            <table>
-              <tr><th>Dimensions</th><td>84.0" L x 24.0" W x 0.3" H</td></tr>
-              <tr><th>Weight</th><td>7.3 lbs.</td></tr>
-              <tr><th>Color</th><td>Natural</td></tr>
-              <tr><th>Material</th><td>Jute</td></tr>
-              <tr><th>Department</th><td>Rugs</td></tr>
-              <tr><th>UPC</th><td>197154979020</td></tr>
-              <tr><th>Location ID</th><td>48-G05</td></tr>
-            </table>
-          </div>
-        </div>
-        <div class="section-image">
-          <picture>
-              <source srcset="/placeholder/800/800/c:dedede/t:Specs-Image" media="(min-width: 768px)">
-              <img src="/placeholder/600/600/c:dedede/t:Specs-Image" alt="product 1" loading="lazy"
-                  onload="monitor.push({ text: 'Lazy loading product image', size: '240kb', group: 'images'})">
-            </picture>
-        </div>
-      </section>
-      <section class="product-recommendations">
+        </details>
+        <details class="Expander d-discreet" hidden>
+          <summary><h2>Q &amp; A</h2></summary>
+          <p class="detail-body"><strong>Is assembly required?</strong> Yes. Attach the four legs before use.</p>
+        </details>
+      </div>
+      <section class="product-recommendations" aria-label="Product recommendations">
         <include="../includes/_pdp-recs.html" />
       </section>
-      <section class="product-reviews"></section>
+      <details class="Expander d-discreet">
+        <summary><h2>Returns Guarantee</h2></summary>
+        <p class="detail-body">Keep the packaging and receipt for this demo item.</p>
+      </details>
     </article>
   </main>
   <include="../includes/_footer.html" />

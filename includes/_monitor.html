@@ -1,14 +1,15 @@
 <aside id="monitor" class="minimized">
-  <button class="toggle-button">
+  <button class="toggle-button" aria-label="Performance monitor" aria-expanded="false">
     <svg class="icon close-icon"><use xlink:href="#close-icon"></use></svg>
-    <span class="indicator"></div>
+    <span class="indicator"></span>
   </button>
   <div class="duplos">
     <div class="duplo" data-group="images"><span>images</span><span>0/0</span></div>
-    <div class="duplo" data-group="partials"><span>partials</span><span>0/0</span></div>
+    <div class="duplo" data-group="partials"><span>partials</span><span>0</span></div>
     <div class="duplo" data-group="scripts"><span>scripts</span><span>0/0</span></div>
     <div class="duplo" data-group="stylesheets"><span>stylesheets</span><span>0/0</span></div>
   </div>
+  <a class="guide-link" href="/performance-guide.html">Performance field guide ↗</a>
   <div class="rows"></div>
 </aside>
 
@@ -99,10 +100,14 @@
     border-radius: 50vw;
   }
 
-  #monitor.minimized .rows { display: none; } 
+  #monitor .guide-link { color: inherit; margin: 0 20px 8px; }
+  #monitor.minimized .guide-link, #monitor.minimized .rows { display: none; }
   #monitor.minimized .duplos { display: none; }  
   #monitor.minimized .close-icon { display: none; }
   #monitor.minimized  .indicator { display: block; }
+  @media (max-width: 767px) {
+    #monitor { inset: auto 12px 12px auto; max-width: calc(100vw - 24px); }
+  }
 </style>
 
 <script>
@@ -126,7 +131,9 @@
 
     function updateDuplos(){
       duplos.forEach( dup => {
-        dup.children[1].innerText = `${counts[dup.dataset.group].loaded}/${counts[dup.dataset.group].total}`
+        const group = dup.dataset.group;
+        const { loaded, total } = counts[group];
+        dup.children[1].innerText = group === 'partials' ? loaded : `${loaded}/${total}`;
       });
     }
 
@@ -148,7 +155,7 @@
     
     if ( starting ) starting.forEach(push);
     closeButton.addEventListener('click', () => {
-      monitor.classList.toggle('minimized');
+      closeButton.setAttribute('aria-expanded', String(!monitor.classList.toggle('minimized')));
     })
     return { push }
   }

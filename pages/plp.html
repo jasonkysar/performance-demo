@@ -7,14 +7,21 @@
   <meta property="og:title" content="At Home | Stylish Accent Chairs">
 
   <include="../includes/_head.html" />
+  <link id="product-styles" rel="stylesheet" href="/css/keystone/product.css?v={version}">
+  <link rel="stylesheet" href="/css/keystone/listing.css?v={version}">
   <include="../includes/_critical.css" />
-  <link rel="stylesheet" href="/css/main.css?v={version}"> 
+  <link rel="stylesheet" href="/css/main.css?v={version}">
   <link rel="stylesheet" href="/css/plp.css?v={version}">
   <include="../includes/_product-transitions.js" />
   <title>At Home Listing Page</title>
+  <script type="module" src="/js/plp-sort.js?v={version}"></script>
 </head>
 <body>
   <include ="../includes/_header.html" />
+  <aside class="mobile-offer" aria-label="Featured collection">
+    <strong>Global Header Banner</strong>
+    <a href="#chair-grid">Shop Now</a>
+  </aside>
   <main class="page Category" role="main" id="main">
     <header class="cHeading">
       <nav aria-label="Breadcrumb" class="Breadcrumbs">
@@ -29,12 +36,10 @@
         <h2>Find modern and cozy seating options</h2>
       </hgroup>
     </header>
-    <aside class="cSidebar" role="navigation">
-      <include="../includes/_sidebar.html" />
-    </aside>
     <article class="cContent">
       <include="../includes/_productList.html" />
     </article> 
+    <include="../includes/_filter-sheets.html" />
   </main>
   <include="../includes/_footer.html" />
   <include="../includes/_monitor.html" /> 

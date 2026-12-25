@@ -1,0 +1,53 @@
+@use "variables" as *;
+
+.Tabs {
+  min-inline-size: 0;
+
+  > [role="tablist"] {
+    display: flex;
+    overflow-x: auto;
+    border-block-end: 1px solid $color-oyster-gray;
+
+    > button[role="tab"] {
+      flex: 0 0 auto;
+      min-inline-size: $min-touch-size;
+      min-block-size: $min-touch-size;
+      max-inline-size: 100%;
+      padding: $spacing-xs $spacing-m;
+      border: 0;
+      border-block-end: 3px solid transparent;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      overflow-wrap: anywhere;
+
+      &:hover {
+        background-color: $color-white-sand;
+      }
+
+      &:is([aria-selected="true"], :hover) {
+        border-block-end-color: currentColor;
+        color: $color-ah-black;
+      }
+
+      &:focus-visible {
+        // Keep the shared button outline visible inside the scrollable tab list.
+        outline-offset: -2px;
+      }
+    }
+  }
+
+  > [role="tabpanel"] {
+    padding-block-start: $spacing-s;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  > [role="tabpanel"]:focus-visible {
+    outline: 2px solid $color-navy;
+    outline-offset: -2px;
+  }
+}

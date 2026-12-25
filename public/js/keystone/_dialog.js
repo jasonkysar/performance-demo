@@ -73,6 +73,9 @@ const close = (arg, focusElement) => {
   } 
 
   if ( !validCloser ) return false;
+  // A programmatic close also queues a close event. Restore focus only once.
+  if (arg?.type === 'close' && dialog.open) return;
+  dialog.removeEventListener('close', close);
   dialog.close();
   dialog.setAttribute('hidden', '');
   dialog.opener = getElementFromThing(focusElement || dialog.opener);
@@ -84,6 +87,8 @@ const close = (arg, focusElement) => {
   lockScroll(false);
 }
 
+const pendingContentLoads = new WeakMap();
+
 /**
  * Lazily loads dialog content either by OCAPI (by id) or via `fetch(url)`.
  * Adds `is-loading` and `is-loaded` CSS classes and manages `aria-busy` on the content container.
@@ -92,22 +97,33 @@ const close = (arg, focusElement) => {
  * @returns {Promise<void>|undefined} A promise when fetching by URL; otherwise `undefined`.
  */
 const contentLoader = (dialog, opts) => {
+  if (opts.id || !opts.url) return;
+  if (pendingContentLoads.has(dialog)) return pendingContentLoads.get(dialog);
+
   dialog.classList.add('is-loading');
   const content = dialog.querySelector(':scope .dContent');
   content.setAttribute('aria-busy', 'true');
-
-  if ( opts.id ) {
-    // ocapi stuff here
-  } else {
-    return fetch(opts.url).then( response => {
-      return response.text().then( html => {
-        content[html.includes('dContent') ? 'outerHTML' : 'innerHTML'] = html;
-        content.setAttribute('aria-busy', 'false');
-        dialog.classList.remove('is-loading');
-        dialog.classList.add('is-loaded');
-      });
+  const request = fetch(opts.url)
+    .then(async response => {
+      if (!response.ok) throw new Error(String(response.status));
+      const html = await response.text();
+      content[html.includes('dContent') ? 'outerHTML' : 'innerHTML'] = html;
+      dialog.classList.add('is-loaded');
+      if (dialog.id === 'zip-dialog' || dialog.id === 'your-store-dialog') {
+        const file = dialog.id === 'zip-dialog' ? 'zip-modal.html' : 'your-store-modal.html';
+        window.monitor?.push({ text: `${file} loaded`, group: 'partials' });
+      }
+    })
+    .catch(() => {
+      content.textContent = 'Could not load this dialog. Close and reopen to retry.';
+    })
+    .finally(() => {
+      content.removeAttribute('aria-busy');
+      dialog.classList.remove('is-loading');
+      pendingContentLoads.delete(dialog);
     });
-  }
+  pendingContentLoads.set(dialog, request);
+  return request;
 }
 
 /**
@@ -128,19 +144,7 @@ const open = async (event, focusAfter) => {
   content = dialog.querySelector(':scope .dContent');
   // body = dialog.querySelector(':scope .dBody');
   if ( (opener?.dataset.content || opener?.dataset.contentId) && !dialog.classList.contains('is-loaded') ) {
-    contentReady = new Promise(( resolve, reject) => {
-      if (!document.startViewTransition) {
-        contentLoader(dialog, { id: opener.dataset.contentId, url: opener.dataset.content }).then(resolve);
-      } else {
-        dialog.style.viewTransitionName = 'modal-panel';
-        const transition = document.startViewTransition(() => {
-          contentLoader(dialog, { id: opener.dataset.contentId, url: opener.dataset.content }).then(resolve);
-        });
-        transition.finished.then(() => {
-          dialog.style.viewTransitionName = '';
-        });
-      }
-    });
+    contentReady = contentLoader(dialog, { id: opener.dataset.contentId, url: opener.dataset.content });
   } else {
     contentReady = Promise.resolve(true);
   }
@@ -159,7 +163,9 @@ const open = async (event, focusAfter) => {
   dialog.opener = focusAfter || opener || document.activeElement || document.body;
   lockScroll(true);
   dialog.showModal();
-  contentReady.then( () => {
+  Promise.resolve(contentReady).then( () => {
+    if (!dialog.open) return;
+    content = dialog.querySelector('.dBody') || dialog.querySelector('.dContent');
     dialog.style.setProperty('--dialog-sb-width', `${getScrollbarWidth(content)}px`)
     focusInside(dialog);
     if ( document.activeElement?.matches('.btn-close')) {

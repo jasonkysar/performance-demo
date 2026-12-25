@@ -1,40 +1,6 @@
-<div id="your-store-content" class="dContent">
-  <style>
-    #your-store-content .store-card {
-      --link-decorate: none;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr); 
-      gap: 8px 4px; 
-      width: 100%;
-      max-width: 414px;
-    }
-
-    #your-store-content .store-details strong {
-      font-size: 1rem;
-    }
-
-    #your-store-content  .store-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-    }
-    #your-store-content .store-hours {
-      grid-column: span 2;
-      padding: 0;
-      summary {
-        padding-block: 0;
-        gap: .75ch;
-      }
-      & > time {
-        display: block;
-        padding: 2px 0;
-      }
-    }
-
-  </style>
-  <h5 class="dHeader">Your Store</h5>
-  <div class="dBody" style="min-width: 350px; max-width: 100%">
-    <img loading="eager" style="width: 100%" src="/placeholder/390/260/c:334499/t:Your Store"
+<div class="dBody">
+  <div class="dContent">
+    <img width="390" height="260" src="/placeholder/390/260/c:334499/t:Your Store"
          alt="Your Store" />
     <div class="store-card">
       <div class="store-details">
@@ -45,7 +11,7 @@
           City, State 18202
         </address>
       </div>
-      <div class="store-actions" style="--link-decorate: none;" >
+      <div class="store-actions">
         <a class="link" aria-label="17 miles away. Get directions" target="_blank"
            href="https://maps.google.com/maps?q=athome">
           <svg aria-hidden="true" class="icon"><use xlink:href="#map-pin-icon"></use></svg>
@@ -74,6 +40,6 @@
     </div>
   </div>
   <div class="dFooter">
-    <button class="btn cta">Find Another Store</button>
+    <button type="button" class="btn cta">Find Another Store</button>
   </div>
 </div>

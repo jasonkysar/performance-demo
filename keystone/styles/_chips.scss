@@ -1,0 +1,76 @@
+@use "variables" as *;
+@use "sass:color";
+
+.Chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $spacing-xs $spacing-m;
+}
+.Chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  border: none;
+  border-radius: 99em;
+  gap: $spacing-xxs;
+  padding: $spacing-xxs $spacing-xs;
+  font-size: $font-size-sm;
+  letter-spacing: inherit;
+  color: $color-ah-black;
+  background-color: $color-light-sand;
+  white-space: nowrap;
+  cursor: default;
+  &.active {
+    background-color: $color-sand;
+  }
+  &.subtle {
+    background-color: transparent;
+  }
+  &.vip {
+    background-color: $color-bay;
+  }
+  &.sad {
+    background-color: color.adjust($color-madder, $lightness: 42% );
+  }
+  &.sad-outline {
+    color: $color-madder;
+    background-color: white;
+    border: 1px solid $color-madder;
+  }
+  &.highlight {
+    background-color: $color-oasis;
+  }
+  &.dark {
+    color: $color-white;
+    background-color: $color-charcoal;
+  }
+  &.lg {
+    font-size: $font-size-base;
+  }
+  &.sm {
+    font-size: $font-size-xs;
+  }
+  &:is(:focus, :active) {
+    outline: none;
+  }
+  &:focus-visible {
+    outline: 2px solid $color-focus;
+  }
+  .cDismiss {
+    color: inherit;
+    background: $color-white;
+    border: none;
+    border-radius: 99em;
+    padding: 2px;
+    font-size: 1em;
+    aspect-ratio: 1 /1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  &:has(.cDismiss) {
+    cursor: pointer;
+  }
+}

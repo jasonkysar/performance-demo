@@ -1,33 +1,32 @@
-
-<style>
-  .content-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-block: 0 12px;
-  }
-</style>
 <div class="content-top">
   <span>145 items</span>
-  <div class="Custom-Select tight svelte-oqoa1v" id="grid-sort-selector" aria-controls="grid-sort-selector-options">
-    <button id="grid-sort-selector-selector" class="selector svelte-oqoa1v" tabindex="0" aria-label="Choose Sort"
-            aria-haspopup="true" aria-expanded="false" aria-controls="grid-sort-selector-options">Most Popular</button>
-    <div id="grid-sort-selector-options" class="options" role="listbox" tabindex="-1"
-         aria-labelledby="grid-sort-selector-selector">
-      <button role="option" aria-selected="true" data-value="Credera with Availability v2" tabindex="-1">Most
-        Popular</button>
-      <button role="option" aria-selected="false" data-value="PriceHighToLow" tabindex="-1">Price High To Low</button>
-      <button role="option" aria-selected="false" data-value="PriceLowToHigh" tabindex="-1">Price Low to High</button>
-      <button role="option" aria-selected="false" data-value="RatingHighToLow" tabindex="-1">Top Rated</button>
+  <section class="filter-buttons" aria-label="Filter products">
+    <button type="button" class="btn tertiary dialog-trigger" data-target="#filter-sheet" data-section="shopping" aria-haspopup="dialog" aria-controls="filter-sheet">Pickup or Shipping</button>
+    <button type="button" class="btn tertiary dialog-trigger mobile-filter" data-target="#filter-sheet" data-section="new" aria-haspopup="dialog" aria-controls="filter-sheet">New Arrivals</button>
+    <button type="button" class="btn tertiary dialog-trigger" data-target="#filter-sheet" data-section="color" aria-haspopup="dialog" aria-controls="filter-sheet">Color</button>
+    <button type="button" class="btn tertiary dialog-trigger" data-target="#filter-sheet" data-section="price" aria-haspopup="dialog" aria-controls="filter-sheet">Price</button>
+    <button type="button" class="btn tertiary dialog-trigger" data-target="#filter-sheet" data-section="style" aria-haspopup="dialog" aria-controls="filter-sheet">Style</button>
+    <button type="button" class="btn tertiary dialog-trigger" data-target="#filter-sheet" data-section="design" aria-haspopup="dialog" aria-controls="filter-sheet">Design Type</button>
+    <button type="button" class="btn tertiary dialog-trigger" data-target="#filter-sheet" data-section="" aria-haspopup="dialog" aria-controls="filter-sheet"><span class="desktop-filter-label">All Filters</span><span class="mobile-filter">Filters &amp; Sort</span></button>
+  </section>
+  <div class="Custom-Select tight" id="grid-sort-selector" data-value="Credera with Availability v2">
+    <span id="grid-sort-label">Sort by</span>
+    <button type="button" class="selector" id="grid-sort-trigger" aria-labelledby="grid-sort-label grid-sort-trigger"
+            aria-haspopup="listbox" aria-expanded="false" aria-controls="grid-sort-selector-options">Most Popular</button>
+    <div id="grid-sort-selector-options" class="options" role="listbox" aria-labelledby="grid-sort-label">
+      <button type="button" role="option" aria-selected="true" data-value="Credera with Availability v2" tabindex="-1">Most Popular</button>
+      <button type="button" role="option" aria-selected="false" data-value="PriceHighToLow" tabindex="-1">Price High To Low</button>
+      <button type="button" role="option" aria-selected="false" data-value="PriceLowToHigh" tabindex="-1">Price Low to High</button>
+      <button type="button" role="option" aria-selected="false" data-value="RatingHighToLow" tabindex="-1">Top Rated</button>
     </div>
-    <input name="grid-sort-selector" type="hidden" value="1">
+    <input name="grid-sort-selector" type="hidden" value="Credera with Availability v2">
   </div>
 </div>
-<div class="ProductGrid">
+<div class="ProductGrid" id="chair-grid">
   <div class="ProductTile">
     <picture>
       <source srcset="/placeholder/600/600/c:FFF09C/t:Product-1" media="(min-width: 768px)">
-      <img class="ptImage" style="--vt:p-1" src="/placeholder/400/400/c:FFF09C/t:Product-1" alt="product 1" loading="lazy"
+      <img class="ptImage" style="--vt:p-1" src="/placeholder/400/400/c:FFF09C/t:Product-1" alt="Product 1" loading="lazy"
            onload="monitor.push({ text: 'Lazy loading product image', size: '40kb', group: 'images'})">
     </picture>
     <div class="Badge-List"><span class="Badge online-only">Online Only</span></div>
@@ -56,7 +55,7 @@
   <div class="ProductTile">
     <picture>
       <source srcset="/placeholder/600/600/c:FFDAB9/t:Product-2" media="(min-width: 768px)">
-      <img class="ptImage" style="--vt:p-2" src="/placeholder/400/400/c:FFDAB9/t:Product-2" alt="product 2" loading="lazy"
+      <img class="ptImage" style="--vt:p-2" src="/placeholder/400/400/c:FFDAB9/t:Product-2" alt="Product 2" loading="lazy"
            onload="monitor.push({ text: 'Lazy loading product image', size: '40kb', group: 'images'})">
     </picture>
     <a class="Rating" aria-label="See 28 reviews" href="#reviews" style="--star-rating: 2.2;">

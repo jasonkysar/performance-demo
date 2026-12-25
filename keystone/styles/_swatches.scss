@@ -1,0 +1,68 @@
+@use "variables" as *;
+@use 'sass:color';
+
+// Swatch Styling
+.Swatches {
+  font-size: $font-size-base;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125em;
+  &.small { flex-wrap: none; }
+  &.large {
+    font-size: $font-size-base * 4;
+    flex-wrap: wrap;
+  }
+}
+
+.Swatch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  transition: border-color 0.4s ease-in-out;
+  &:is([aria-label^="White"],[aria-label^="white"]) {
+    img {
+      outline: 1px solid $color-oyster-gray;
+      outline-offset: -1px;
+    }
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    transition: transform 200ms;
+  }
+  &[aria-current] {
+    border-color: $color-ah-blue;
+    img { transform: scale(0.925); }
+    &.is-oos { 
+      border-style: dashed; 
+      &:after { background-size: 94%; }
+    }
+  }
+  &.is-oos {
+    position: relative;
+    img { opacity: 0.5; }
+    &::after {
+      content: "";
+      transform: inherit;
+      background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" viewBox="0 0 48 48"%3E%3Cpath vector-effect="non-scaling-stroke" stroke="%23fff" stroke-width="3" stroke-opacity=".75" d="M1 48 48 1m0 48L1 1"/%3E%3Cpath vector-effect="non-scaling-stroke" stroke="%23000" stroke-width="1" d="M1 48 48 1m0 48L1 1"/%3E%3C/svg%3E')
+        center no-repeat;
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+.SwatchMore:is(:link,:active) {
+  color: $color-ah-black;
+  text-decoration: none;
+  font-size: $font-size-xs;
+}

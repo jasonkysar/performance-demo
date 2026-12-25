@@ -1,0 +1,50 @@
+@keyframes rotate {
+  from {  transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+    max-height: 500px;
+  }
+  50% {
+    opacity: 0;
+    max-height: 500px;
+  }
+  100% {
+    opacity: 0;
+    max-height: 0px;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    max-height: 0;
+    padding: 0;
+  }
+  25% {
+    opacity: 0;
+    max-height: 500px;
+    padding: var(--padding);
+  }
+  100% {
+    opacity: 1;
+    max-height: 500px;
+    padding: var(--padding);
+  }
+}
+
+@keyframes spinning {
+  0% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(540deg);
+  }
+  100% {
+    transform: rotate(1080deg);
+  }
+}

@@ -1,0 +1,144 @@
+@use "variables" as *;
+
+$arrow-size: 12px;
+$max-width: 364px;
+$min-width: 120px;
+
+.Tooltip {
+  display: inline-block;
+  --msg-display: inline-block;
+  --tt-bg: var(--tooltip-bg, #{$color-sand});
+  --tt-color: var(--tooltip-color, #{$color-ah-black});
+  position: relative;
+  anchor-scope: --tt-anchor;
+  anchor-name: --tt-anchor;
+
+  > .tt-trigger {
+    anchor-name: --tt-anchor;
+  }
+
+  .close {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: none;
+  }
+
+  &.has-close > .tt-message {
+    padding-right: $spacing-m;
+  }
+
+  &[data-position~="bottom"] > .tt-message {
+    position-area: bottom span-all;
+
+    &::before {
+      top: calc(anchor(bottom) + 8px - #{$arrow-size * .5});
+    }
+  }
+}
+
+.tt-trigger {
+  position: relative;
+  font-size: inherit;
+
+  &.highlight {
+    text-decoration: underline dotted;
+  }
+  &.simple {
+    background: none;
+    border: none;
+    padding: 0;
+  }
+}
+
+.tt-message {
+  display: none;
+  position: fixed;
+  inset: auto;
+  // Keep the positioning area within the screen even when page content overflows horizontally.
+  right: max(0px, calc(100% - 100vw));
+  position-anchor: --tt-anchor;
+  position-area: top span-all;
+  position-try-fallbacks: flip-block;
+  position-visibility: anchors-visible;
+  position-visibility: anchor-visible;
+  container-type: anchored;
+  justify-self: anchor-center;
+  margin: 8px 16px;
+  border: 0;
+  overflow: visible;
+  box-sizing: border-box;
+  justify-content: center;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  width: max-content;
+  max-width: min($max-width, calc(100vw - 32px));
+  min-width: min($min-width, calc(100vw - 32px));
+  background-color: var(--tt-bg);
+  color: var(--tt-color);
+  padding: $spacing-xxs $spacing-xs;
+  border-radius: $border-radius;
+
+  &:popover-open {
+    display: var(--msg-display);
+    animation: tt-fade .3s;
+  }
+
+  .Tooltip > &.no-anchor {
+    position-anchor: none;
+    position-area: none;
+    position-try-fallbacks: none;
+    position-visibility: always;
+    container-type: normal;
+    justify-self: auto;
+    right: auto;
+    left: var(--tooltip-left, 0px);
+    top: var(--tooltip-top, 0px);
+    visibility: var(--popover-visibility, visible);
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  // Keep the arrow in the top layer with the message, outside clipping ancestors.
+  &::before {
+    content: none;
+    position: fixed;
+    position-anchor: --tt-anchor;
+    width: $arrow-size;
+    height: $arrow-size;
+    left: clamp(#{16px + $arrow-size}, anchor(center), calc(100vw - #{16px + $arrow-size}));
+    top: calc(anchor(top) - 8px - #{$arrow-size * .5});
+    background: inherit;
+    transform: translateX(-50%) rotate(45deg);
+  }
+}
+
+// Only render arrows when they can follow the message's fallback placement.
+@supports (container-type: anchored) {
+  .tt-message::before {
+    content: "";
+  }
+
+  @container anchored(fallback: flip-block) {
+    .tt-message::before {
+      top: calc(anchor(bottom) + 8px - #{$arrow-size * .5});
+    }
+
+    .Tooltip[data-position~="bottom"] > .tt-message::before {
+      top: calc(anchor(top) - 8px - #{$arrow-size * .5});
+    }
+  }
+}
+
+@keyframes tt-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-message:popover-open { animation: none; }
+}

@@ -1,0 +1,320 @@
+@use "variables" as *;
+@use "utils/mixins" as *;
+
+$dialog-max-width: 90vw;
+$dialog-min-width: 350px;
+$dialog-preferred-width: 800px;
+
+$dialog-transitions-backdrop: display 300ms allow-discrete,
+                              overlay 300ms allow-discrete,
+                              background-color 300ms;
+
+$dialog-transitions: opacity 400ms ease-out,
+                     transform 300ms ease-out,
+                     overlay 300ms ease-out allow-discrete,
+                     display 300ms ease-out allow-discrete;
+
+@mixin dialog-wide-footer {
+  &, .btn-group {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  .btn-group {
+    width: auto;
+  }
+
+  .btn {
+    width: auto;
+    flex: 0 0 auto;
+    min-width: 10em;
+  }
+}
+
+.Dialog {
+  --dialog-sb-width: 0px;
+  --dialog-inline-pad: #{$spacing-m};
+  --dialog-inline-pad-l: #{$spacing-m};
+  --dialog-inline-pad-r: max(0px, calc(#{$spacing-m} - var(--dialog-sb-width, 0px)));
+  --dialog-block-pad: #{$spacing-m};
+  --dialog-transform-start: translateY(100%);
+  --dialog-transform-end: translateY(0%);
+  padding: 0;
+  width: 100%;
+  height: var(--dialog-height, auto);
+  margin: 0;
+  max-width: 100%;
+  inset: auto 0 0 0;
+  max-height: 90dvh;
+  flex-direction: column;
+  border-top-left-radius: $border-radius-dialog;
+  border-top-right-radius: $border-radius-dialog;
+  border: none;
+  overflow: hidden;
+  opacity: 0;
+  transform: var(--dialog-transform-start);
+  interpolate-size: allow-keywords;
+  transition: $dialog-transitions, width 300ms ease-out, height 300ms ease-out;
+  &::backdrop {
+    background-color: rgba(0,0,0,0);
+    width: 100%;
+    height: 100%;
+    transition: $dialog-transitions-backdrop;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &[open] {
+    display: flex;
+    opacity: 1;
+    transform: var(--dialog-transform-end);
+    pointer-events: auto;
+    touch-action: auto;
+    &::backdrop {
+      background-color: rgba(0,0,0,.75);
+    }
+  }
+
+  &.is-loading {
+    height: var(--dialog-loading-height, var(--dialog-height, auto));
+    transition: $dialog-transitions;
+    .dContent {
+      position: relative;
+      min-height: var(--dialog-default-height, 8rem);
+      white-space: normal;
+      --loader-size: 2rem;
+      &::before {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+      }
+    }
+  }
+}
+
+.dBody {
+  background: white;
+  display: flex;
+  flex-direction: column;
+  inset: auto 0 0 0;
+  gap: $spacing-s;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  &.has-scrollbar {
+    scrollbar-gutter: stable;
+  }
+}
+
+.dHeader {
+  flex-shrink: 0;
+  font-size: $font-size-md;
+  letter-spacing: 0.03em;
+  font-weight: normal;
+  margin: 0;
+  padding: var(--dialog-block-pad) var(--dialog-inline-pad-r) 0 var(--dialog-inline-pad-l);
+  padding-right: max(3rem, var(--dialog-inline-pad-r));
+}
+
+.dContent {
+  padding-inline: var(--dialog-inline-pad-l) var(--dialog-inline-pad-r);
+  padding-block: var(--dialog-block-pad);
+  flex: 1;
+}
+
+.dHeader + .dContent {
+  padding-top: 0;
+}
+
+.Dialog.lightbox {
+  .dHeader {
+    display: none;
+  }
+
+  .dBody {
+    gap: 0;
+  }
+
+  .dContent {
+    padding: 0;
+  }
+}
+
+.dFooter {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-m;
+  padding: 0 var(--dialog-inline-pad-r) $spacing-l var(--dialog-inline-pad-l);
+  .btn-group {
+    flex-direction: column;
+  }
+  .btn {
+    width: 100%;
+    flex: 1;
+  }
+}
+
+.Dialog .btn-close {
+  position: absolute;
+  right: 8px;
+  top: 0;
+  background: rgba(255, 255, 255, .8);
+  z-index: 3;
+  &[hidden] {
+    display: none;
+  }
+}
+
+.Dialog.sticky-footer .dFooter {
+  background-color: inherit;
+  position: sticky;
+  inset: auto var(--dialog-inline-pad-r) 0 var(--dialog-inline-pad-l);
+  padding-top: $spacing-s;
+  z-index: 2;
+}
+
+@include breakpoint-up(md){
+  .Dialog {
+    container-type: inline-size;
+    container-name: keystone-dialog;
+    --dialog-sb-width: 0px;
+    --dialog-inline-pad: #{$spacing-m};
+    --dialog-inline-pad-l: #{$spacing-m};
+    --dialog-inline-pad-r: max(0px, calc(#{$spacing-m} - var(--dialog-sb-width, 0px)));
+    --dialog-transform-start: translate(-50%, calc(-50% + 2rem));
+    --dialog-transform-end: translate(-50%, -50%);
+    width: var(--dialog-width, var(--dialog-size, clamp($dialog-min-width, 100%, $dialog-preferred-width)));
+    border-radius: $border-radius-dialog;
+    max-width: $dialog-max-width;
+    inset: 50% auto auto 50%;
+    &.sm {
+      --dialog-size: 22.5rem;
+    }
+    &.md {
+      --dialog-size: 30rem;
+    }
+    &.lg {
+      --dialog-size: 40rem;
+    }
+    &.xl {
+      --dialog-size: 50rem;
+    }
+    &.is-loading {
+      width: var(--dialog-default-width, var(--dialog-width, var(--dialog-size, #{$dialog-preferred-width})));
+    }
+  }
+  .dBody{
+    position: relative;
+    inset: auto;
+  }
+  .dFooter {
+    flex-direction: row;
+    padding: 0 var(--dialog-inline-pad-r) var(--dialog-block-pad) var(--dialog-inline-pad-l);
+    .btn-group {
+      flex-direction: row;
+    }
+  }
+
+  .Dialog.sm .dFooter {
+    &, .btn-group {
+      flex-direction: column;
+      flex-wrap: nowrap;
+    }
+  }
+
+  .Dialog.md .dFooter {
+    &, .btn-group {
+      flex-wrap: nowrap;
+    }
+
+    .btn {
+      min-width: 0;
+      white-space: normal;
+    }
+  }
+
+  .Dialog:is(.lg, .xl) .dFooter {
+    @include dialog-wide-footer;
+  }
+
+  @container keystone-dialog (width > 640px) {
+    .Dialog > .dBody > .dFooter {
+      @include dialog-wide-footer;
+    }
+  }
+}
+
+.Dialog.sheet {
+  --dialog-transform-start: translateX(100%);
+  --dialog-transform-end: translateX(0);
+  inset: 0 0 0 auto;
+  height: var(--dialog-height, 100dvh);
+  max-height: 100dvh;
+  border-radius: 0;
+  width: 100%;
+
+  .dBody {
+    height: 100%;
+  }
+
+  &.left {
+    --dialog-transform-start: translateX(-100%);
+    inset: 0 auto 0 0;
+  }
+  &.is-loading {
+    height: var(--dialog-loading-height, var(--dialog-height, 100dvh));
+  }
+
+  @include breakpoint-up(md) {
+    --dialog-sheet-width: 580px;
+    width: var(--dialog-width, var(--dialog-sheet-width));
+
+    &.is-loading {
+      width: var(--dialog-default-width, var(--dialog-width, var(--dialog-sheet-width)));
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .Dialog.mobile-back {
+    > .btn-close {
+      --close-icon: var(--back-icon);
+      left: 8px;
+      right: auto;
+      top: max(0px, calc(var(--dialog-block-pad) - .625rem));
+      font-size: $font-size-md;
+    }
+
+    > .dBody > .dHeader {
+      padding-left: max(3.5rem, var(--dialog-inline-pad-l));
+      padding-right: var(--dialog-inline-pad-r);
+    }
+
+    &:not(.lightbox) > .dBody > .dContent:first-child,
+    &:not(.lightbox) > .dBody > .dHeader[hidden] + .dContent {
+      padding-top: max(4rem, var(--dialog-block-pad));
+    }
+  }
+
+  .Dialog.sheet .dFooter {
+    padding-bottom: max(#{$spacing-l}, env(safe-area-inset-bottom));
+  }
+}
+
+@starting-style {
+  .Dialog[open] {
+    opacity: 0;
+    transform: var(--dialog-transform-start);
+  }
+  .Dialog[open]::backdrop {
+    background-color: rgba(0,0,0,0);
+  }
+}
+
+

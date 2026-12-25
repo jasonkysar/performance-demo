@@ -1,24 +1,18 @@
-<div id="account-dropdown-content" class="ddContent">
-  <div class="Card account-card">
-    <div class="cHeader">
-      <h6>Design Rewards</h6>
-      <div>
-        <div class="name">Hi, <span data-ui="user.firstName"></span></div>
-        <div class="tracker"></div>
-        <div class="caption">Spend <span data-ui="user.nextReward"></span> to earn first reward</div>
-      </div>
-    </div>
-    <div class="cBody">
-      <div class="v-list g-2">
-        <a href="#">Account Profile</a>
-        <a href="#">Design Rewards</a>
-        <a href="#">Wishlist <em data-ui="user.wishlistItems" data-ui-hide-empty="true"></em></a>
-        <a href="#">Gift Registry</a>
-        <a href="#">Purchases</a>
-      </div>
-    </div>
-    <div class="cFooter">
-      <button class="btn block ghost">Sign Out</button>
-    </div>
-  </div>
+<div class="account-summary">
+  <button class="account-close" type="button" popovertarget="account-dropdown" popovertargetaction="hide" aria-label="Close account menu">
+    <svg class="icon" aria-hidden="true"><use href="#close-icon"></use></svg>
+  </button>
+  <h2>Design Rewards</h2>
+  <p class="account-greeting">Hi, <span data-ui="user.firstName"></span></p>
+  <p>Total Points: <span data-ui="user.totalPoints"></span></p>
+  <progress data-ui="user.totalPoints" max="1000" value="0" aria-label="Design Rewards points"></progress>
+  <p class="account-caption">Spend <span data-ui="user.nextReward"></span> to earn first reward</p>
 </div>
+<nav class="account-links" aria-label="Your account">
+  <a href="#">Account Profile</a>
+  <a href="#">Design Rewards</a>
+  <a href="#">Wishlist <span data-ui="user.wishlistItems" data-ui-hide-empty="true"></span></a>
+  <a href="#">Gift Registry</a>
+  <a href="#">Purchases</a>
+</nav>
+<button type="button" class="account-signout">Sign Out</button>

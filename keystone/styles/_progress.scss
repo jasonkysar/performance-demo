@@ -1,0 +1,76 @@
+@use "variables" as *;
+@use "utils/mixins" as *;
+
+.Progress {
+  width: 100%;
+  margin: 0;
+  position: relative;
+  padding: 1.75rem 0;
+  & .BarContainer {
+    height: var(--bar-height, 1.5em);
+    background-color: $color-white;
+    border: 1px solid $color-ah-black;
+    position: relative;
+    border-radius: 100em;
+    overflow: hidden;
+    }
+  & :is([role="progressbar"],.Bar) {
+    --_progress: var(--progress, 0%);
+    position: absolute;
+    height: 100%;
+    inset: 0 0 var(--_progress) 0;
+    background-color: $color-ah-blue;
+    transition: width 400ms ease;
+    width: var(--_progress);
+    border-radius: 100em;
+    &.future {
+      background-color: $color-bay;
+    }
+  }
+}
+
+.Leader {
+  --_x: var(--x, 50%);
+  font-size: $font-size-xs;
+  position: absolute;
+  text-transform: uppercase;
+  inset: 0 auto auto var(--_x);
+  line-height: 1;
+  transform: translateX(-60%);
+  color: black;
+}
+
+.Leader::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -.90em;
+  border-left: 1px solid black;
+  height: .8em;
+  width: 1px;
+}
+
+.Leader.below {
+  inset: auto auto 0 var(--_x);
+  &::before {
+    bottom: auto;
+    top: -.95em;
+  }
+}
+
+.Leader.at-start {
+  white-space: nowrap;
+  transform: translateX(5%);
+  &::before {
+    left: 5%;
+  }
+}
+
+.Leader.at-end {
+  white-space: nowrap;
+  transform: translateX(-100%);
+  &::before {
+    left: 95%;
+  }
+}

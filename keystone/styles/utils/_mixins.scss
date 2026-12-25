@@ -1,0 +1,311 @@
+@use "../variables" as *;
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:meta';
+@use 'sass:math';
+
+$breakpoint-only: null !default;
+
+@function strip-unit($number) {
+  @if meta.type-of($number) == 'number' and math.is-unitless($number) {
+    @return math.div($number, ($number * 0 + 1));
+  }
+  @return $number;
+}
+
+@function getMapItemAboveNumber($map, $num){
+  @each $item, $value in $map {
+    @if strip-unit($value) >= strip-unit($num)  {
+      @return $item;
+    }
+  }
+  @return null;
+}
+
+@function getMapItemBelowNumber($map, $num){
+  @each $item, $value in $map {
+    @if strip-unit($value) <= strip-unit($num)  {
+      @return $item;
+    }
+  }
+  @return null;
+}
+
+@mixin stretched($pseudo: after){
+  &::#{$pseudo} {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  &:not(:empty):focus-visible,
+  &:empty:focus-visible::#{$pseudo} {
+    outline: 2px solid $color-focus;
+  }
+}
+
+@mixin touchable($pseudo: before){
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::#{$pseudo} {
+      content: "";
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+    }
+  }
+}
+
+
+/* Bootstrap */
+@function breakpoint-next($name, $breakpoints: $grid-breakpoints, $breakpoint-names: map.keys($breakpoints)) {
+  $n: list.index($breakpoint-names, $name);
+  @return if($n != null and $n < list.length($breakpoint-names), list.nth($breakpoint-names, $n + 1), null);
+}
+
+@function breakpoint-min($name, $breakpoints: $breakpoints) {
+  $min: map.get($breakpoints, $name);
+  @return if($min != 0, $min, null);
+}
+
+@function breakpoint-max($name, $breakpoints: $breakpoints) {
+  $next: breakpoint-next($name, $breakpoints);
+  @return if($next, breakpoint-min($next, $breakpoints) - .02, null);
+}
+
+@mixin media-breakpoint-up($name, $breakpoints: $breakpoints) {
+  $min: breakpoint-min($name, $breakpoints);
+  @if $min {
+    @media (min-width: $min) {
+      @content;
+    }
+  } @else {
+    @content;
+  }
+}
+
+@mixin media-breakpoint-down($name, $breakpoints: $breakpoints) {
+  $max: breakpoint-max($name, $breakpoints);
+  @if $max {
+    @media (max-width: $max) {
+      @content;
+    }
+  } @else {
+    @content;
+  }
+}
+
+@mixin media-breakpoint-between($lower, $upper, $breakpoints: $breakpoints) {
+  $min: breakpoint-min($lower, $breakpoints);
+  $max: breakpoint-max($upper, $breakpoints);
+
+  @if $min != null and $max != null {
+    @media (min-width: $min) and (max-width: $max) {
+      @content;
+    }
+  } @else if $max == null {
+    @include media-breakpoint-up($lower, $breakpoints) {
+      @content;
+    }
+  } @else if $min == null {
+    @include media-breakpoint-down($upper, $breakpoints) {
+      @content;
+    }
+  }
+}
+
+@mixin media-breakpoint-only($name, $breakpoints: $breakpoints) {
+  $min: breakpoint-min($name, $breakpoints);
+  $max: breakpoint-max($name, $breakpoints);
+
+  @if $min != null and $max != null {
+    @media (min-width: $min) and (max-width: $max) {
+      @content;
+    }
+  } @else if $max == null {
+    @include media-breakpoint-up($name, $breakpoints) {
+      @content;
+    }
+  } @else if $min == null {
+    @include media-breakpoint-down($name, $breakpoints) {
+      @content;
+    }
+  }
+}
+
+/* ALTERNATES */
+// usage: @include breakpoint-up(200px) {...}
+// usage: @include breakpoint-up(sm) {...}
+@mixin breakpoint-up($bp) {
+  $bp-value: $bp;
+  @if meta.type-of($bp) != 'number' {
+    $bp-value: map.get($breakpoints, $bp);
+  }
+  @media (min-width: $bp-value ) {
+    @content;
+  }
+}
+
+@mixin breakpoint-down($bp) {
+  $bp-value: $bp;
+  @if meta.type-of($bp) != 'number' {
+    $bp-value: calc(map.get($breakpoints, $bp) - .02px);
+  }
+  @media (max-width: $bp-value ) {
+    @content;
+  }
+}
+
+@mixin output-breakpoint($bp){
+  @if meta.variable-exists($breakpoint-only) or $bp == $breakpoint-only {
+    @content;
+  }
+}
+
+@mixin breakpoint-between($start, $end) {
+  $bp-start: $start;
+  $bp-end: $end;
+  @if meta.type-of($start) != 'number' {
+    $bp-start: map.get($breakpoints, $start);
+  }
+  @if meta.type-of($end) != 'number' {
+    $bp-end: map.get($breakpoints, $end);
+  }
+  @if ( $bp-end < $bp-start) {
+    @media (min-width: $bp-end ) and (max-width: calc($bp-start - .02px)) {
+      @content;
+    }
+  } @else {
+    @media (min-width: $bp-start ) and (max-width: calc($bp-end - .02px)) {
+      @content;
+    }
+  }
+}
+
+@mixin link($color: null, $hover: null, $background: null, $background-hover: null) {
+  & {
+    @if $color { --link-color: #{$color}; }
+    color: var(--link-color, var(--link-color-default));
+    text-decoration: var(--link-decorate, underline);
+    text-underline-offset: .3em;
+    transition: background-color 300ms;
+    @if $background { 
+      background-color: $background;
+    }
+  }
+  &:is(:hover,:active) {
+    @if $hover { 
+      color: $hover;
+    } else {
+      color: var(--link-color, var(--link-color-default));
+    }
+    @if $background-hover { 
+      background-color: $background-hover;
+    }
+  }
+} 
+
+
+$UTILITY_BP_EXCLUDE: 'xs';
+
+@mixin props-and-values($property, $value, $important: ''){
+  $is-prop-list: meta.type-of($property) == 'list';
+  $is-value-list: meta.type-of($value) == 'list';
+  @if ( $is-prop-list ) {
+    @each $prop in $property {
+      $index: list.index($property, $prop);
+      @if ( $is-value-list ) {
+        $val: list.nth($value, $index);
+        @if not $val { $val: list.nth($value, 1) }
+        #{$prop}: #{$val}#{$important};
+      } @else {
+        #{$prop}: #{$value}#{$important};
+      }
+    }
+  } @else {
+    #{$property}: #{$value}#{$important};
+  }
+}
+
+@mixin generate-utility-classes ($utilities, $grid-breakpoints: $breakpoints) {
+  @each $breakpoint in map.keys($grid-breakpoints) {
+    @if ( $breakpoint == $UTILITY_BP_EXCLUDE ) {
+      @each $props in $utilities {
+        @if ( map.get($props, vary )) {
+          $value: map.get(map.get($props, values), $breakpoint);
+          @if ( $value ) {
+            $selector: map.get($props, selector);
+            $property: map.get($props, property);
+            @include add-to-utility-breakpoint($selector, $property, $value);
+          }
+        } @else {
+          $is-list: meta.type-of(map.get($props, values)) == 'list';
+          $important: '';
+          $prefix: #{map.get($props, prefix)};
+          $selector: #{$prefix};
+          @if map.get($props, important) { $important: ' !important' };
+
+          @each $key, $value in map.get($props, values) {
+            $final-selector: #{$selector};
+            @if $key != nokey { $final-selector: #{$final-selector}-#{$key} }
+            @if ( $is-list ) {
+              .#{$final-selector} {
+                @include props-and-values( map.get($props, 'property'), $key, $important);
+              }
+            } @else {
+              .#{$final-selector} { 
+                @include props-and-values( map.get($props, 'property'), $value, $important );
+              }
+            }
+          }
+        }
+      }
+    } @else {
+      @include breakpoint-up($breakpoint){
+        @each $props in $utilities {
+          @if ( map.get($props, vary )) {
+            $value: map.get(map.get($props, values), $breakpoint);
+            @if ( $value ) {
+              $selector: map.get($props, selector);
+              $property: map.get($props, property);
+              @include add-to-utility-breakpoint($selector, $property, $value);
+            }
+          } @else {
+            $is-list: meta.type-of(map.get($props, values)) == 'list';
+            $important: '';
+            $prefix: #{map.get($props, prefix)};
+            $selector: #{$prefix}-#{$breakpoint};
+            @if map.get($props, important) { $important: ' !important'; }
+            @each $key, $value in map.get($props, values) {
+              $final-selector: #{$selector};
+              @if $key != nokey { $final-selector: #{$final-selector}-#{$key} }
+              @if ( $is-list ) {
+                .#{$final-selector} { 
+                   @include props-and-values( map.get($props, 'property'), $key, $important);
+                }
+              } @else {
+                .#{$final-selector} { 
+                  @include props-and-values( map.get($props, 'property'), $value, $important );
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@mixin add-to-utility-breakpoint($selector, $properties, $values){
+  .#{$selector} { 
+    @each $prop in $properties {
+      $index: list.index($properties, $prop);
+      $value: list.nth($values, $index);
+      #{$prop}: #{$value};
+    }
+  }
+}
+

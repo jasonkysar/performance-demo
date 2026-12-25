@@ -7,75 +7,13 @@
   <meta property="og:title" content="At Home | Home Decor, Furniture, &amp; Halloween Decor">
   <include="../includes/_head.html" />
   <include="../includes/_critical.css" />
-  <link rel="stylesheet" href="/css/main.css?v={version}"> 
+  <link rel="stylesheet" href="/css/main.css?v={version}">
   <title>At Home Homepage</title>
 </head>
 <body>
   <include ="../includes/_header.html" />
   <div data-critical-fold></div>
-  <!-- <link rel="stylesheet" href="/css/homepage.css?v={version}"> -->
-  <main class="page" role="main" id="main">
-    <h1 class="sro">The At Home Homepage</h1>
-    <div class="hero" style="aspect-ratio: 1440 / 600">
-      <img fetchpriority="high" onload="monitor.push({ text: 'Loading above the fold image', size: '375kb', group: 'images'})" src="/placeholder/1440/600" alt="A heroic halloween set">
-    </div>
-    <style>
-      .graphic {
-        display: flex;
-        height: 150px;
-        width: 100%;
-        align-items: center;
-        justify-content: center;
-        background: rgba(255,200,200,.25);
-      }
-    </style>
-    <div class="carousel">
-      <div class="carousel-item" style="aspect-ratio: 660 / 875;">
-        <img loading="eager" fetchpriority="high" data-kb="135kb" onload="monitor.push({ text: 'Lazy loading image', size: '135kb', group: 'images'})" src="/placeholder/660/875/c:212121/t:Item 1" alt="a thing number 1"/>
-      </div>
-      <div class="carousel-item" style="aspect-ratio: 660 / 875;">
-        <img loading="eager" fetchpriority="high" data-kb="135kb" onload="monitor.push({ text: 'Lazy loading image', size: '135kb', group: 'images'})" src="/placeholder/660/875/c:212121/t:Item 2" alt="a thing number 2"/>
-      </div>
-      <div class="carousel-item" style="aspect-ratio: 660 / 875;">
-        <img loading="eager" fetchpriority="high" data-kb="135kb" onload="monitor.push({ text: 'Lazy loading image', size: '135kb', group: 'images'})" src="/placeholder/660/875/c:212121/t:Item 3" alt="a thing number 3"/>
-      </div>
-      <div class="carousel-item" style="aspect-ratio: 660 / 875;">
-        <img loading="eager" fetchpriority="high" onload="monitor.push({ text: 'Lazy loading image', size: '135kb', group: 'images'})" src="/placeholder/660/875/c:212121/t:Item 4" alt="a thing number 4"/>
-      </div>
-      <div class="carousel-item" style="aspect-ratio: 660 / 875;">
-        <img loading="eager" fetchpriority="high" onload="monitor.push({ text: 'Lazy loading image', size: '135kb', group: 'images'})" src="/placeholder/660/875/c:212121/t:Item 5" alt="a thing number 5"/>
-      </div>
-      <div class="carousel-item" style="aspect-ratio: 660 / 875;">
-        <img loading="lazy" onload="monitor.push({ text: 'Lazy loading image', size: '135kb', group: 'images'})" src="/placeholder/660/875/c:212121/t:Item 6" alt="a thing number 6"/>
-      </div>
-      <div class="carousel-item" style="aspect-ratio: 660 / 875;">
-        <img loading="lazy" onload="monitor.push({ text: 'Lazy loading image', size: '135kb', group: 'images'})" src="/placeholder/660/875/c:212121/t:Item 7" alt="a thing number 7"/>
-      </div>
-      <div class="carousel-item" style="aspect-ratio: 660 / 875;">
-        <img loading="lazy" onload="monitor.push({ text: 'Lazy loading image', size: '135kb', group: 'images'})" src="/placeholder/660/875/c:212121/t:Item 8" alt="a thing number 8"/>
-      </div>
-      <div class="carousel-item" style="aspect-ratio: 660 / 875;">
-        <img loading="lazy" onload="monitor.push({ text: 'Lazy loading image', size: '135kb', group: 'images'})" src="/placeholder/660/875/c:212121/t:Item 9" alt="a thing number 9"/>
-      </div>
-      <div class="carousel-item" style="aspect-ratio: 660 / 875;">
-        <img loading="lazy" onload="monitor.push({ text: 'Lazy loading image', size: '135kb', group: 'images'})" src="/placeholder/660/875/c:212121/t:Item 10" alt="a thing number 10"/>
-      </div>
-      <div class="carousel-item" style="aspect-ratio: 660 / 875;">
-        <img loading="lazy" onload="monitor.push({ text: 'Lazy loading image', size: '135kb', group: 'images'})" src="/placeholder/660/875/c:212121/t:Item 11" alt="a thing number 11"/>
-      </div>
-    </div>
-    <div class="graphic">
-      <span>Graphic Banner</span>
-    </div>
-    <picture class="aspect-ratio" style="--aspect-ratio: 720/724; --md-aspect-ratio: 2800/1400;">
-      <source srcset="/placeholder/2800/1400" media="(min-width: 768px)">
-      <img src="/placeholder/720/724" alt="Amazing thing" loading="lazy" onload="monitor.push({ text: 'Lazy loading image', size: '300kb', group: 'images'})">
-    </picture>
-     <div style="aspect-ratio: 1440 / 300">
-      <img loading="lazy" src="/placeholder/1440/300" onload="monitor.push({ text: 'Lazy loading image', size: '150kb', group: 'images'})" alt="another content section">
-    </div>
-    <div class="carousel recs-carousel" data-recs-strategy-id="123"></div>
-  </main>
+  <include="../includes/_homepage-main.html" />
   <include="../includes/_footer.html" />
   <include="../includes/_monitor.html" /> 
 </body>

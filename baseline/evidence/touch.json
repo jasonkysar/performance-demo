@@ -1,0 +1,94 @@
+[
+  {
+    "selector": "#your-store-modal-trigger",
+    "attempt": 1,
+    "path": "/",
+    "dialogs": [
+      "your-store-dialog"
+    ],
+    "account": ""
+  },
+  {
+    "selector": "#your-store-modal-trigger",
+    "attempt": 2,
+    "path": "/",
+    "dialogs": [],
+    "account": ""
+  },
+  {
+    "selector": "#zip-modal-trigger",
+    "attempt": 1,
+    "path": "/",
+    "dialogs": [],
+    "account": ""
+  },
+  {
+    "selector": "#zip-modal-trigger",
+    "attempt": 2,
+    "path": "/",
+    "dialogs": [],
+    "account": ""
+  },
+  {
+    "selector": ".dTrigger",
+    "attempt": 1,
+    "path": "/",
+    "dialogs": [],
+    "account": ""
+  },
+  {
+    "selector": ".dTrigger",
+    "attempt": 2,
+    "path": "/",
+    "dialogs": [],
+    "account": ""
+  },
+  {
+    "selector": ".hAccountActions > a:last-child",
+    "attempt": 1,
+    "path": "/",
+    "dialogs": [],
+    "account": ""
+  },
+  {
+    "selector": ".hAccountActions > a:last-child",
+    "attempt": 2,
+    "path": "/",
+    "dialogs": [],
+    "account": ""
+  },
+  {
+    "selector": ".nav-item-l1 a",
+    "attempt": 1,
+    "path": "/",
+    "dialogs": [],
+    "account": ""
+  },
+  {
+    "selector": ".nav-item-l1 a",
+    "attempt": 2,
+    "path": "/",
+    "dialogs": [],
+    "account": ""
+  },
+  {
+    "selector": ".pgThumb:nth-child(2)",
+    "attempt": 1,
+    "error": "Error: Node is either not clickable or not an Element"
+  },
+  {
+    "selector": ".pgThumb:nth-child(2)",
+    "attempt": 2,
+    "error": "Error: Node is either not clickable or not an Element"
+  },
+  {
+    "selector": ".product-action-area button:last-child",
+    "attempt": 1,
+    "error": "Error: Node is either not clickable or not an Element"
+  },
+  {
+    "selector": ".product-action-area button:last-child",
+    "attempt": 2,
+    "error": "Error: Node is either not clickable or not an Element"
+  }
+]

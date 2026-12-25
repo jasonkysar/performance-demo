@@ -1,6 +1,6 @@
 monitor.push({text: 'recs-loader.js loaded', group: 'scripts' });
 
-let tileStylesheetPromise, loader, onceInView;
+let onceInView;
 
 const CHUNK_SIZE = { mobile: 3, desktop: 5 };
 function chunks(arr, size, chunked = []) {
@@ -14,21 +14,20 @@ export const initRecsWatcher = async recs => {
   onceInView = await import('../../js/once-in-view.js');
   recContainers.forEach(rc => {
     monitor.push('Adding Recs to Intersection Observer');
-    createPlaceHolders(rc, 5);
+    createPlaceHolders(rc, 6);
     onceInView.default(rc, -200).then(loadRecommendations);
   });
 };
 
 const loadRecommendations = async recContainer => {
   let loader = await import('../../js/load.js');
-  let tileStylesheetPromise = loader.default.loadStyleSheet('../../css/plp.css');
+  const styles = document.getElementById('product-styles') ? Promise.resolve() :
+    loader.default.loadStyleSheet('/css/keystone/product.css' + new URL(import.meta.url).search);
   monitor.push('Fetching recs html');
-  const products = await getRecsFromEngine(recContainer.dataset.recStrategyId);
-  const tiles = await getTileHTML(products.map( p => p.id ));
-  
-  tileStylesheetPromise.then( () => {
-    recContainer.innerHTML = tiles.map( pt => `<div class="carousel-item">${pt}</div>` ).join("")
-  });
+  const tileRequest = getRecsFromEngine(recContainer.dataset.recsStrategyId)
+    .then(products => getTileHTML(products.map(product => product.id)));
+  const [tiles] = await Promise.all([tileRequest, styles]);
+  recContainer.innerHTML = tiles.map(pt => `<div class="carousel-item">${pt}</div>`).join('');
   recContainer.classList.add('is-loaded');
 }
 
@@ -43,7 +42,7 @@ export async function pageRecsWatcher(recContainers){
   ]);
 
   recContainers.forEach(rc => {
-    createPlaceHolders(rc, 5);
+    createPlaceHolders(rc, 6);
     monitor.push('Adding Recs to Intersection Observer');
     onceInView.default(rc, -200).then(loadRecommendations);
   });

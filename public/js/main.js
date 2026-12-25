@@ -1,3 +1,42 @@
+const assetVersion = new URL(document.currentScript.src).search;
+const searchInput = document.querySelector('#site-search-input');
+
+async function initializeSearch() {
+  searchInput.removeEventListener('focus', initializeSearch);
+  try {
+    const { init } = await import('./typeahead.js' + assetVersion);
+    init(searchInput);
+    monitor.push({ text: 'Search initialized on focus', group: 'scripts' });
+  } catch (error) {
+    searchInput.addEventListener('focus', initializeSearch);
+    console.error('Could not initialize search', error);
+  }
+}
+
+searchInput?.addEventListener('focus', initializeSearch);
+if (searchInput && document.activeElement === searchInput) initializeSearch();
+
+let pendingDialogActivation = 0;
+
+document.addEventListener('click', async event => {
+  const trigger = event.target instanceof Element && event.target.closest('.dialog-trigger');
+  if (!trigger) return;
+  event.preventDefault();
+  const activation = ++pendingDialogActivation;
+  try {
+    const [dialog] = await Promise.all([
+      import('./keystone/_dialog.js' + assetVersion),
+      import('./load.js').then(({ default: loader }) =>
+        loader.loadStyleSheet('/css/keystone/dialog.css' + assetVersion)),
+    ]);
+    if (activation !== pendingDialogActivation || document.querySelector('dialog[open]')) return;
+    ah.keystone.dialog = dialog.default;
+    await dialog.default.open(event, trigger);
+  } catch (error) {
+    console.error('Could not open Keystone dialog', error);
+  }
+});
+
 window.ah.ready(()=>{
   handlePageRecs();
   getUserInfo();
@@ -5,7 +44,6 @@ window.ah.ready(()=>{
 });
 
 window.requestIdleCallback(() => {
-  initHeaderNavigation();
   getSchema();
 });
 
@@ -28,72 +66,152 @@ async function loadRecommendations(){
 async function handlePageRecs(){
   const recContainers =  document.querySelectorAll('[data-recs-strategy-id]');
   if ( !recContainers.length ) return
-  const recsLoader = await import('./recs-loader.js');
+  const recsLoader = await import('./recs-loader.js' + assetVersion);
   recsLoader.initRecsWatcher(recContainers);
 }
 
-async function getUserInfo(){
-  const { createDataRepository } = await import('./data-repo.js');
-  const userStore = createDataRepository('local');
-  let user = userStore.get('ah-user', true);
-  let expiry = userStore.getExpiry('ah-user') || 0;
-  if ( !user || expiry < Date.now() ) {
-    userStore.setRemote(`/user${user?.userId ? `?id=${user.userId}` : ''}`, 'ah-user' ).then(renderUserData);
+async function getUserInfo() {
+  const { createDataRepository } = await import('./data-repo.js' + assetVersion);
+  const store = createDataRepository('local');
+  const key = 'ah-user';
+  const cached = store.get(key, true);
+  // Earlier refreshes could cache an ID with blank profile fields for the full TTL.
+  if (cached?.firstName && cached?.storeId && cached?.zipCode) {
+    renderUserData(cached);
+    if (store.getExpiry(key) > Date.now()) return;
   }
-  if ( user ) renderUserData(user);
+  try {
+    const params = cached?.userId ? { id: cached.userId } : {};
+    renderUserData(await store.setRemote('/user', key, params));
+  } catch (error) {
+    console.warn('Could not refresh the demo profile', error);
+  }
 }
 
-function renderUserData(data = {}, oldData){
-  const userElements = document.querySelectorAll('[data-ui^="user."]');
-  userElements.forEach( el => {
-    const prop = el.dataset.ui.split('.')[1];
-    const value = data[prop] || '';
-    if ( oldData && oldData[prop] != value ) {
-      if ( el.dataset.uiHideEmpty ) {
-        if ( !value ) el.setAttribute('hidden', 'true');
-        else el.removeAttribute('hidden');
-      }
-      el.innerText = data[prop] || '';
+let currentUser;
+
+/** @param {number} count */
+function renderCartPreview(count) {
+  const preview = document.querySelector('.cart-preview');
+  if (!preview) return;
+  preview.querySelector('.cart-empty').hidden = count > 0;
+  preview.querySelector('.cart-filled').hidden = count === 0;
+  if (!count) return;
+
+  const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  const quantities = [Math.max(1, count - 1), Number(count > 1)];
+  let subtotal = 0;
+  preview.querySelectorAll('[data-price-cents]').forEach((row, index) => {
+    const cents = Number(row.dataset.priceCents);
+    const quantity = quantities[index];
+    row.hidden = !quantity;
+    row.querySelector('small span').textContent = quantity;
+    row.querySelector('.price').textContent = currency.format(cents / 100);
+    subtotal += cents * quantity;
+  });
+  preview.querySelector('.cart-edit').textContent = `Edit Cart (${count} ${count === 1 ? 'Item' : 'Items'})`;
+  preview.querySelector('.cart-subtotal').textContent = currency.format(subtotal / 100);
+}
+
+/** @param {Record<string, string|number>} data */
+function renderUserData(data) {
+  currentUser = data;
+  renderCartPreview(Math.max(0, Math.trunc(Number(data.cartItems)) || 0));
+  document.querySelectorAll('[data-ui^="user."]').forEach(el => {
+    const value = data[el.dataset.ui.slice(5)] ?? '';
+    if (el instanceof HTMLProgressElement) el.value = Number(value) || 0;
+    el.textContent = value || el.dataset.emptyValue || value;
+    if (el.dataset.uiHideEmpty) el.hidden = !value;
+  });
+}
+
+document.addEventListener('header-content-loaded', () => {
+  if (currentUser) renderUserData(currentUser);
+});
+
+const header = document.querySelector('.site-header');
+const menuButton = header.querySelector('.mobile-menu');
+const searchButton = header.querySelector('.mobile-search');
+
+/** @param {boolean} expanded */
+function setSearchExpanded(expanded) {
+  searchButton.setAttribute('aria-expanded', String(expanded));
+  if (expanded) searchInput.focus();
+}
+
+searchButton.addEventListener('click', () => {
+  setSearchExpanded(searchButton.getAttribute('aria-expanded') !== 'true');
+});
+header.querySelector('a[href="#site-search-input"]').addEventListener('click', () => {
+  if (searchButton.offsetWidth) setSearchExpanded(true);
+});
+
+function setMenuExpanded(expanded) {
+  menuButton.setAttribute('aria-expanded', String(expanded));
+  menuButton.classList.toggle('open', expanded);
+}
+menuButton.addEventListener('click', () => {
+  setMenuExpanded(menuButton.getAttribute('aria-expanded') !== 'true');
+});
+header.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !header.querySelector(':popover-open') &&
+      menuButton.offsetWidth && menuButton.getAttribute('aria-expanded') === 'true') {
+    setMenuExpanded(false);
+    menuButton.focus();
+  }
+});
+header.querySelector('a[href="#site-navigation"]').addEventListener('click', () => {
+  if (menuButton.offsetWidth) setMenuExpanded(true);
+});
+let dropdownIntent = 0;
+let hoverTimer;
+
+/** @param {HTMLButtonElement} button */
+async function openHeaderDropdown(button) {
+  const intent = ++dropdownIntent;
+  try {
+    const [dropdown] = await Promise.all([
+      import('./header-dropdown.js' + assetVersion),
+      import('./load.js').then(({ default: loader }) =>
+        loader.loadStyleSheet('/css/keystone/dropdown.css' + assetVersion)),
+    ]);
+    if (intent === dropdownIntent) dropdown.open(button);
+  } catch (error) {
+    console.error('Could not load header dropdown', error);
+  }
+}
+
+function cancelDropdownIntent() {
+  clearTimeout(hoverTimer);
+  dropdownIntent++;
+}
+
+document.addEventListener('pointerdown', cancelDropdownIntent);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') cancelDropdownIntent();
+});
+header?.addEventListener('click', event => {
+  const button = event.target.closest('button[popovertarget]');
+  if (!button || !button.popoverTargetElement) return;
+  cancelDropdownIntent();
+  if (button.popoverTargetElement.matches(':popover-open')) return;
+  event.preventDefault();
+  openHeaderDropdown(button);
+});
+
+for (const item of header?.querySelectorAll('.nav-item-l1') ?? []) {
+  const button = item.querySelector('button');
+  item.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') {
+      hoverTimer = setTimeout(() => openHeaderDropdown(button), 180);
     }
   });
-}
-
-function navItemOpener(navItem){
-  navItem.classList.add('show');
-  navItem.setAttribute('aria-expanded', 'true');
-  navItem._dropdown.removeAttribute('hidden');
-  navItem.__opened = true
-}
-
-function navItemCloser(navItem){
-  navItem.classList.remove('show');
-  navItem.setAttribute('aria-expanded', 'false');
-  navItem._dropdown.setAttribute('hidden', true);
-  navItem.__opened = false
-}
-
-async function loadNavigation(){
-  monitor.push('fetching navigation categories');
-  const response = await fetch('/navigation/root?type=html&device=desktop');
-  const categories = await response.json();
-  for (const cat in categories) {
-    let dd = document.getElementById(`${cat}-dropdown`);
-    if ( dd && categories[cat] ) dd.innerHTML = categories[cat]
-  }
-  monitor.push({text: 'navigation categories injected', group: 'partials'});
-}
-
-async function initHeaderNavigation(){
-  const { hoverIntent } = await import('./hover-intent.js');
-  const { createDataRepository } = await import('./data-repo.js');
-  const navItems = document.querySelectorAll('.nav-item');
-  navItems.forEach( navItem => {
-    const dropdown = navItem.querySelector(':scope > .nav-dropdown');
-    navItem._dropdown = dropdown;
-    hoverIntent(navItem, navItemOpener, navItemCloser);
+  item.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    cancelDropdownIntent();
+    const panel = button.popoverTargetElement;
+    if (panel?.matches(':popover-open') && !item.contains(document.activeElement)) panel.hidePopover();
   });
-  loadNavigation();
-  initOverlayTriggers();
 }
 
 function getSchema(){
@@ -104,13 +222,6 @@ function getSchema(){
     });
   });
 } 
-
-async function initOverlayTriggers(){
-  let dialogComponent = await import('../../js/keystone/_dialog.js');
-  console.log(dialogComponent)
-  ah.keystone.dialog = dialogComponent.default
-  ah.keystone.dialog.addGlobalClickListener();
-}
 
 async function handleProductLists(){
   const grid = document.querySelector('.ProductGrid');
